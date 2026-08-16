@@ -1,0 +1,137 @@
+export interface EventCategory {
+ id: string;
+ name: string;
+ price: number;
+ gender?: "L" | "P" | "All"; // Laki-laki, Perempuan, Semua (Official)
+ maxAge?: number; // Maksimal umur saat event, undefined jika tidak ada batasan
+ isOfficial?: boolean;
+}
+
+export interface EventData {
+ id: string;
+ title: string;
+ slug: string;
+ date: string;
+ location: string;
+ description: string;
+ status: "upcoming" | "ongoing" | "completed";
+ scoreUrl?: string; // Untuk event yang sudah selesai
+ imageUrl: string;
+ thbUrl?: string; // Link download Technical Handbook
+ wagUrl?: string; // Link gabung grup WhatsApp peserta
+ apresiasiJuara?: string; // Informasi hadiah
+ allowMultipleCategories?: boolean; // Mengizinkan 1 orang daftar banyak kategori
+ spreadsheetId?: string; // ID Google Sheets untuk menyimpan data event ini
+ categories: EventCategory[];
+ bankInfo?: {
+  bank: string;
+  accountName: string;
+  accountNumber: string;
+ };
+ contacts?: {
+  name: string;
+  phone: string;
+ }[];
+}
+
+export const events: EventData[] = [
+ {
+  id: "1",
+  title: "Indonesian Horsebow Competition 2026",
+  slug: "indonesian-horsebow-competition-2026",
+  date: "2026-09-19",
+  location: "Stadion Sepakbola Jayaraga, Kabupaten Garut",
+  description: `Kejuaraan panahan tradisional bergengsi ini merupakan inisiatif dari Yayasan WALUYA RAHMAT INSANI NUSANTARA yang dalam pelaksanaannya dipercayakan penuh kepada FESPATI Pengcab Garut. Ajang ini bertujuan menjadi wadah silaturahmi yang erat sekaligus arena pembinaan atlet panahan horsebow berprestasi dari usia dini hingga dewasa di seluruh Nusantara. Guna memastikan kompetisi berjalan secara profesional, transparan, dan terstruktur, seluruh manajemen event mulai dari pendaftaran dinamis peserta hingga sistem pencatatan skor ( live scoring ) dikelola secara eksklusif menggunakan Sangsakala.com (Horsebow Competition Management System).`,
+  status: "upcoming",
+  imageUrl: "/images/indonesian-horsebow.webp",
+  thbUrl:
+   "https://drive.google.com/file/d/1GfTtHRGHS0bLRWS7rLkTqYTCOli1qFh_/view?usp=sharing",
+  wagUrl: "https://chat.whatsapp.com/B6syLNyYb7W5ojCQSq09Jt",
+  apresiasiJuara:
+   "Medali Eksklusif, Sertifikat Nasional, dan Uang Pembinaan Total Jutaan Rupiah!",
+  allowMultipleCategories: true,
+  spreadsheetId: "1IXJWpsUVXHJ0BOEfzyFypFzgXbssNgPBEpDVG23Gi_8",
+  categories: [
+   {
+    id: "u9-pa",
+    name: "Pelajar U9 Putra",
+    price: 185000,
+    gender: "L",
+    maxAge: 9,
+   },
+   {
+    id: "u9-pi",
+    name: "Pelajar U9 Putri",
+    price: 185000,
+    gender: "P",
+    maxAge: 9,
+   },
+   {
+    id: "u12-pa",
+    name: "Pelajar U12 Putra",
+    price: 185000,
+    gender: "L",
+    maxAge: 12,
+   },
+   {
+    id: "u12-pi",
+    name: "Pelajar U12 Putri",
+    price: 185000,
+    gender: "P",
+    maxAge: 12,
+   },
+   {
+    id: "u15-pa",
+    name: "Pelajar U15 Putra",
+    price: 185000,
+    gender: "L",
+    maxAge: 15,
+   },
+   {
+    id: "u15-pi",
+    name: "Pelajar U15 Putri",
+    price: 185000,
+    gender: "P",
+    maxAge: 15,
+   },
+   {id: "dewasa-pa", name: "Dewasa Putra", price: 185000, gender: "L"},
+   {id: "dewasa-pi", name: "Dewasa Putri", price: 185000, gender: "P"},
+   {
+    id: "official",
+    name: "Official / Pendamping",
+    price: 65000,
+    gender: "All",
+    isOfficial: true,
+   },
+  ],
+  bankInfo: {
+   bank: "BCA",
+   accountName: "Ratih",
+   accountNumber: "4460447688",
+  },
+  contacts: [
+   {name: "Ery", phone: "0821-7381-4916"},
+   {name: "Ratih", phone: "0881-0223-99080"},
+  ],
+ },
+ {
+  id: "2",
+  title: "Garut Horsebow Scoring",
+  slug: "garut-horsebow-scoring",
+  date: "2026-08-15",
+  location: "Garut",
+  description:
+   "Kegiatan scoring daerah untuk para pemanah tradisional di sekitar Kabupaten Garut. Event ini telah selesai diselenggarakan dengan sukses.",
+  status: "completed",
+  scoreUrl: "https://Garut-Horsebow-Scoring.sangsakala.com",
+  imageUrl: "/images/garut-horsebow.jpeg",
+  categories: [],
+ },
+];
+
+export const donations = [
+ {id: "d-50k", amount: 50000, label: "Paket Kebaikan - Rp 50.000"},
+ {id: "d-100k", amount: 100000, label: "Paket Peduli - Rp 100.000"},
+ {id: "d-250k", amount: 250000, label: "Paket Sejahtera - Rp 250.000"},
+ {id: "d-500k", amount: 500000, label: "Paket Dermawan - Rp 500.000"},
+];

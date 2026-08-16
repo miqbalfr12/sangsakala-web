@@ -1,0 +1,117 @@
+"use client";
+
+import {useEffect, useState} from "react";
+import {useRouter} from "next/navigation";
+import {Button} from "@/components/ui/button";
+import {Card, CardContent} from "@/components/ui/card";
+import {CheckCircle2} from "lucide-react";
+
+export default function CheckoutSuccessPage() {
+ const router = useRouter();
+ const [order, setOrder] = useState<any>(null);
+
+ useEffect(() => {
+  const data = localStorage.getItem("sangsakala_success_order");
+  if (!data) {
+   router.push("/events");
+   return;
+  }
+  setOrder(JSON.parse(data));
+ }, [router]);
+
+ if (!order)
+  return <div className="text-center py-20 animate-pulse">Memuat...</div>;
+
+ const generateWhatsAppLink = () => {
+  const bank = order.bankInfo;
+  const contact = order.contacts?.[0]?.phone || "082115975090";
+
+  let text = "";
+
+  if (order.type === "donation") {
+   text = `Halo Admin, saya mau konfirmasi donasi untuk program Sangsakala.
+
+*Data Donatur:*
+Nama: ${order.namaDonatur}
+Nominal Donasi: *Rp ${order.totalPrice.toLocaleString("id-ID")}*
+Doa/Catatan: ${order.catatan || "-"}
+
+Saya sudah mentransfer ke rekening ${bank?.bank} ${bank?.accountNumber} a.n ${bank?.accountName}.
+Berikut saya lampirkan bukti transfernya. Terima kasih!`;
+  } else {
+   text = `Halo Kak, saya mau konfirmasi pendaftaran event *${order.eventName}*.
+
+*Data Pendaftaran:*
+Tipe: ${order.registrationType}
+${order.registrationType === "Individu" ? "Nama Pendaftar" : "Nama Koordinator"}: ${order.koordinatorName}
+Klub: ${order.klub}
+Total Tagihan: *Rp ${order.totalPrice.toLocaleString("id-ID")}*
+
+Saya sudah mentransfer ke rekening ${bank?.bank} ${bank?.accountNumber} a.n ${bank?.accountName}.
+Berikut saya lampirkan bukti transfernya. Terima kasih!`;
+  }
+
+  const encodedText = encodeURIComponent(text);
+  const cleanPhone = contact.replace(/\D/g, "");
+  const waPhone = cleanPhone.startsWith("0")
+   ? "62" + cleanPhone.substring(1)
+   : cleanPhone;
+
+  return `https://wa.me/${waPhone}?text=${encodedText}`;
+ };
+
+ return (
+  <div className="container mx-auto px-4 py-12 max-w-2xl text-center">
+   <div className="flex justify-center mb-6 animate-in zoom-in duration-500">
+    <CheckCircle2 className="h-24 w-24 text-green-500" />
+   </div>
+   <h1 className="text-3xl font-bold mb-4">
+    {order.type === "donation"
+     ? "Niat Donasi Berhasil Dicatat!"
+     : "Pendaftaran Berhasil Disimpan!"}
+   </h1>
+   <p className="text-muted-foreground mb-8 text-lg">
+    Langkah terakhir, silakan lakukan transfer dan konfirmasi melalui WhatsApp
+    ke admin kami.
+   </p>
+
+   <Card className="mb-8 bg-muted/30 border-primary/20 shadow-md">
+    <CardContent className="pt-8">
+     <p className="text-sm mb-2 text-muted-foreground">
+      Silakan transfer nominal berikut:
+     </p>
+     <div className="text-4xl font-extrabold text-primary mb-6">
+      Rp {order.totalPrice.toLocaleString("id-ID")}
+     </div>
+
+     <div className="space-y-1 mb-6">
+      <p className="text-sm text-muted-foreground mb-2">
+       Ke rekening resmi yayasan:
+      </p>
+      <p className="font-bold text-xl">{order.bankInfo?.bank}</p>
+      <p className="font-bold text-3xl tracking-wider py-1">
+       {order.bankInfo?.accountNumber}
+      </p>
+      <p className="font-medium text-lg">a.n {order.bankInfo?.accountName}</p>
+     </div>
+    </CardContent>
+   </Card>
+
+   <div className="space-y-4 max-w-md mx-auto">
+    <a
+     href={generateWhatsAppLink()}
+     target="_blank"
+     rel="noopener noreferrer"
+     className="inline-flex items-center justify-center rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 h-16 w-full text-lg bg-[#25D366] hover:bg-[#20b858] text-white shadow-lg">
+     Kirim Konfirmasi via WhatsApp
+    </a>
+    <Button
+     variant="ghost"
+     className="w-full"
+     onClick={() => router.push("/")}>
+     Kembali ke Beranda
+    </Button>
+   </div>
+  </div>
+ );
+}

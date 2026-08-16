@@ -1,0 +1,455 @@
+'use client';
+
+import { useState } from 'react';
+import { useForm, useFieldArray, Controller } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import { EventData } from '@/lib/data';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Card, CardContent } from '@/components/ui/card';
+import { useRouter } from 'next/navigation';
+
+const calculateAge = (birthDateString: string, eventDateString: string) => {
+  if (!birthDateString) return 0;
+  const birthDate = new Date(birthDateString);
+  const eventDate = new Date(eventDateString);
+  let age = eventDate.getFullYear() - birthDate.getFullYear();
+  const m = eventDate.getMonth() - birthDate.getMonth();
+  if (m < 0 || (m === 0 && eventDate.getDate() < birthDate.getDate())) {
+    age--;
+  }
+  return age;
+};
+
+const formSchema = z.object({
+  registrationType: z.enum(['Individu', 'Kolektif']),
+  koordinatorName: z.string().min(2, 'Nama harus diisi'),
+  email: z.string().email('Format email tidak valid'),
+  klub: z.string().min(2, 'Asal klub harus diisi'),
+  whatsapp: z.string().min(9, 'Nomor WhatsApp tidak valid'),
+  participants: z.array(
+    z.object({
+      name: z.string().min(2, 'Nama peserta harus diisi'),
+      email: z.string().email('Format email tidak valid').or(z.literal('')).optional(),
+      gender: z.string().optional(),
+      birthDate: z.string().optional(),
+      categoryIds: z.array(z.string()).min(1, 'Minimal pilih satu kategori'),
+    })
+  ).min(1, 'Minimal satu peserta harus ditambahkan'),
+});
+
+type FormValues = z.infer<typeof formSchema>;
+
+export function MultiStepForm({ eventData }: { eventData: EventData }) {
+  const router = useRouter();
+  const [step, setStep] = useState(1);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const form = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      registrationType: 'Individu',
+      koordinatorName: '',
+      email: '',
+      klub: '',
+      whatsapp: '',
+      participants: [{ name: '', email: '', gender: '', birthDate: '', categoryIds: [] }],
+    },
+  });
+
+  const { fields, append, remove } = useFieldArray({
+    control: form.control,
+    name: 'participants',
+  });
+
+  const watchAll = form.watch();
+
+  const nextStep = async (e?: React.MouseEvent) => {
+    e?.preventDefault();
+    let isValid = false;
+    
+    if (step === 1) isValid = true;
+    
+    if (step === 2) {
+      if (watchAll.registrationType === 'Individu') {
+        form.setValue('participants.0.name', form.getValues('koordinatorName'));
+        form.setValue('participants.0.email', form.getValues('email'));
+        isValid = await form.trigger(['koordinatorName', 'email', 'klub', 'whatsapp', 'participants']);
+        if (isValid) {
+          setStep(4);
+          return;
+        }
+      } else {
+        isValid = await form.trigger(['koordinatorName', 'email', 'klub', 'whatsapp']);
+      }
+    }
+    
+    if (step === 3) {
+      isValid = await form.trigger(['participants']);
+    }
+
+    if (isValid && (step === 3 || (step === 2 && watchAll.registrationType === 'Individu'))) {
+      const parts = form.getValues('participants');
+      parts.forEach((p, index) => {
+        p.categoryIds.forEach(catId => {
+          const cat = eventData.categories.find(c => c.id === catId);
+          if (cat && !cat.isOfficial) {
+            if (!p.gender) {
+              form.setError(`participants.${index}.gender`, { type: 'manual', message: 'Wajib diisi untuk atlet' });
+              isValid = false;
+            }
+            if (!p.birthDate) {
+              form.setError(`participants.${index}.birthDate`, { type: 'manual', message: 'Wajib diisi untuk atlet' });
+              isValid = false;
+            }
+          }
+        });
+      });
+    }
+
+    if (isValid) setStep((s) => s + 1);
+  };
+
+  const prevStep = (e?: React.MouseEvent) => {
+    e?.preventDefault();
+    if (step === 4 && watchAll.registrationType === 'Individu') {
+      setStep(2);
+    } else {
+      setStep((s) => s - 1);
+    }
+  };
+
+  const calculateTotal = () => {
+    return watchAll.participants.reduce((total, p) => {
+      let pTotal = 0;
+      p.categoryIds.forEach(id => {
+        const category = eventData.categories.find(c => c.id === id);
+        if (category) pTotal += category.price;
+      });
+      return total + pTotal;
+    }, 0);
+  };
+
+  const onSubmit = async (data: FormValues) => {
+    setIsSubmitting(true);
+    if (data.registrationType === 'Individu') {
+      data.participants[0].name = data.koordinatorName;
+    }
+    
+    const orderData = {
+      ...data,
+      eventId: eventData.slug,
+      spreadsheetId: eventData.spreadsheetId,
+      totalPrice: calculateTotal(),
+      timestamp: new Date().toISOString()
+    };
+    localStorage.setItem('sangsakala_pending_order', JSON.stringify(orderData));
+    
+    router.push(`/checkout/review`);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && step < 4) {
+      e.preventDefault();
+      nextStep();
+    }
+  };
+
+  const renderCategorySelector = (index: number) => {
+    const p = watchAll.participants[index];
+    const hasProfile = p?.gender && p?.birthDate;
+    const age = p.birthDate ? calculateAge(p.birthDate, eventData.date) : null;
+  
+    const availableCategories = eventData.categories.filter(cat => {
+      if (cat.isOfficial) return true;
+      if (!hasProfile) return false;
+      if (cat.gender && cat.gender !== 'All' && cat.gender !== p.gender) return false;
+      if (cat.maxAge !== undefined && age !== null && age > cat.maxAge) return false;
+      return true;
+    });
+  
+    return (
+      <div className="space-y-3 mt-2">
+        {!hasProfile && (
+          <div className="text-sm text-muted-foreground italic border p-3 rounded-md bg-muted/20">
+            Kategori atlet akan muncul setelah Jenis Kelamin dan Tanggal Lahir diisi. Untuk pendaftaran Official/Pendamping, Anda bisa langsung memilih opsi di bawah ini.
+          </div>
+        )}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {availableCategories.map(cat => {
+            const isSelected = p.categoryIds?.includes(cat.id);
+            return (
+              <label key={cat.id} className={`flex items-center space-x-3 border p-3 rounded-lg cursor-pointer transition-colors shadow-sm ${isSelected ? 'border-primary bg-primary/5 ring-1 ring-primary' : 'hover:bg-muted/50'}`}>
+                <input 
+                  type={eventData.allowMultipleCategories ? "checkbox" : "radio"}
+                  className="h-4 w-4 text-primary accent-primary"
+                  checked={isSelected || false}
+                  onChange={(e) => {
+                    const currentIds = form.getValues(`participants.${index}.categoryIds`) || [];
+                    if (eventData.allowMultipleCategories) {
+                      if (e.target.checked) {
+                        form.setValue(`participants.${index}.categoryIds`, [...currentIds, cat.id], { shouldValidate: true });
+                      } else {
+                        form.setValue(`participants.${index}.categoryIds`, currentIds.filter(id => id !== cat.id), { shouldValidate: true });
+                      }
+                    } else {
+                      form.setValue(`participants.${index}.categoryIds`, [cat.id], { shouldValidate: true });
+                    }
+                  }}
+                />
+                <div className="text-sm leading-tight flex-1">
+                  <span className="font-bold text-foreground">{cat.name}</span>
+                  <div className="text-xs text-muted-foreground mt-0.5">Rp {cat.price.toLocaleString('id-ID')}</div>
+                </div>
+              </label>
+            );
+          })}
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div className="bg-card text-card-foreground shadow-sm rounded-xl border p-6 md:p-8">
+      <div className="flex gap-2 mb-8">
+        {[1, 2, 3, 4].map((i) => (
+          <div key={i} className={`h-2 flex-1 rounded-full transition-colors duration-300 ${step >= i ? 'bg-primary' : 'bg-muted'} ${watchAll.registrationType === 'Individu' && i === 3 ? 'opacity-30' : ''}`} />
+        ))}
+      </div>
+
+      <form onSubmit={form.handleSubmit(onSubmit)} onKeyDown={handleKeyDown} className="space-y-6">
+        {step === 1 && (
+          <div className="space-y-4 animate-in fade-in slide-in-from-right-4">
+            <h2 className="text-xl font-bold">1. Tipe Pendaftaran</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div 
+                className={`border p-4 rounded-lg cursor-pointer transition-all ${watchAll.registrationType === 'Individu' ? 'border-primary bg-primary/5 ring-1 ring-primary' : 'hover:border-primary/50'}`}
+                onClick={() => form.setValue('registrationType', 'Individu')}
+              >
+                <div className="font-bold">Individu</div>
+                <div className="text-sm text-muted-foreground mt-1">Daftar untuk diri sendiri.</div>
+              </div>
+              <div 
+                className={`border p-4 rounded-lg cursor-pointer transition-all ${watchAll.registrationType === 'Kolektif' ? 'border-primary bg-primary/5 ring-1 ring-primary' : 'hover:border-primary/50'}`}
+                onClick={() => {
+                  form.setValue('registrationType', 'Kolektif');
+                  if (fields.length === 0) append({ name: '', email: '', gender: 'L', birthDate: '', categoryIds: [] });
+                }}
+              >
+                <div className="font-bold">Kolektif / Klub</div>
+                <div className="text-sm text-muted-foreground mt-1">Daftar untuk banyak atlet sekaligus.</div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {step === 2 && (
+          <div className="space-y-4 animate-in fade-in slide-in-from-right-4">
+            <h2 className="text-xl font-bold">
+              2. {watchAll.registrationType === 'Individu' ? 'Data Diri Peserta' : 'Data Penanggung Jawab (Koordinator)'}
+            </h2>
+            <div className="space-y-4">
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="koordinatorName">Nama Lengkap</Label>
+                  <Input id="koordinatorName" placeholder="Masukkan nama..." {...form.register('koordinatorName')} />
+                  {form.formState.errors.koordinatorName && <p className="text-sm text-destructive">{form.formState.errors.koordinatorName.message}</p>}
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="email">Alamat Email</Label>
+                  <Input id="email" type="email" placeholder="nama@email.com" {...form.register('email')} />
+                  {form.formState.errors.email && <p className="text-sm text-destructive">{form.formState.errors.email.message}</p>}
+                </div>
+              </div>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="klub">Asal Klub / Utusan</Label>
+                  <Input id="klub" placeholder="Nama klub panahan..." {...form.register('klub')} />
+                  {form.formState.errors.klub && <p className="text-sm text-destructive">{form.formState.errors.klub.message}</p>}
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="whatsapp">Nomor WhatsApp Aktif</Label>
+                  <Input id="whatsapp" type="tel" placeholder="08123456789" {...form.register('whatsapp')} />
+                  {form.formState.errors.whatsapp && <p className="text-sm text-destructive">{form.formState.errors.whatsapp.message}</p>}
+                </div>
+              </div>
+
+              {watchAll.registrationType === 'Individu' && (
+                <div className="space-y-4 pt-6 border-t mt-6">
+                  <h3 className="font-bold text-lg">Validasi Kategori</h3>
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label>Jenis Kelamin</Label>
+                      <Controller
+                        control={form.control}
+                        name="participants.0.gender"
+                        render={({ field }) => (
+                          <Select onValueChange={field.onChange} value={field.value || ""}>
+                            <SelectTrigger><SelectValue placeholder="Pilih Jenis Kelamin" /></SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="L">Laki-laki (Putra)</SelectItem>
+                              <SelectItem value="P">Perempuan (Putri)</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        )}
+                      />
+                      {form.formState.errors.participants?.[0]?.gender && <p className="text-xs text-destructive">{form.formState.errors.participants[0]?.gender?.message}</p>}
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Tanggal Lahir</Label>
+                      <Input type="date" {...form.register('participants.0.birthDate')} />
+                      {form.formState.errors.participants?.[0]?.birthDate && <p className="text-xs text-destructive">{form.formState.errors.participants[0]?.birthDate?.message}</p>}
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-2 pt-2">
+                    <Label>Kategori Lomba (Bisa pilih lebih dari satu)</Label>
+                    {renderCategorySelector(0)}
+                    {form.formState.errors.participants?.[0]?.categoryIds && (
+                      <p className="text-xs text-destructive">{form.formState.errors.participants[0]?.categoryIds?.message}</p>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {step === 3 && watchAll.registrationType === 'Kolektif' && (
+          <div className="space-y-4 animate-in fade-in slide-in-from-right-4">
+            <h2 className="text-xl font-bold">3. Data Peserta & Official</h2>
+            <p className="text-sm text-muted-foreground">Tambahkan data peserta. Kategori akan terbuka setelah Jenis Kelamin dan Tanggal Lahir diisi.</p>
+            
+            <div className="space-y-6 max-h-[60vh] overflow-y-auto pr-2 pb-4">
+              {fields.map((field, index) => (
+                <Card key={field.id} className="relative shadow-sm border-2">
+                  <CardContent className="pt-6">
+                    {fields.length > 1 && (
+                      <button 
+                        type="button" 
+                        onClick={() => remove(index)}
+                        className="absolute top-4 right-4 bg-destructive/10 text-destructive hover:bg-destructive hover:text-white px-3 py-1 rounded-full text-xs font-bold transition-colors"
+                      >
+                        ✕ Hapus Peserta
+                      </button>
+                    )}
+                    <h4 className="font-bold mb-4">Peserta #{index + 1}</h4>
+                    <div className="grid sm:grid-cols-2 gap-4 mb-4">
+                      <div className="space-y-2">
+                        <Label>Nama Lengkap</Label>
+                        <Input placeholder="Nama peserta..." {...form.register(`participants.${index}.name`)} />
+                        {form.formState.errors.participants?.[index]?.name && (
+                          <p className="text-xs text-destructive">{form.formState.errors.participants[index]?.name?.message}</p>
+                        )}
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Email (Opsional)</Label>
+                        <Input type="email" placeholder="Email jika ada..." {...form.register(`participants.${index}.email`)} />
+                      </div>
+                    </div>
+                    <div className="grid sm:grid-cols-2 gap-4 mb-4 bg-muted/10 p-4 rounded-lg border">
+                      <div className="space-y-2">
+                        <Label>Jenis Kelamin</Label>
+                        <Controller
+                          control={form.control}
+                          name={`participants.${index}.gender`}
+                          render={({ field }) => (
+                            <Select onValueChange={field.onChange} value={field.value || ""}>
+                              <SelectTrigger><SelectValue placeholder="Pilih..." /></SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="L">Laki-laki</SelectItem>
+                                <SelectItem value="P">Perempuan</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          )}
+                        />
+                        {form.formState.errors.participants?.[index]?.gender && (
+                          <p className="text-xs text-destructive">{form.formState.errors.participants[index]?.gender?.message}</p>
+                        )}
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Tanggal Lahir</Label>
+                        <Input type="date" {...form.register(`participants.${index}.birthDate`)} />
+                        {form.formState.errors.participants?.[index]?.birthDate && (
+                          <p className="text-xs text-destructive">{form.formState.errors.participants[index]?.birthDate?.message}</p>
+                        )}
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <Label>Pilih Kategori Lomba</Label>
+                      {renderCategorySelector(index)}
+                      {form.formState.errors.participants?.[index]?.categoryIds && (
+                        <p className="text-xs text-destructive">{form.formState.errors.participants[index]?.categoryIds?.message}</p>
+                      )}
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+            
+            <Button type="button" variant="outline" className="w-full border-dashed border-2 hover:bg-muted/50 h-12" onClick={() => append({ name: '', email: '', gender: 'L', birthDate: '', categoryIds: [] })}>
+              + Tambah Peserta Baru
+            </Button>
+          </div>
+        )}
+
+        {step === 4 && (
+          <div className="space-y-6 animate-in fade-in slide-in-from-right-4">
+            <h2 className="text-xl font-bold">Review Pendaftaran</h2>
+            <div className="bg-muted/30 p-4 rounded-lg space-y-2 text-sm border">
+              <p><strong>Tipe Pendaftaran:</strong> {watchAll.registrationType}</p>
+              <p>
+                <strong>{watchAll.registrationType === 'Kolektif' ? 'Penanggung Jawab' : 'Nama'}:</strong> {watchAll.koordinatorName} ({watchAll.klub})
+              </p>
+              <p><strong>WhatsApp:</strong> {watchAll.whatsapp}</p>
+              <p><strong>Email:</strong> {watchAll.email}</p>
+            </div>
+            
+            <div className="space-y-2">
+              <h3 className="font-bold">Rincian Peserta & Tagihan</h3>
+              <div className="border rounded-lg divide-y bg-background">
+                {watchAll.participants.map((p, i) => {
+                  const displayName = watchAll.registrationType === 'Individu' ? watchAll.koordinatorName : p.name;
+                  return p.categoryIds.map((catId, catIdx) => {
+                    const cat = eventData.categories.find(c => c.id === catId);
+                    return (
+                      <div key={`${i}-${catIdx}`} className="p-4 flex justify-between items-center text-sm">
+                        <div>
+                          <div className="font-medium text-base">{displayName || '-'}</div>
+                          <div className="text-muted-foreground">{cat?.name || '-'}</div>
+                        </div>
+                        <div className="font-bold text-foreground">Rp {cat?.price.toLocaleString('id-ID') || 0}</div>
+                      </div>
+                    )
+                  })
+                })}
+                <div className="p-4 flex justify-between items-center bg-muted/50">
+                  <div className="font-bold text-lg">TOTAL TAGIHAN</div>
+                  <div className="text-primary text-2xl font-extrabold">Rp {calculateTotal().toLocaleString('id-ID')}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <div className="flex justify-between pt-6 border-t mt-8">
+          {step > 1 ? (
+            <Button type="button" variant="outline" onClick={prevStep}>Kembali</Button>
+          ) : <div></div>}
+          
+          {step < 4 ? (
+            <Button type="button" onClick={nextStep}>Selanjutnya</Button>
+          ) : (
+            <Button type="submit" disabled={isSubmitting} size="lg" className="px-8 shadow-md">
+              {isSubmitting ? 'Memproses...' : 'Selesaikan Pendaftaran'}
+            </Button>
+          )}
+        </div>
+      </form>
+    </div>
+  );
+}

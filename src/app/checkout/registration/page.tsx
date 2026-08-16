@@ -1,0 +1,26 @@
+import { MultiStepForm } from '@/components/registration/MultiStepForm';
+import { events } from '@/lib/data';
+import { notFound } from 'next/navigation';
+
+export default async function RegistrationPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ event: string }>
+}) {
+  const resolvedParams = await searchParams;
+  const event = events.find(e => e.slug === resolvedParams.event);
+  
+  if (!event || event.status === 'completed') {
+    notFound();
+  }
+
+  return (
+    <div className="container mx-auto px-4 py-12 max-w-3xl">
+      <h1 className="text-3xl font-bold mb-2">Pendaftaran Event</h1>
+      <p className="text-muted-foreground mb-8">
+        Form pendaftaran untuk <strong>{event.title}</strong>
+      </p>
+      <MultiStepForm eventData={event} />
+    </div>
+  );
+}
