@@ -17,16 +17,16 @@ const montserrat = Montserrat({
 export const metadata = {
  title: "Sangsakala | Live Scoring & Horsebow Competition Management System",
  description:
-  "Platform terpadu manajemen kejuaraan panahan tradisional. Daftar event, pantau live scoring secara real-time, dan dukung pelestarian olahraga sunnah bersama Sangsakala.com.",
+  "Tingkatkan pengalaman kompetisi panahan Anda! Sistem registrasi kolektif yang mudah, live scoring akurat, dan informasi kejuaraan horsebow terlengkap di Indonesia.",
  openGraph: {
   title: "Sangsakala | Live Scoring & Horsebow Competition Management System",
   description:
-   "Platform terpadu manajemen kejuaraan panahan tradisional. Daftar event, pantau live scoring secara real-time, dan dukung pelestarian olahraga sunnah.",
+   "Tingkatkan pengalaman kompetisi panahan Anda! Sistem registrasi kolektif yang mudah, live scoring akurat, dan informasi kejuaraan horsebow terlengkap di Indonesia.",
   url: "https://sangsakala.com",
   siteName: "Sangsakala",
   images: [
    {
-    url: "https://sangsakala.com/images/og-sangsakala.jpg", // Pastikan mengganti dengan URL gambar poster/logo Anda
+    url: "/opengraph-image.png",
     width: 1200,
     height: 630,
     alt: "Sangsakala - Horsebow Competition Management",
