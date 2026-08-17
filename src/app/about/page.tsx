@@ -7,7 +7,7 @@ export default function AboutPage() {
      <strong>Yayasan WALUYA RAHMAT INSANI NUSANTARA</strong> adalah organisasi
      sosial kemasyarakatan nirlaba yang hadir dengan pendekatan holistik untuk
      membangun generasi berkualitas. Kami berdedikasi mengintegrasikan program
-     edukasi kesehatan fisik, pemenuhan gizi, serta pembentukan karakter
+     edukasi kesehatan fisik, serta pembentukan karakter
      berbasis budaya melalui pelestarian olahraga sunnah, khususnya panahan
      tradisional (horsebow).
     </p>
@@ -49,8 +49,7 @@ export default function AboutPage() {
      </li>
      <li>
       Sinergi Sosial & Kesehatan: Memfasilitasi integrasi antara event olahraga
-      dengan program kesejahteraan umat—termasuk donasi publik dan pemenuhan
-      gizi masyarakat—sesuai dengan amanat Yayasan WALUYA RAHMAT INSANI
+      dengan program kesejahteraan umat—termasuk donasi publik dan masyarakat—sesuai dengan amanat Yayasan WALUYA RAHMAT INSANI
       NUSANTARA.
      </li>
     </ul>

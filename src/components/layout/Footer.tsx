@@ -9,11 +9,11 @@ export function Footer() {
       Yayasan WALUYA RAHMAT INSANI NUSANTARA
      </p>
      <p className="text-xs text-muted-foreground max-w-sm">
-      Berfokus pada integrasi kesehatan holistik, pemenuhan gizi, dan
+      Berfokus pada integrasi kesehatan holistik, dan
       pembentukan karakter generasi melalui pembinaan olahraga sunnah.
      </p>
     </div>
-    <div className="flex flex-col md:flex-row gap-4 md:gap-6 text-sm text-muted-foreground">
+    <div className="flex flex-col items-center md:flex-row gap-4 md:gap-6 text-sm text-muted-foreground">
      <Link
       href="/terms-and-conditions"
       className="hover:text-primary hover:underline underline-offset-4">

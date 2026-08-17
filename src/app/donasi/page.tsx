@@ -6,7 +6,7 @@ export default function DonasiPage() {
     <div className="container mx-auto px-4 py-12 max-w-4xl text-center">
       <h1 className="text-4xl font-bold mb-4">Dukung Program Kami</h1>
       <p className="text-muted-foreground mb-12 max-w-2xl mx-auto">
-        Donasi Anda membantu Yayasan WALUYA RAHMAT INSANI NUSANTARA dalam menyelenggarakan program kesehatan, gizi, dan pendidikan olahraga sunnah ke berbagai daerah.
+        Donasi Anda membantu Yayasan WALUYA RAHMAT INSANI NUSANTARA dalam menyelenggarakan program kesehatan, dan pendidikan olahraga sunnah ke berbagai daerah.
       </p>
 
       <div className="grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto mb-12">

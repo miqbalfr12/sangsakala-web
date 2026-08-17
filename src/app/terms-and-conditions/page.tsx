@@ -18,7 +18,7 @@ export default function TermsPage() {
         <p>Pihak panitia (Yayasan) berhak mengubah jadwal atau membatalkan event karena alasan force majeure. Peserta akan diberitahu melalui kontak yang terdaftar.</p>
 
         <h2 className="text-xl font-semibold text-foreground mt-6">4. Donasi</h2>
-        <p>Donasi yang diberikan bersifat sukarela dan akan digunakan sepenuhnya untuk program-program Yayasan WALUYA RAHMAT INSANI NUSANTARA (Kesehatan, Gizi, Olahraga).</p>
+        <p>Donasi yang diberikan bersifat sukarela dan akan digunakan sepenuhnya untuk program-program Yayasan WALUYA RAHMAT INSANI NUSANTARA (Kesehatan dan Olahraga).</p>
       </div>
     </div>
   );
