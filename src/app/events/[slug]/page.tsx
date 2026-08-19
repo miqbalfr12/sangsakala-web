@@ -1,6 +1,32 @@
 import {events} from "@/lib/data";
 import {notFound} from "next/navigation";
 import Link from "next/link";
+import {Metadata} from "next";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{slug: string}>;
+}): Promise<Metadata> {
+  const resolvedParams = await params;
+  const event = events.find((e) => e.slug === resolvedParams.slug);
+
+  if (!event) return {};
+
+  const ogImage = event.slug === 'indonesian-horsebow-competition-2026' 
+    ? '/images/opengraph-ihc.jpg' 
+    : event.imageUrl;
+
+  return {
+    title: `${event.title} | Sangsakala`,
+    description: event.description.substring(0, 150) + "...",
+    openGraph: {
+      title: `${event.title} | Sangsakala`,
+      description: event.description.substring(0, 150) + "...",
+      images: [ogImage],
+    },
+  };
+}
 
 export default async function EventDetailPage({
  params,

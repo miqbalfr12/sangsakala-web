@@ -1,6 +1,32 @@
 import { MultiStepForm } from '@/components/registration/MultiStepForm';
 import { events } from '@/lib/data';
 import { notFound } from 'next/navigation';
+import { Metadata } from 'next';
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ event: string }>
+}): Promise<Metadata> {
+  const resolvedParams = await searchParams;
+  const event = events.find(e => e.slug === resolvedParams.event);
+
+  if (!event) return {};
+
+  const ogImage = event.slug === 'indonesian-horsebow-competition-2026' 
+    ? '/images/opengraph-ihc.jpg' 
+    : event.imageUrl;
+
+  return {
+    title: `Daftar: ${event.title} | Sangsakala`,
+    description: `Formulir pendaftaran untuk event ${event.title}`,
+    openGraph: {
+      title: `Daftar: ${event.title} | Sangsakala`,
+      description: `Formulir pendaftaran untuk event ${event.title}`,
+      images: [ogImage],
+    },
+  };
+}
 
 export default async function RegistrationPage({
   searchParams,
