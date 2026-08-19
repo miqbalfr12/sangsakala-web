@@ -6,7 +6,6 @@ export const metadata = {
  openGraph: {
   title: "Sambutan Founder | Sangsakala",
   description: "Sambutan Founder dan Initiator Sangsakala.com",
-  images: ["/images/opengraph-sambutan.jpeg"],
  },
 };
 

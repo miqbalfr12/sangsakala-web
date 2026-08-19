@@ -14,7 +14,8 @@ const montserrat = Montserrat({
  subsets: ["latin"],
 });
 
-export const metadata = {
+export const metadata: Metadata = {
+ metadataBase: new URL('https://www.sangsakala.com'),
  title: "Sangsakala | Live Scoring & Horsebow Competition Management System",
  description:
   "Tingkatkan pengalaman kompetisi panahan Anda! Sistem registrasi kolektif yang mudah, live scoring akurat, dan informasi kejuaraan horsebow terlengkap di Indonesia.",
