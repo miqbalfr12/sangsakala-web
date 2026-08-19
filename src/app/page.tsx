@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {events} from "@/lib/data";
+import { HeroCarousel } from "@/components/home/HeroCarousel";
 
 export default function Home() {
  const upcomingEvents = events.filter((e) => e.status === "upcoming");
@@ -7,32 +8,7 @@ export default function Home() {
 
  return (
   <div className="flex flex-col min-h-screen">
-   {/* Hero Section */}
-   <section className="relative bg-muted py-20 lg:py-32 overflow-hidden">
-    <div className="absolute inset-0 bg-primary/5 z-0" />
-    <div className="container mx-auto px-4 relative z-10 text-center">
-     <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6">
-      Lestarikan Olahraga Sunnah <br />
-      <span className="text-primary">Panahan Tradisional</span>
-     </h1>
-     <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-      Sangsakala.com adalah platform resmi manajemen event dan kompetisi panahan
-      horsebow dari Yayasan WALUYA RAHMAT INSANI NUSANTARA.
-     </p>
-     <div className="flex justify-center gap-4">
-      <Link
-       href="/events"
-       className="inline-flex h-11 items-center justify-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors">
-       Lihat Jadwal Event
-      </Link>
-      <Link
-       href="/donasi"
-       className="inline-flex h-11 items-center justify-center rounded-md border border-input bg-background px-8 text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-colors">
-       Mulai Donasi
-      </Link>
-     </div>
-    </div>
-   </section>
+   <HeroCarousel />
 
    {/* Events Section */}
    <section className="py-16 container mx-auto px-4">
