@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { events } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -11,6 +12,7 @@ export default function CheckoutReviewPage() {
   const router = useRouter();
   const [order, setOrder] = useState<any>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [agreed, setAgreed] = useState(false);
 
   useEffect(() => {
     const data = localStorage.getItem('sangsakala_pending_order');
@@ -28,6 +30,7 @@ export default function CheckoutReviewPage() {
   if (!event) return <div>Event tidak ditemukan.</div>;
 
   const handleSubmit = async () => {
+    if (!agreed) return;
     setIsSubmitting(true);
     
     // Kirim data ke API Google Sheets via Server Action
@@ -129,8 +132,25 @@ export default function CheckoutReviewPage() {
           <div className="font-medium">a.n {event.bankInfo?.accountName}</div>
         </div>
 
-        <div className="flex flex-col gap-3 pt-6">
-          <Button onClick={handleSubmit} disabled={isSubmitting} size="lg" className="w-full text-lg h-14 shadow-lg hover:shadow-xl transition-shadow">
+        <div className="flex items-start space-x-3 pt-4 px-2">
+          <input 
+            type="checkbox" 
+            id="terms" 
+            checked={agreed}
+            onChange={(e) => setAgreed(e.target.checked)}
+            className="mt-1 h-5 w-5 rounded border-input bg-background text-primary shadow-sm cursor-pointer accent-primary"
+          />
+          <label htmlFor="terms" className="text-sm text-muted-foreground leading-relaxed select-none cursor-pointer">
+            Saya menyetujui{' '}
+            <Link href="/terms-and-conditions" target="_blank" className="text-primary hover:underline font-semibold">Terms & Conditions</Link>,{' '}
+            <Link href="/privacy-policy" target="_blank" className="text-primary hover:underline font-semibold">Privacy Policy</Link>, dan{' '}
+            <Link href="/refund-policy" target="_blank" className="text-primary hover:underline font-semibold">Refund Policy</Link>{' '}
+            Sangsakala.com
+          </label>
+        </div>
+
+        <div className="flex flex-col gap-3 pt-2">
+          <Button onClick={handleSubmit} disabled={isSubmitting || !agreed} size="lg" className="w-full text-lg h-14 shadow-lg hover:shadow-xl transition-shadow disabled:opacity-50 disabled:cursor-not-allowed">
             {isSubmitting ? 'Memproses...' : 'Selesaikan Pendaftaran & Bayar'}
           </Button>
           <Button variant="outline" onClick={() => router.back()} disabled={isSubmitting} className="w-full h-12">

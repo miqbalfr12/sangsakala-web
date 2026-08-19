@@ -11,6 +11,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card, CardContent } from '@/components/ui/card';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 const calculateAge = (birthDateString: string, eventDateString: string) => {
   if (!birthDateString) return 0;
@@ -47,6 +48,7 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
   const router = useRouter();
   const [step, setStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [agreed, setAgreed] = useState(false);
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -134,6 +136,7 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
   };
 
   const onSubmit = async (data: FormValues) => {
+    if (!agreed) return;
     setIsSubmitting(true);
     if (data.registrationType === 'Individu') {
       data.participants[0].name = data.koordinatorName;
@@ -433,6 +436,23 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
                 </div>
               </div>
             </div>
+
+            <div className="flex items-start space-x-3 pt-4 px-2">
+              <input 
+                type="checkbox" 
+                id="terms-form" 
+                checked={agreed}
+                onChange={(e) => setAgreed(e.target.checked)}
+                className="mt-1 h-5 w-5 rounded border-input bg-background text-primary shadow-sm cursor-pointer accent-primary"
+              />
+              <label htmlFor="terms-form" className="text-sm text-muted-foreground leading-relaxed select-none cursor-pointer">
+                Saya menyetujui{' '}
+                <Link href="/terms-and-conditions" target="_blank" className="text-primary hover:underline font-semibold">Terms & Conditions</Link>,{' '}
+                <Link href="/privacy-policy" target="_blank" className="text-primary hover:underline font-semibold">Privacy Policy</Link>, dan{' '}
+                <Link href="/refund-policy" target="_blank" className="text-primary hover:underline font-semibold">Refund Policy</Link>{' '}
+                Sangsakala.com
+              </label>
+            </div>
           </div>
         )}
 
@@ -444,7 +464,7 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
           {step < 4 ? (
             <Button type="button" onClick={nextStep}>Selanjutnya</Button>
           ) : (
-            <Button type="submit" disabled={isSubmitting} size="lg" className="px-8 shadow-md">
+            <Button type="submit" disabled={isSubmitting || !agreed} size="lg" className="px-8 shadow-md disabled:opacity-50 disabled:cursor-not-allowed">
               {isSubmitting ? 'Memproses...' : 'Selesaikan Pendaftaran'}
             </Button>
           )}
