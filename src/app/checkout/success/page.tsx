@@ -86,7 +86,9 @@ Berikut saya lampirkan bukti transfernya. Terima kasih!`;
 
      <div className="space-y-1 mb-6">
       <p className="text-sm text-muted-foreground mb-2">
-       Ke rekening resmi yayasan:
+       {order.type === "donation" 
+        ? "Ke rekening resmi yayasan:" 
+        : "Ke rekening resmi penyelenggara event:"}
       </p>
       <p className="font-bold text-xl">{order.bankInfo?.bank}</p>
       <p className="font-bold text-3xl tracking-wider py-1">
