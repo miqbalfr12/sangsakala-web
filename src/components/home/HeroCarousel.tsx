@@ -124,7 +124,7 @@ export function HeroCarousel() {
      />
      <div
       className="absolute inset-0 bg-no-repeat bg-contain bg-center opacity-80 hidden md:block"
-      style={{backgroundImage: "url('/images/hero_section_sambutan.jpeg')"}}
+      style={{backgroundImage: "url('/images/hero-section-sambutan.jpeg')"}}
      />
      <Link
       href="/sambutan"

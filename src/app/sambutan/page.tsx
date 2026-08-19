@@ -26,7 +26,7 @@ export default function SambutanPage() {
        priority
       />
       <Image
-       src="/images/hero_section_sambutan.jpeg"
+       src="/images/hero-section-sambutan.jpeg"
        alt="Sambutan Founder Sangsakala (Desktop)"
        width={1200}
        height={800}
