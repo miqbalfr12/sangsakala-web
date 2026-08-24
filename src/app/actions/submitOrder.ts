@@ -1,25 +1,130 @@
-'use server';
+"use server";
 
 export async function submitToGoogleSheets(data: any) {
-  const scriptUrl = process.env.URL_script_google;
-  
-  if (!scriptUrl) {
-    console.warn("URL_script_google is not defined in environment variables. Simulating success for MVP.");
-    return { success: true };
-  }
+ const scriptUrl = process.env.URL_script_google;
 
+ // 1. Generate unique IDs for participants
+ if (data.type === "registration" && data.participants) {
+  data.participants.forEach((p: any) => {
+   // Generate only if not already provided by client
+   if (!p.uniqueId) {
+    const randomStr = Math.random().toString(36).substring(2, 8).toUpperCase();
+    p.uniqueId = `P-${randomStr}`;
+   }
+  });
+ }
+
+ // 2. Format & Send WhatsApp Message via WABot Local API
+ if (data.type === "registration" && data.whatsapp) {
   try {
-    const res = await fetch(scriptUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
+   let waMessage = `✅ *PENDAFTARAN BERHASIL DITERIMA*\n\n`;
+   waMessage += `Halo *${data.koordinatorName}*,\nTerima kasih telah mendaftar di event *${data.eventName}*.\n\n`;
+   waMessage += `Order ID: ${data.orderId}\n`;
+   waMessage += `Tipe: ${data.registrationType}\n`;
+   waMessage += `Klub/Utusan: ${data.klub}\n\n`;
+   waMessage += `*DATA PESERTA:*\n`;
+
+   data.participants.forEach((p: any, index: number) => {
+    waMessage += `[${p.uniqueId}] ${p.name}\n> Kategori : ${p.categoryIds.join(", ")} \n`;
+   });
+
+   waMessage += `\n*Total Tagihan: Rp ${data.totalPrice.toLocaleString("id-ID")}*\n\n`;
+   
+   const isIndividu = data.registrationType === "Individu";
+   const dashboardId = isIndividu && data.participants && data.participants.length > 0 
+      ? `peserta=${data.participants[0].uniqueId}` 
+      : `kolektif=${data.orderId}`;
+      
+   waMessage += `Harap segera melakukan transfer pembayaran dan upload bukti transfer melalui link berikut:\n`;
+   waMessage += `👉 http://localhost:3000/dashboard?${dashboardId}\n\n`;
+   waMessage += `Abaikan pesan ini jika Anda sudah melakukan pembayaran. Terima kasih.`;
+
+   // Kirim webhook ke sangsakala-wabot
+   // Menggunakan URL_WABOT dari .env.local (jika ada), jika tidak gunakan localhost lokal
+   const wabotUrl =
+    process.env.URL_WABOT || "http://localhost:3001/webhook-kirim";
+
+   // Kirim ke Peserta
+   await fetch(wabotUrl, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+     nomor: data.whatsapp,
+     pesan: waMessage,
+    }),
+   });
+   console.log(
+    "WhatsApp bot notification triggered successfully to participant",
+   );
+
+   // Kirim notifikasi ke Admin/Panitia Event
+   if (data.contacts && Array.isArray(data.contacts)) {
+    let adminMessage = `🚨 *PENDAFTARAN BARU MASUK!* 🚨\n\n`;
+    adminMessage += `Ada pendaftaran baru untuk event *${data.eventName}*.\n\n`;
+    adminMessage += `Order ID: ${data.orderId}\n`;
+    adminMessage += `Tipe: ${data.registrationType}\n`;
+    adminMessage += `Penanggung Jawab: ${data.koordinatorName}\n`;
+    adminMessage += `Klub: ${data.klub}\n`;
+    adminMessage += `WhatsApp: ${data.whatsapp}\n\n`;
+
+    adminMessage += `*DATA PESERTA:*\n`;
+    data.participants.forEach((p: any, index: number) => {
+     adminMessage += `[${p.uniqueId}] ${p.name}\n> Kategori : ${p.categoryIds.join(", ")} \n`;
     });
-    
-    return { success: true };
-  } catch (err) {
-    console.error('Error pushing data to google script:', err);
-    // Untuk MVP, kita kembalikan success agar user tetap bisa lanjut konfirmasi WhatsApp 
-    // meskipun integrasi belum sempurna atau terhalang CORS di Google Script.
-    return { success: true }; 
+
+    adminMessage += `\n*Total Tagihan: Rp ${data.totalPrice.toLocaleString("id-ID")}*\n\n`;
+    adminMessage += `Silakan pantau dan konfirmasi jika bukti transfer sudah dikirim oleh pendaftar.`;
+
+    for (const contact of data.contacts) {
+     if (contact.phone) {
+      try {
+       await fetch(wabotUrl, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+         nomor: contact.phone,
+         pesan: adminMessage,
+        }),
+       });
+       console.log(
+        `WhatsApp bot notification triggered to admin: ${contact.name}`,
+       );
+      } catch (err) {
+       console.error(`Failed to send to admin ${contact.name}`, err);
+      }
+     }
+    }
+   }
+  } catch (waError) {
+   console.error(
+    "Failed to send WhatsApp notification via bot. Is WABot running on port 3001?",
+    waError,
+   );
+   // Kita tidak melakukan throw error agar data tetap masuk ke Google Sheet meski WA bot mati
   }
+ }
+
+ // 3. Kirim data ke Google Sheets
+ if (!scriptUrl) {
+  console.warn(
+   "URL_script_google is not defined in environment variables. Simulating success for MVP.",
+  );
+  return {success: true};
+ }
+
+ try {
+  const res = await fetch(scriptUrl, {
+   method: "POST",
+   headers: {"Content-Type": "application/json"},
+   body: JSON.stringify(data),
+  });
+
+  console.log(data);
+  console.log(res);
+
+  return {success: true};
+ } catch (err) {
+  console.error("Error pushing data to google script:", err);
+  return {success: true};
+ }
 }

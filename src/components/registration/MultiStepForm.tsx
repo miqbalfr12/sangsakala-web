@@ -35,6 +35,7 @@ const formSchema = z.object({
     z.object({
       name: z.string().min(2, 'Nama peserta harus diisi'),
       email: z.string().email('Format email tidak valid').or(z.literal('')).optional(),
+      whatsapp: z.string().optional(),
       gender: z.string().optional(),
       birthDate: z.string().optional(),
       categoryIds: z.array(z.string()).min(1, 'Minimal pilih satu kategori'),
@@ -58,7 +59,7 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
       email: '',
       klub: '',
       whatsapp: '',
-      participants: [{ name: '', email: '', gender: '', birthDate: '', categoryIds: [] }],
+      participants: [{ name: '', email: '', whatsapp: '', gender: '', birthDate: '', categoryIds: [] }],
     },
   });
 
@@ -239,7 +240,7 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
                 className={`border p-4 rounded-lg cursor-pointer transition-all ${watchAll.registrationType === 'Kolektif' ? 'border-primary bg-primary/5 ring-1 ring-primary' : 'hover:border-primary/50'}`}
                 onClick={() => {
                   form.setValue('registrationType', 'Kolektif');
-                  if (fields.length === 0) append({ name: '', email: '', gender: 'L', birthDate: '', categoryIds: [] });
+                  if (fields.length === 0) append({ name: '', email: '', whatsapp: '', gender: 'L', birthDate: '', categoryIds: [] });
                 }}
               >
                 <div className="font-bold">Kolektif / Klub</div>
@@ -340,7 +341,7 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
                       </button>
                     )}
                     <h4 className="font-bold mb-4">Peserta #{index + 1}</h4>
-                    <div className="grid sm:grid-cols-2 gap-4 mb-4">
+                    <div className="grid sm:grid-cols-3 gap-4 mb-4">
                       <div className="space-y-2">
                         <Label>Nama Lengkap</Label>
                         <Input placeholder="Nama peserta..." {...form.register(`participants.${index}.name`)} />
@@ -351,6 +352,10 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
                       <div className="space-y-2">
                         <Label>Email (Opsional)</Label>
                         <Input type="email" placeholder="Email jika ada..." {...form.register(`participants.${index}.email`)} />
+                      </div>
+                      <div className="space-y-2">
+                        <Label>No Kontak/WA (Opsional)</Label>
+                        <Input type="tel" placeholder="08..." {...form.register(`participants.${index}.whatsapp`)} />
                       </div>
                     </div>
                     <div className="grid sm:grid-cols-2 gap-4 mb-4 bg-muted/10 p-4 rounded-lg border">
@@ -394,7 +399,7 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
               ))}
             </div>
             
-            <Button type="button" variant="outline" className="w-full border-dashed border-2 hover:bg-muted/50 h-12" onClick={() => append({ name: '', email: '', gender: 'L', birthDate: '', categoryIds: [] })}>
+            <Button type="button" variant="outline" className="w-full border-dashed border-2 hover:bg-muted/50 h-12" onClick={() => append({ name: '', email: '', whatsapp: '', gender: 'L', birthDate: '', categoryIds: [] })}>
               + Tambah Peserta Baru
             </Button>
           </div>

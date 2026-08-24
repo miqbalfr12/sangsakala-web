@@ -110,8 +110,10 @@ export const events: EventData[] = [
    accountNumber: "4460447688",
   },
   contacts: [
-   {name: "Ery", phone: "0821-7381-4916"},
-   {name: "Ratih", phone: "0881-0223-99080"},
+   //    {name: "Ery", phone: "0821-7381-4916"},
+   //    {name: "Ratih", phone: "0881-0223-99080"},
+   //    {name: "Apih", phone: "082-1159-75090"},
+   {name: "Iqbal", phone: "0895-3961-61325"},
   ],
  },
  {
