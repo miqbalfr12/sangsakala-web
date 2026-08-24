@@ -101,7 +101,7 @@ Berikut saya lampirkan bukti transfernya. Terima kasih!`;
 
    <div className="space-y-4 max-w-md mx-auto">
     <a
-     href={`http://localhost:3000/dashboard?${order.registrationType === "Individu" && order.participants?.length > 0 ? 'peserta=' + order.participants[0].uniqueId : 'kolektif=' + order.orderId}`}
+     href={`${order.eventSlug ? `https://${order.eventSlug}.sangsakala.com` : 'http://localhost:3000'}/dashboard?${order.registrationType === "Individu" && order.participants?.length > 0 ? 'peserta=' + order.participants[0].uniqueId : 'kolektif=' + order.orderId}`}
      target="_blank"
      rel="noopener noreferrer"
      className=" inline-flex items-center justify-center rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 h-16 w-full text-lg bg-blue-600 hover:bg-blue-700 text-white shadow-lg">

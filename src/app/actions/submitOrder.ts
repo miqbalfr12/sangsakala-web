@@ -25,18 +25,23 @@ export async function submitToGoogleSheets(data: any) {
    waMessage += `*DATA PESERTA:*\n`;
 
    data.participants.forEach((p: any, index: number) => {
-    waMessage += `[${p.uniqueId}] ${p.name}\n> Kategori : ${p.categoryIds.join(", ")} \n`;
+    waMessage += `[${p.uniqueId}] ${p.name} ${p.asalSekolah ? `(${p.asalSekolah})` : ""}\n> Kategori : ${p.categoryIds.join(", ")} \n`;
    });
 
    waMessage += `\n*Total Tagihan: Rp ${data.totalPrice.toLocaleString("id-ID")}*\n\n`;
-   
+
    const isIndividu = data.registrationType === "Individu";
-   const dashboardId = isIndividu && data.participants && data.participants.length > 0 
-      ? `peserta=${data.participants[0].uniqueId}` 
-      : `kolektif=${data.orderId}`;
-      
+   const dashboardId =
+    isIndividu && data.participants && data.participants.length > 0
+     ? `peserta=${data.participants[0].uniqueId}`
+     : `kolektif=${data.orderId}`;
+
+   const dashboardBaseUrl = data.eventSlug
+    ? `https://${data.eventSlug}.sangsakala.com`
+    : `http://localhost:3000`;
+
    waMessage += `Harap segera melakukan transfer pembayaran dan upload bukti transfer melalui link berikut:\n`;
-   waMessage += `👉 http://localhost:3000/dashboard?${dashboardId}\n\n`;
+   waMessage += `👉 ${dashboardBaseUrl}/dashboard?${dashboardId}\n\n`;
    waMessage += `Abaikan pesan ini jika Anda sudah melakukan pembayaran. Terima kasih.`;
 
    // Kirim webhook ke sangsakala-wabot
@@ -69,7 +74,7 @@ export async function submitToGoogleSheets(data: any) {
 
     adminMessage += `*DATA PESERTA:*\n`;
     data.participants.forEach((p: any, index: number) => {
-     adminMessage += `[${p.uniqueId}] ${p.name}\n> Kategori : ${p.categoryIds.join(", ")} \n`;
+     adminMessage += `[${p.uniqueId}] ${p.name} ${p.asalSekolah ? `(${p.asalSekolah})` : ""}\n> Kategori : ${p.categoryIds.join(", ")} \n`;
     });
 
     adminMessage += `\n*Total Tagihan: Rp ${data.totalPrice.toLocaleString("id-ID")}*\n\n`;
@@ -119,8 +124,8 @@ export async function submitToGoogleSheets(data: any) {
    body: JSON.stringify(data),
   });
 
-  console.log(data);
-  console.log(res);
+  const responseText = await res.text();
+  console.log("GAS Response:", responseText);
 
   return {success: true};
  } catch (err) {

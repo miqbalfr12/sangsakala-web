@@ -37,8 +37,8 @@ export interface EventData {
 export const events: EventData[] = [
  {
   id: "1",
-  title: "Indonesian Horsebow Competition 2026",
-  slug: "indonesian-horsebow-competition-2026",
+  title: "Indonesia Horsebow Competition 2026",
+  slug: "indonesia-horsebow-competition-2026",
   date: "2026-09-19",
   location: "Stadion Sepakbola Jayaraga, Kabupaten Garut",
   description: `Kejuaraan panahan tradisional bergengsi ini merupakan inisiatif dari Yayasan WALUYA RAHMAT INSANI NUSANTARA yang dalam pelaksanaannya dipercayakan penuh kepada FESPATI Pengcab Garut. Ajang ini bertujuan menjadi wadah silaturahmi yang erat sekaligus arena pembinaan atlet panahan horsebow berprestasi dari usia dini hingga dewasa di seluruh Nusantara. Guna memastikan kompetisi berjalan secara profesional, transparan, dan terstruktur, seluruh manajemen event mulai dari pendaftaran dinamis peserta hingga sistem pencatatan skor ( live scoring ) dikelola secara eksklusif menggunakan Sangsakala.com (Horsebow Competition Management System).`,

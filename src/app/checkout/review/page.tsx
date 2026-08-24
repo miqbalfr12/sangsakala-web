@@ -37,10 +37,13 @@ export default function CheckoutReviewPage() {
   setIsSubmitting(true);
 
   const orderId = `ORD-${Date.now()}`;
-  const updatedParticipants = order.participants?.map((p: any) => ({
-   ...p,
-   uniqueId: p.uniqueId || `P-${Math.random().toString(36).substring(2, 8).toUpperCase()}`
-  })) || [];
+  const updatedParticipants =
+   order.participants?.map((p: any) => ({
+    ...p,
+    uniqueId:
+     p.uniqueId ||
+     `P-${Math.random().toString(36).substring(2, 8).toUpperCase()}`,
+   })) || [];
 
   // Kirim data ke API Google Sheets via Server Action
   await submitToGoogleSheets({
@@ -55,6 +58,7 @@ export default function CheckoutReviewPage() {
    participants: updatedParticipants,
    totalPrice: order.totalPrice,
    eventName: event.title,
+   eventSlug: event.slug,
    spreadsheetId: order.spreadsheetId,
    contacts: event.contacts,
   });
@@ -69,6 +73,7 @@ export default function CheckoutReviewPage() {
     bankInfo: event.bankInfo,
     contacts: event.contacts,
     eventName: event.title,
+    eventSlug: event.slug,
    }),
   );
 
@@ -100,16 +105,24 @@ export default function CheckoutReviewPage() {
        <span className="col-span-2 font-medium">{order.koordinatorName}</span>
       </div>
       <div className="grid grid-cols-3 gap-2 border-b pb-2">
-       <span className="text-muted-foreground">Email</span>
-       <span className="col-span-2 font-medium">{order.email}</span>
-      </div>
-      <div className="grid grid-cols-3 gap-2 border-b pb-2">
        <span className="text-muted-foreground">Klub/Utusan</span>
        <span className="col-span-2 font-medium">{order.klub}</span>
       </div>
-      <div className="grid grid-cols-3 gap-2">
+      {order.registrationType === "Individu" && (
+       <div className="grid grid-cols-3 gap-2 border-b pb-2">
+        <span className="text-muted-foreground">Asal Sekolah</span>
+        <span className="col-span-2 font-medium">
+         {order.participants[0].asalSekolah}
+        </span>
+       </div>
+      )}
+      <div className="grid grid-cols-3 border-b gap-2  pb-2">
        <span className="text-muted-foreground">WhatsApp</span>
        <span className="col-span-2 font-medium">{order.whatsapp}</span>
+      </div>
+      <div className="grid grid-cols-3 gap-2 border-b pb-2">
+       <span className="text-muted-foreground">Email</span>
+       <span className="col-span-2 font-medium">{order.email}</span>
       </div>
      </CardContent>
     </Card>
@@ -130,7 +143,9 @@ export default function CheckoutReviewPage() {
            key={`${i}-${catIdx}`}
            className="flex justify-between items-center text-sm border-b pb-2">
            <div>
-            <div className="font-medium text-base">{displayName || "-"}</div>
+            <div className="font-medium text-base">
+             {displayName || "-"} {p.asalSekolah ? `(${p.asalSekolah})` : ""}
+            </div>
             <div className="text-muted-foreground">
              {cat?.name || "-"} {p.email ? `(${p.email})` : ""}
             </div>
