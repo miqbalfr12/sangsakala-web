@@ -7,6 +7,7 @@ import {events} from "@/lib/data";
 import {Button} from "@/components/ui/button";
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card";
 import {submitToGoogleSheets} from "@/app/actions/submitOrder";
+import { toast } from 'sonner';
 
 export default function CheckoutReviewPage() {
  const router = useRouter();
@@ -46,7 +47,7 @@ export default function CheckoutReviewPage() {
    })) || [];
 
   // Kirim data ke API Google Sheets via Server Action
-  await submitToGoogleSheets({
+  const response = await submitToGoogleSheets({
    type: "registration",
    orderId: orderId,
    registrationType: order.registrationType,
@@ -62,6 +63,14 @@ export default function CheckoutReviewPage() {
    spreadsheetId: order.spreadsheetId,
    contacts: event.contacts,
   });
+
+  console.log("Server Action Response:", response);
+
+  if (response && response.success === false) {
+   toast.error(response.message || "Terjadi kesalahan saat memproses pendaftaran.");
+   setIsSubmitting(false);
+   return;
+  }
 
   // Simpan data untuk halaman sukses
   localStorage.setItem(

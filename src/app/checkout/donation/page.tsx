@@ -7,6 +7,7 @@ import {Input} from "@/components/ui/input";
 import {Label} from "@/components/ui/label";
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card";
 import {submitToGoogleSheets} from "@/app/actions/submitOrder";
+import { toast } from 'sonner';
 
 export default function DonationCheckoutPage({
  searchParams,
@@ -49,7 +50,13 @@ export default function DonationCheckoutPage({
    bankInfo: bankInfo,
   };
 
-  await submitToGoogleSheets(orderData);
+  const response = await submitToGoogleSheets(orderData);
+
+  if (response && response.success === false) {
+   toast.error(response.message || "Terjadi kesalahan saat memproses donasi.");
+   setIsSubmitting(false);
+   return;
+  }
 
   localStorage.setItem("sangsakala_success_order", JSON.stringify(orderData));
   router.push("/checkout/success");
