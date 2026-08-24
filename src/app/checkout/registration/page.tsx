@@ -13,7 +13,7 @@ export async function generateMetadata({
 
   if (!event) return {};
 
-  const ogImage = event.slug === 'indonesian-horsebow-competition-2026' 
+  const ogImage = event.slug === 'indonesia-horsebow-competition-2026' 
     ? '/images/opengraph-ihc.jpg' 
     : event.imageUrl;
 
