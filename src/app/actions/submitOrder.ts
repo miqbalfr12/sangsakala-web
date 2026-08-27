@@ -1,5 +1,5 @@
 "use server";
-import { events } from "@/lib/data";
+import {events} from "@/lib/data";
 
 export async function submitToGoogleSheets(data: any) {
  const scriptUrl = process.env.URL_script_google;
@@ -17,14 +17,14 @@ export async function submitToGoogleSheets(data: any) {
   // [SECURITY PATCH] Recalculate totalPrice securely on server
   const event = events.find((e) => e.slug === data.eventSlug);
   if (event) {
-    let secureTotalPrice = 0;
-    data.participants.forEach((p: any) => {
-      p.categoryIds?.forEach((catId: string) => {
-        const category = event.categories.find((c) => c.id === catId);
-        if (category) secureTotalPrice += category.price;
-      });
+   let secureTotalPrice = 0;
+   data.participants.forEach((p: any) => {
+    p.categoryIds?.forEach((catId: string) => {
+     const category = event.categories.find((c) => c.id === catId);
+     if (category) secureTotalPrice += category.price;
     });
-    data.totalPrice = secureTotalPrice; // Override malicious client data
+   });
+   data.totalPrice = secureTotalPrice; // Override malicious client data
   }
  }
 
@@ -67,24 +67,26 @@ export async function submitToGoogleSheets(data: any) {
    const wabotRes = await fetch(wabotUrl, {
     method: "POST",
     headers: {
-      "Content-Type": "application/json",
-      "x-api-key": process.env.WABOT_API_KEY || "SANGSAKALA_RAHASIA_123"
+     "Content-Type": "application/json",
+     "x-api-key": process.env.WABOT_API_KEY || "SANGSAKALA_RAHASIA_123",
     },
     body: JSON.stringify({
      nomor: data.whatsapp,
      pesan: waMessage,
     }),
    });
-   
+
    // BAGIAN PENTING: Cek apakah Wabot menolak nomornya (misal 404 Unregistered)
    if (!wabotRes.ok) {
-     const errData = await wabotRes.json().catch(() => ({}));
-     console.error("Wabot menolak pengiriman ke peserta:", errData);
-     // Langsung lempar error agar tidak tersimpan ke Google Sheets
-     return { 
-       success: false, 
-       message: errData.error || "Nomor WhatsApp tidak valid atau tidak terdaftar di WhatsApp. Harap periksa kembali." 
-     };
+    const errData = await wabotRes.json().catch(() => ({}));
+    console.error("Wabot menolak pengiriman ke peserta:", errData);
+    // Langsung lempar error agar tidak tersimpan ke Google Sheets
+    return {
+     success: false,
+     message:
+      errData.error ||
+      "Nomor WhatsApp tidak valid atau tidak terdaftar di WhatsApp. Harap periksa kembali.",
+    };
    }
 
    console.log(
@@ -115,8 +117,8 @@ export async function submitToGoogleSheets(data: any) {
        await fetch(wabotUrl, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
-          "x-api-key": process.env.WABOT_API_KEY || "SANGSAKALA_RAHASIA_123"
+         "Content-Type": "application/json",
+         "x-api-key": process.env.WABOT_API_KEY || "SANGSAKALA_RAHASIA_123",
         },
         body: JSON.stringify({
          nomor: contact.phone,

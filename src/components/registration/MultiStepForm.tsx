@@ -63,6 +63,11 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
  const [step, setStep] = useState(1);
  const [isSubmitting, setIsSubmitting] = useState(false);
  const [agreed, setAgreed] = useState(false);
+ const [alertModal, setAlertModal] = useState({
+  isOpen: false,
+  title: "",
+  message: "",
+ });
 
  const form = useForm<FormValues>({
   resolver: zodResolver(formSchema),
@@ -211,6 +216,15 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
   const age = p.birthDate ? calculateAge(p.birthDate, eventData.date) : null;
 
   const availableCategories = eventData.categories.filter((cat) => {
+   // Sembunyikan kategori Official dari daftar kategori utama atlet di pendaftaran Individu
+   if (
+    watchAll.registrationType === "Individu" &&
+    index === 0 &&
+    cat.isOfficial
+   ) {
+    return false;
+   }
+
    if (cat.isOfficial) return true;
    if (!hasProfile) return false;
    if (cat.gender && cat.gender !== "All" && cat.gender !== p.gender)
@@ -225,8 +239,8 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
     {!hasProfile && (
      <div className="text-sm text-muted-foreground italic border p-3 rounded-md bg-muted/20">
       Kategori atlet akan muncul setelah Jenis Kelamin dan Tanggal Lahir diisi.
-      Untuk pendaftaran Official/Pendamping, Anda bisa langsung memilih opsi di
-      bawah ini.
+      {watchAll.registrationType === "Kolektif" &&
+       " Untuk pendaftaran Official/Pendamping, Anda bisa langsung memilih opsi di bawah ini."}
      </div>
     )}
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -243,6 +257,40 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
          onChange={(e) => {
           const currentIds =
            form.getValues(`participants.${index}.categoryIds`) || [];
+
+          if (e.target.checked) {
+           const isChoosingOfficial = cat.isOfficial;
+           const hasAthlete = currentIds.some(
+            (id: string) =>
+             !eventData.categories.find((c) => c.id === id)?.isOfficial,
+           );
+           const hasOfficial = currentIds.some(
+            (id: string) =>
+             eventData.categories.find((c) => c.id === id)?.isOfficial,
+           );
+
+           if (isChoosingOfficial && hasAthlete) {
+            setAlertModal({
+             isOpen: true,
+             title: "Konflik Kategori",
+             message:
+              "Satu nama peserta tidak bisa didaftarkan sebagai Atlet dan Official sekaligus.\n\nJika Anda ingin mendaftar/membawa Official, silakan klik tombol '+ Tambah Official' (Individu) atau '+ Tambah Peserta' baru khusus untuk Official (Kolektif).",
+            });
+            e.preventDefault();
+            return;
+           }
+           if (!isChoosingOfficial && hasOfficial) {
+            setAlertModal({
+             isOpen: true,
+             title: "Konflik Kategori",
+             message:
+              "Peserta ini sudah didaftarkan sebagai Official.\n\nSilakan '+ Tambah Peserta' baru jika ingin mendaftarkan Atlet (Kolektif).",
+            });
+            e.preventDefault();
+            return;
+           }
+          }
+
           if (eventData.allowMultipleCategories) {
            if (e.target.checked) {
             form.setValue(
@@ -460,6 +508,91 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
            </p>
           )}
          </div>
+
+         <div className="space-y-4 pt-4 border-t mt-4">
+          <h4 className="font-bold text-sm text-primary">
+           Tambahkan Official / Pendamping (Opsional)
+          </h4>
+
+          {fields.length > 1 && (
+           <div className="space-y-3">
+            {fields.map((field, idx) => {
+             if (idx === 0) return null; // Skip athlete
+             return (
+              <div
+               key={field.id}
+               className="relative p-4 border rounded-lg bg-muted/10 animate-in fade-in slide-in-from-top-2">
+               <div className="flex justify-between items-center mb-2">
+                <Label className="font-bold text-base">
+                 Data Official {idx}
+                </Label>
+                <button
+                 type="button"
+                 onClick={() => remove(idx)}
+                 className="text-xs text-destructive hover:underline font-bold">
+                 Hapus
+                </button>
+               </div>
+
+               <div className="space-y-3 mt-2">
+                <div>
+                 <Label className="text-xs text-muted-foreground">
+                  Nama Official / Pelatih
+                 </Label>
+                 <Input
+                  placeholder="Nama lengkap pelatih/official..."
+                  className="mt-1"
+                  {...form.register(`participants.${idx}.name` as const)}
+                 />
+                 {form.formState.errors.participants?.[idx]?.name && (
+                  <p className="text-xs text-destructive mt-1">
+                   {form.formState.errors.participants[idx]?.name?.message}
+                  </p>
+                 )}
+                </div>
+
+                <div>
+                 <Label className="text-xs text-muted-foreground">
+                  Nomor WhatsApp Aktif
+                 </Label>
+                 <Input
+                  type="tel"
+                  placeholder="08123456789"
+                  className="mt-1"
+                  {...form.register(`participants.${idx}.whatsapp` as const)}
+                 />
+                 {form.formState.errors.participants?.[idx]?.whatsapp && (
+                  <p className="text-xs text-destructive mt-1">
+                   {form.formState.errors.participants[idx]?.whatsapp?.message}
+                  </p>
+                 )}
+                </div>
+               </div>
+
+               <div className="opacity-0 h-0 overflow-hidden">
+                {renderCategorySelector(idx)}
+               </div>
+              </div>
+             );
+            })}
+           </div>
+          )}
+
+          <Button
+           type="button"
+           variant="outline"
+           className="w-full border-dashed border-2 hover:bg-muted/50"
+           onClick={() => {
+            const officialCat = eventData.categories.find((c) => c.isOfficial);
+            append({
+             name: "",
+             gender: "L", // Default
+             categoryIds: officialCat ? [officialCat.id] : [],
+            });
+           }}>
+           + Tambah Official / Pendamping
+          </Button>
+         </div>
         </div>
        )}
       </div>
@@ -488,7 +621,7 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
             ✕ Hapus Peserta
            </button>
           )}
-          <h4 className="font-bold mb-4">Peserta #{index + 1}</h4>
+          <h4 className="font-bold mb-4">Peserta / Official #{index + 1}</h4>
           <div className="grid sm:grid-cols-2 gap-4 mb-4">
            <div className="space-y-2">
             <Label>Nama Lengkap</Label>
@@ -636,7 +769,7 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
        <div className="border rounded-lg divide-y bg-background">
         {watchAll.participants.map((p, i) => {
          const displayName =
-          watchAll.registrationType === "Individu"
+          watchAll.registrationType === "Individu" && i === 0
            ? watchAll.koordinatorName
            : p.name;
          return p.categoryIds.map((catId, catIdx) => {
@@ -726,13 +859,34 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
      ) : (
       <Button
        type="submit"
-       disabled={isSubmitting || !agreed}
+       disabled={!agreed || isSubmitting}
        size="lg"
        className="px-8 shadow-md disabled:opacity-50 disabled:cursor-not-allowed">
        {isSubmitting ? "Memproses..." : "Selesaikan Pendaftaran"}
       </Button>
      )}
     </div>
+
+    {/* Custom Alert Modal */}
+    {alertModal.isOpen && (
+     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4 animate-in fade-in duration-200">
+      <div className="bg-background border rounded-lg shadow-xl max-w-sm w-full p-6 animate-in zoom-in-95">
+       <h3 className="text-lg font-bold text-destructive mb-3">
+        {alertModal.title}
+       </h3>
+       <p className="text-sm text-muted-foreground whitespace-pre-line mb-6 leading-relaxed">
+        {alertModal.message}
+       </p>
+       <div className="flex justify-end">
+        <Button
+         type="button"
+         onClick={() => setAlertModal({...alertModal, isOpen: false})}>
+         Mengerti
+        </Button>
+       </div>
+      </div>
+     </div>
+    )}
    </form>
   </div>
  );
