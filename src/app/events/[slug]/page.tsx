@@ -77,6 +77,15 @@ export default async function EventDetailPage({
         💬 Gabung Grup WhatsApp
        </a>
       )}
+      {event.scoreUrl && (
+       <a
+        href={event.scoreUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-sm font-medium text-primary hover:underline bg-primary/10 px-3 py-1.5 rounded-md">
+        📊 List Peserta / Live Score
+       </a>
+      )}
      </div>
 
      <p className="text-foreground leading-relaxed mb-8 text-justify ">

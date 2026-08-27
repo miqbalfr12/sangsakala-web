@@ -40,6 +40,15 @@ export default function Home() {
           className="inline-flex w-full items-center justify-center rounded-md bg-primary h-10 px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors">
           Daftar Sekarang
          </Link>
+         {event.scoreUrl && (
+          <Link
+           href={event.scoreUrl}
+           target="_blank"
+           rel="noopener noreferrer"
+           className="inline-flex w-full items-center justify-center rounded-md border border-input bg-background h-10 px-4 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-colors mt-2">
+           List Peserta / Live Score
+          </Link>
+         )}
         </div>
        </div>
       ))}
