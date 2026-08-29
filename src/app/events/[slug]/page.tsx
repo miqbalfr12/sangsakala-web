@@ -2,6 +2,7 @@ import {events} from "@/lib/data";
 import {notFound} from "next/navigation";
 import Link from "next/link";
 import {Metadata} from "next";
+import EventTimeline from "@/components/EventTimeline";
 
 export async function generateMetadata({
   params,
@@ -42,6 +43,11 @@ export default async function EventDetailPage({
 
  return (
   <div className="container mx-auto px-4 py-12 max-w-5xl">
+   {event.spreadsheetId && (
+    <div className="mb-12">
+     <EventTimeline spreadsheetId={event.spreadsheetId} title={event.title} />
+    </div>
+   )}
    <div className="grid md:grid-cols-2 gap-12">
     {/* Left Col: Image & Details */}
     <div>
