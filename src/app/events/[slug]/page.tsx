@@ -3,6 +3,7 @@ import {notFound} from "next/navigation";
 import Link from "next/link";
 import {Metadata} from "next";
 import EventTimeline from "@/components/EventTimeline";
+import SponsorMarquee from "@/components/SponsorMarquee";
 
 export async function generateMetadata({
   params,
@@ -46,6 +47,9 @@ export default async function EventDetailPage({
    {event.spreadsheetId && (
     <div className="mb-12">
      <EventTimeline spreadsheetId={event.spreadsheetId} title={event.title} />
+     {event.slug === 'indonesia-horsebow-competition-2026' && (
+      <SponsorMarquee />
+     )}
     </div>
    )}
    <div className="grid md:grid-cols-2 gap-12">
