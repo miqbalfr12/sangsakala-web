@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {events} from "@/lib/data";
 import { HeroCarousel } from "@/components/home/HeroCarousel";
+import SponsorMarquee from "@/components/SponsorMarquee";
 
 export default function Home() {
  const upcomingEvents = events.filter((e) => e.status === "upcoming");
@@ -9,6 +10,13 @@ export default function Home() {
  return (
   <div className="flex flex-col min-h-screen">
    <HeroCarousel />
+
+   {/* Sponsor Section */}
+   <section className="bg-muted/10 border-b border-border">
+    <div className="container mx-auto">
+     <SponsorMarquee />
+    </div>
+   </section>
 
    {/* Events Section */}
    <section className="py-16 container mx-auto px-4">
