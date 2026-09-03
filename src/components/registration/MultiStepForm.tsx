@@ -116,8 +116,10 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
      "koordinatorName",
      "email",
      "klub",
-     "whatsapp",
-     "participants",
+       "provinsi",
+       "kabupatenKota",
+       "whatsapp",
+       "participants",
     ]);
     if (isValid) {
      setStep(4);
@@ -128,8 +130,10 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
      "koordinatorName",
      "email",
      "klub",
-     "whatsapp",
-    ]);
+       "provinsi",
+       "kabupatenKota",
+       "whatsapp",
+      ]);
    }
   }
 
