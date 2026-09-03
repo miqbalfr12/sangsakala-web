@@ -54,6 +54,8 @@ export default function CheckoutReviewPage() {
    koordinatorName: order.koordinatorName,
    email: order.email,
    klub: order.klub,
+     provinsi: order.provinsi,
+     kabupatenKota: order.kabupatenKota,
    categoryIds: order.categoryIds,
    whatsapp: order.whatsapp,
    participants: updatedParticipants,

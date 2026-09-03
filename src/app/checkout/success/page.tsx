@@ -45,6 +45,7 @@ Berikut saya lampirkan bukti transfernya. Terima kasih!`;
 Tipe: ${order.registrationType}
 ${order.registrationType === "Individu" ? "Nama Pendaftar" : "Nama Koordinator"}: ${order.koordinatorName}
 Klub: ${order.klub}
+Wilayah: ${order.kabupatenKota}, ${order.provinsi}
 Total Tagihan: *Rp ${order.totalPrice.toLocaleString("id-ID")}*
 
 Saya sudah mentransfer ke rekening ${bank?.bank} ${bank?.accountNumber} a.n ${bank?.accountName}.
