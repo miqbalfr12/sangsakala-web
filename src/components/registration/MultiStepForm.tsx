@@ -36,6 +36,8 @@ const formSchema = z.object({
  koordinatorName: z.string().min(2, "Nama harus diisi"),
  email: z.string().email("Format email tidak valid"),
  klub: z.string().min(2, "Asal klub harus diisi"),
+   provinsi: z.string().min(2, "Provinsi harus diisi"),
+   kabupatenKota: z.string().min(2, "Kabupaten/Kota harus diisi"),
  whatsapp: z.string().min(9, "Nomor WhatsApp tidak valid"),
  participants: z
   .array(
@@ -76,6 +78,8 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
    koordinatorName: "",
    email: "",
    klub: "",
+     provinsi: "",
+     kabupatenKota: "",
    whatsapp: "",
    participants: [
     {
