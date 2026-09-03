@@ -444,8 +444,34 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
           />
          </div>
         )}
-        <div className="space-y-2">
-         <Label htmlFor="whatsapp">Nomor WhatsApp Aktif</Label>
+                  <div className="space-y-2">
+           <Label htmlFor="provinsi">Provinsi</Label>
+           <Input
+            id="provinsi"
+            placeholder="Jawa Barat..."
+            {...form.register("provinsi")}
+           />
+           {form.formState.errors.provinsi && (
+            <p className="text-sm text-destructive">
+             {form.formState.errors.provinsi.message}
+            </p>
+           )}
+          </div>
+          <div className="space-y-2">
+           <Label htmlFor="kabupatenKota">Kabupaten/Kota</Label>
+           <Input
+            id="kabupatenKota"
+            placeholder="Kota Bandung..."
+            {...form.register("kabupatenKota")}
+           />
+           {form.formState.errors.kabupatenKota && (
+            <p className="text-sm text-destructive">
+             {form.formState.errors.kabupatenKota.message}
+            </p>
+           )}
+          </div>
+          <div className="space-y-2">
+           <Label htmlFor="whatsapp">Nomor WhatsApp Aktif</Label>
          <Input
           id="whatsapp"
           type="tel"
@@ -760,9 +786,7 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
          <strong>Asal Sekolah:</strong> {watchAll.participants[0].asalSekolah}
         </p>
        )}
-       <p>
-        <strong>WhatsApp:</strong> {watchAll.whatsapp}
-       </p>
+       <p><strong>Wilayah:</strong> {watchAll.kabupatenKota}, {watchAll.provinsi}</p><p><strong>WhatsApp:</strong> {watchAll.whatsapp}</p>
        <p>
         <strong>Email:</strong> {watchAll.email}
        </p>
