@@ -119,6 +119,10 @@ export default function CheckoutReviewPage() {
        <span className="text-muted-foreground">Klub/Utusan</span>
        <span className="col-span-2 font-medium">{order.klub}</span>
       </div>
+        <div className="grid grid-cols-3 gap-2 border-b pb-2">
+         <span className="text-muted-foreground">Wilayah</span>
+         <span className="col-span-2 font-medium">{order.kabupatenKota}, {order.provinsi}</span>
+        </div>
       {order.registrationType === "Individu" && (
        <div className="grid grid-cols-3 gap-2 border-b pb-2">
         <span className="text-muted-foreground">Asal Sekolah</span>
