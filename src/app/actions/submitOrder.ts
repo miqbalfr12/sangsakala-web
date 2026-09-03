@@ -36,6 +36,7 @@ export async function submitToGoogleSheets(data: any) {
    waMessage += `Order ID: ${data.orderId}\n`;
    waMessage += `Tipe: ${data.registrationType}\n`;
    waMessage += `Klub/Utusan: ${data.klub}\n\n`;
+   waMessage += `Wilayah: ${data.kabupatenKota}, ${data.provinsi}\n\n`;
    waMessage += `*DATA PESERTA:*\n`;
 
    data.participants.forEach((p: any, index: number) => {
@@ -101,6 +102,7 @@ export async function submitToGoogleSheets(data: any) {
     adminMessage += `Tipe: ${data.registrationType}\n`;
     adminMessage += `Penanggung Jawab: ${data.koordinatorName}\n`;
     adminMessage += `Klub: ${data.klub}\n`;
+    adminMessage += `Wilayah: ${data.kabupatenKota}, ${data.provinsi}\n`;
     adminMessage += `WhatsApp: ${data.whatsapp}\n\n`;
 
     adminMessage += `*DATA PESERTA:*\n`;
