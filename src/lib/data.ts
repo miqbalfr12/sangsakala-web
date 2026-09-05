@@ -46,7 +46,7 @@ export const events: EventData[] = [
   scoreUrl: "https://indonesia-horsebow-competition-2026.sangsakala.com/",
   imageUrl: "/images/indonesian-horsebow.webp",
   thbUrl:
-   "https://drive.google.com/file/d/1GfTtHRGHS0bLRWS7rLkTqYTCOli1qFh_/view?usp=sharing",
+   "https://drive.google.com/file/d/1Sx8qwWznwG82bSlKzgEWgCx7yGBPq2dj/view?usp=drive_link",
   wagUrl: "https://chat.whatsapp.com/B6syLNyYb7W5ojCQSq09Jt",
   apresiasiJuara:
    "Medali Eksklusif, Sertifikat Nasional, dan Uang Pembinaan Total Jutaan Rupiah!",
