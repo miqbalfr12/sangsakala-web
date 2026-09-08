@@ -4,30 +4,32 @@ import Link from "next/link";
 import {Metadata} from "next";
 import EventTimeline from "@/components/EventTimeline";
 import SponsorMarquee from "@/components/SponsorMarquee";
+import EventCountdown from "@/components/EventCountdown";
 
 export async function generateMetadata({
-  params,
+ params,
 }: {
-  params: Promise<{slug: string}>;
+ params: Promise<{slug: string}>;
 }): Promise<Metadata> {
-  const resolvedParams = await params;
-  const event = events.find((e) => e.slug === resolvedParams.slug);
+ const resolvedParams = await params;
+ const event = events.find((e) => e.slug === resolvedParams.slug);
 
-  if (!event) return {};
+ if (!event) return {};
 
-  const ogImage = event.slug === 'indonesia-horsebow-competition-2026' 
-    ? '/images/opengraph-ihc.jpg' 
-    : event.imageUrl;
+ const ogImage =
+  event.slug === "indonesia-horsebow-competition-2026"
+   ? "/images/opengraph-ihc.jpg"
+   : event.imageUrl;
 
-  return {
-    title: `${event.title} | Sangsakala`,
-    description: event.description.substring(0, 150) + "...",
-    openGraph: {
-      title: `${event.title} | Sangsakala`,
-      description: event.description.substring(0, 150) + "...",
-      images: [ogImage],
-    },
-  };
+ return {
+  title: `${event.title} | Sangsakala`,
+  description: event.description.substring(0, 150) + "...",
+  openGraph: {
+   title: `${event.title} | Sangsakala`,
+   description: event.description.substring(0, 150) + "...",
+   images: [ogImage],
+  },
+ };
 }
 
 export default async function EventDetailPage({
@@ -44,14 +46,21 @@ export default async function EventDetailPage({
 
  return (
   <div className="container mx-auto px-4 py-12 max-w-5xl">
+   {/* countdown hari:jam:menit:detik ke batas pendaftaran dan hari pelaksanaan event */}
+   <EventCountdown
+    targetDate={event.date}
+    registrationEndDate={event.registrationEndDate}
+    registrationEndTime={event.registrationEndTime}
+    status={event.status}
+   />
    {event.spreadsheetId && (
     <div className="mb-12">
-     <EventTimeline spreadsheetId={event.spreadsheetId} title={event.title} />
-     {event.slug === 'indonesia-horsebow-competition-2026' && (
+     {event.slug === "indonesia-horsebow-competition-2026" && (
       <SponsorMarquee />
      )}
     </div>
    )}
+
    <div className="grid md:grid-cols-2 gap-12">
     {/* Left Col: Image & Details */}
     <div>
@@ -166,6 +175,15 @@ export default async function EventDetailPage({
      </div>
     </div>
    </div>
+
+   {event.spreadsheetId && (
+    <div className="mb-12 mt-6">
+     <EventTimeline
+      spreadsheetId={event.spreadsheetId}
+      title={event.title}
+     />
+    </div>
+   )}
   </div>
  );
 }
