@@ -99,6 +99,7 @@ export async function submitToGoogleSheets(data: any) {
      p.categoryIds?.some((c: string) => c.toLowerCase().includes("demo"))
    );
 
+   // 🔥 Fire-and-forget: Kirim notifikasi ke Admin di background (paralel, tidak memblokir)
    if (!isSimulation && data.contacts && Array.isArray(data.contacts)) {
     let adminMessage = `🚨 *PENDAFTARAN BARU MASUK!* 🚨\n\n`;
     adminMessage += `Ada pendaftaran baru untuk event *${data.eventName}*.\n\n`;
@@ -117,29 +118,24 @@ export async function submitToGoogleSheets(data: any) {
     adminMessage += `\n*Total Tagihan: Rp ${data.totalPrice.toLocaleString("id-ID")}*\n\n`;
     adminMessage += `Silakan pantau dan konfirmasi jika bukti transfer sudah dikirim oleh pendaftar.`;
 
-    for (const contact of data.contacts) {
-     if (contact.phone) {
-      try {
-       await fetch(wabotUrl, {
+    // Kirim ke semua kontak admin secara paralel, tanpa menunggu hasilnya
+    Promise.all(
+     data.contacts
+      .filter((c: any) => c.phone)
+      .map((contact: any) =>
+       fetch(wabotUrl, {
         method: "POST",
         headers: {
          "Content-Type": "application/json",
          "x-api-key": process.env.WABOT_API_KEY || "SANGSAKALA_RAHASIA_123",
         },
-        body: JSON.stringify({
-         nomor: contact.phone,
-         pesan: adminMessage,
-        }),
-       });
-       console.log(
-        `WhatsApp bot notification triggered to admin: ${contact.name}`,
-       );
-      } catch (err) {
-       console.error(`Failed to send to admin ${contact.name}`, err);
-      }
-     }
-    }
+        body: JSON.stringify({ nomor: contact.phone, pesan: adminMessage }),
+       }).then(() => console.log(`WhatsApp bot notification triggered to admin: ${contact.name}`))
+       .catch((err: any) => console.error(`Failed to send to admin ${contact.name}`, err))
+      )
+    ).catch(() => {});
    }
+
   } catch (waError) {
    console.error(
     "Failed to send WhatsApp notification via bot. Is WABot running on port 3001?",
