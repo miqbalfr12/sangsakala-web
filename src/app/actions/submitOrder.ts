@@ -145,7 +145,31 @@ export async function submitToGoogleSheets(data: any) {
   }
  }
 
- // 3. Kirim data ke Google Sheets
+ // 3. Simpan data ke Database
+ // 🚀 PRIORITAS 1: sangsakala-api (PostgreSQL Kilat + BullMQ Background Sync)
+ const API_URL = process.env.SANGSAKALA_API_URL || "http://localhost:4000";
+ const USE_NEW_BACKEND = process.env.NEXT_PUBLIC_USE_NEW_BACKEND !== "false";
+
+ if (USE_NEW_BACKEND) {
+  try {
+   const apiRes = await fetch(`${API_URL}/register`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+   });
+
+   if (apiRes.ok) {
+    const apiJson = await apiRes.json();
+    console.log("✅ [submitOrder] Tersimpan di PostgreSQL sangsakala-api:", apiJson);
+    return { success: true };
+   }
+   console.warn(`[submitOrder] ⚠️ sangsakala-api status (${apiRes.status}), beralih ke fallback Google Sheets...`);
+  } catch (apiErr: any) {
+   console.warn(`[submitOrder] ⚠️ Server sangsakala-api offline (${apiErr.message}), beralih otomatis ke Google Sheets!`);
+  }
+ }
+
+ // 📋 FALLBACK / SISTEM LAMA: Kirim langsung ke Google Sheets (GAS)
  if (!scriptUrl) {
   console.warn(
    "URL_script_google is not defined in environment variables. Simulating success for MVP.",
