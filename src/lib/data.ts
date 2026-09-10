@@ -108,6 +108,12 @@ export const events: EventData[] = [
     gender: "All",
     isOfficial: true,
    },
+   {
+    id: "demo-template",
+    name: "Simulasi Scoring (Demo Lokal)",
+    price: 10000,
+    gender: "All",
+   },
   ],
   bankInfo: {
    bank: "BCA",

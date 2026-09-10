@@ -94,8 +94,12 @@ export async function submitToGoogleSheets(data: any) {
     "WhatsApp bot notification triggered successfully to participant",
    );
 
-   // Kirim notifikasi ke Admin/Panitia Event
-   if (data.contacts && Array.isArray(data.contacts)) {
+   // Kirim notifikasi ke Admin/Panitia Event HANYA untuk pendaftaran resmi
+   const isSimulation = data.participants.some((p: any) =>
+     p.categoryIds?.some((c: string) => c.toLowerCase().includes("demo"))
+   );
+
+   if (!isSimulation && data.contacts && Array.isArray(data.contacts)) {
     let adminMessage = `🚨 *PENDAFTARAN BARU MASUK!* 🚨\n\n`;
     adminMessage += `Ada pendaftaran baru untuk event *${data.eventName}*.\n\n`;
     adminMessage += `Order ID: ${data.orderId}\n`;
