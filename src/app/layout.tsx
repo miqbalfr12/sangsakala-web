@@ -4,6 +4,7 @@ import "./globals.css";
 import {Header} from "@/components/layout/Header";
 import {Footer} from "@/components/layout/Footer";
 import { Toaster } from 'sonner';
+import { MaintenanceOverlay } from "@/components/MaintenanceOverlay";
 
 const inter = Inter({
  variable: "--font-inter",
@@ -44,12 +45,13 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
   <html
    lang="id"
    className={`${inter.variable} ${montserrat.variable} h-full antialiased`}>
-   <body className="min-h-full flex flex-col font-sans">
-    <Header />
-    <main className="flex-1">{children}</main>
-    <Footer />
-    <Toaster position="top-center" richColors />
-   </body>
+    <body className="min-h-full flex flex-col font-sans">
+     <Header />
+     <main className="flex-1">{children}</main>
+     <Footer />
+     <MaintenanceOverlay />
+     <Toaster position="top-center" richColors />
+    </body>
   </html>
  );
 }
