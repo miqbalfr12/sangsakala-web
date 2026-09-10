@@ -224,6 +224,9 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
   const age = p.birthDate ? calculateAge(p.birthDate, eventData.date) : null;
 
   const availableCategories = eventData.categories.filter((cat) => {
+   // Sembunyikan kategori Demo di VPS — hanya tampil jika NEXT_PUBLIC_SHOW_DEMO=true
+   if (cat.isDemo && process.env.NEXT_PUBLIC_SHOW_DEMO !== "true") return false;
+
    // Sembunyikan kategori Official dari daftar kategori utama atlet di pendaftaran Individu
    if (
     watchAll.registrationType === "Individu" &&

@@ -5,6 +5,7 @@ export interface EventCategory {
  gender?: "L" | "P" | "All"; // Laki-laki, Perempuan, Semua (Official)
  maxAge?: number; // Maksimal umur saat event, undefined jika tidak ada batasan
  isOfficial?: boolean;
+ isDemo?: boolean; // Hanya tampil jika NEXT_PUBLIC_SHOW_DEMO=true
 }
 
 export interface EventData {
@@ -113,6 +114,7 @@ export const events: EventData[] = [
     name: "Simulasi Scoring (Demo Lokal)",
     price: 10000,
     gender: "All",
+    isDemo: true,
    },
   ],
   bankInfo: {
