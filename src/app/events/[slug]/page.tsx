@@ -127,17 +127,19 @@ export default async function EventDetailPage({
         <h3 className="font-bold text-xl mb-4 border-b pb-2">
          Kategori & Biaya
         </h3>
-        <ul className="space-y-3 mb-8">
-         {event.categories.map((cat) => (
-          <li
-           key={cat.id}
-           className="flex justify-between items-center text-sm">
-           <span className="font-medium">{cat.name}</span>
-           <span className="font-bold">
-            Rp {cat.price.toLocaleString("id-ID")}
-           </span>
-          </li>
-         ))}
+         <ul className="space-y-3 mb-8">
+          {event.categories
+           .filter((cat) => !cat.isDemo || process.env.NEXT_PUBLIC_SHOW_DEMO === "true")
+           .map((cat) => (
+           <li
+            key={cat.id}
+            className="flex justify-between items-center text-sm">
+            <span className="font-medium">{cat.name}</span>
+            <span className="font-bold">
+             Rp {cat.price.toLocaleString("id-ID")}
+            </span>
+           </li>
+          ))}
         </ul>
         <div className="bg-muted p-4 rounded-lg mb-6 text-sm">
          <p>
