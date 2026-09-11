@@ -44,6 +44,7 @@ const formSchema = z.object({
    z.object({
     name: z.string().min(2, "Nama peserta harus diisi"),
     asalSekolah: z.string().optional(),
+    nisn: z.string().optional(),
     email: z
      .string()
      .email("Format email tidak valid")
@@ -85,6 +86,7 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
     {
      name: "",
      asalSekolah: "",
+     nisn: "",
      email: "",
      whatsapp: "",
      gender: "",
@@ -439,46 +441,8 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
           </p>
          )}
         </div>
-        {watchAll.registrationType === "Individu" && (
-         <div className="space-y-2">
-          <Label htmlFor="asalSekolahIndividu">
-           Asal Sekolah (Jika Pelajar)
-          </Label>
-          <Input
-           id="asalSekolahIndividu"
-           placeholder="SD/SMP/SMA..."
-           {...form.register("participants.0.asalSekolah")}
-          />
-         </div>
-        )}
-                  <div className="space-y-2">
-           <Label htmlFor="provinsi">Provinsi</Label>
-           <Input
-            id="provinsi"
-            placeholder="Jawa Barat..."
-            {...form.register("provinsi")}
-           />
-           {form.formState.errors.provinsi && (
-            <p className="text-sm text-destructive">
-             {form.formState.errors.provinsi.message}
-            </p>
-           )}
-          </div>
-          <div className="space-y-2">
-           <Label htmlFor="kabupatenKota">Kabupaten/Kota</Label>
-           <Input
-            id="kabupatenKota"
-            placeholder="Kota Bandung..."
-            {...form.register("kabupatenKota")}
-           />
-           {form.formState.errors.kabupatenKota && (
-            <p className="text-sm text-destructive">
-             {form.formState.errors.kabupatenKota.message}
-            </p>
-           )}
-          </div>
-          <div className="space-y-2">
-           <Label htmlFor="whatsapp">Nomor WhatsApp Aktif</Label>
+        <div className="space-y-2">
+         <Label htmlFor="whatsapp">Nomor WhatsApp Aktif</Label>
          <Input
           id="whatsapp"
           type="tel"
@@ -491,7 +455,58 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
           </p>
          )}
         </div>
+        <div className="space-y-2">
+         <Label htmlFor="provinsi">Provinsi</Label>
+         <Input
+          id="provinsi"
+          placeholder="Jawa Barat..."
+          {...form.register("provinsi")}
+         />
+         {form.formState.errors.provinsi && (
+          <p className="text-sm text-destructive">
+           {form.formState.errors.provinsi.message}
+          </p>
+         )}
+        </div>
+        <div className="space-y-2">
+         <Label htmlFor="kabupatenKota">Kabupaten/Kota</Label>
+         <Input
+          id="kabupatenKota"
+          placeholder="Kota Bandung..."
+          {...form.register("kabupatenKota")}
+         />
+         {form.formState.errors.kabupatenKota && (
+          <p className="text-sm text-destructive">
+           {form.formState.errors.kabupatenKota.message}
+          </p>
+         )}
+        </div>
        </div>
+
+       {watchAll.registrationType === "Individu" && (
+        <div className="grid sm:grid-cols-2 gap-4">
+         <div className="space-y-2">
+          <Label htmlFor="asalSekolahIndividu">
+           Asal Sekolah (Jika Pelajar)
+          </Label>
+          <Input
+           id="asalSekolahIndividu"
+           placeholder="SD/SMP/SMA..."
+           {...form.register("participants.0.asalSekolah")}
+          />
+         </div>
+         <div className="space-y-2">
+          <Label htmlFor="nisnIndividu">
+           NISN (Jika Pelajar)
+          </Label>
+          <Input
+           id="nisnIndividu"
+           placeholder="10 digit NISN..."
+           {...form.register("participants.0.nisn")}
+          />
+         </div>
+        </div>
+       )}
 
        {watchAll.registrationType === "Individu" && (
         <div className="space-y-4 pt-6 border-t mt-6">
@@ -659,24 +674,31 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
            </button>
           )}
           <h4 className="font-bold mb-4">Peserta / Official #{index + 1}</h4>
+          <div className="space-y-2 mb-4">
+           <Label>Nama Lengkap</Label>
+           <Input
+            placeholder="Nama peserta..."
+            {...form.register(`participants.${index}.name`)}
+           />
+           {form.formState.errors.participants?.[index]?.name && (
+            <p className="text-xs text-destructive">
+             {form.formState.errors.participants[index]?.name?.message}
+            </p>
+           )}
+          </div>
           <div className="grid sm:grid-cols-2 gap-4 mb-4">
-           <div className="space-y-2">
-            <Label>Nama Lengkap</Label>
-            <Input
-             placeholder="Nama peserta..."
-             {...form.register(`participants.${index}.name`)}
-            />
-            {form.formState.errors.participants?.[index]?.name && (
-             <p className="text-xs text-destructive">
-              {form.formState.errors.participants[index]?.name?.message}
-             </p>
-            )}
-           </div>
            <div className="space-y-2">
             <Label>Asal Sekolah (Jika Pelajar)</Label>
             <Input
              placeholder="SD/SMP/SMA..."
              {...form.register(`participants.${index}.asalSekolah`)}
+            />
+           </div>
+           <div className="space-y-2">
+            <Label>NISN (Jika Pelajar)</Label>
+            <Input
+             placeholder="10 digit NISN..."
+             {...form.register(`participants.${index}.nisn`)}
             />
            </div>
           </div>
@@ -760,6 +782,7 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
         append({
          name: "",
          asalSekolah: "",
+         nisn: "",
          email: "",
          whatsapp: "",
          gender: "L",
@@ -789,9 +812,18 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
         {watchAll.koordinatorName} ({watchAll.klub})
        </p>
        {watchAll.registrationType === "Individu" && (
-        <p>
-         <strong>Asal Sekolah:</strong> {watchAll.participants[0].asalSekolah}
-        </p>
+        <>
+         {watchAll.participants[0].asalSekolah && (
+          <p>
+           <strong>Asal Sekolah:</strong> {watchAll.participants[0].asalSekolah}
+          </p>
+         )}
+         {watchAll.participants[0].nisn && (
+          <p>
+           <strong>NISN:</strong> {watchAll.participants[0].nisn}
+          </p>
+         )}
+        </>
        )}
        <p><strong>Wilayah:</strong> {watchAll.kabupatenKota}, {watchAll.provinsi}</p><p><strong>WhatsApp:</strong> {watchAll.whatsapp}</p>
        <p>
@@ -815,7 +847,7 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
             className="p-4 flex justify-between items-center text-sm">
             <div>
              <div className="font-medium text-base">
-              {displayName || "-"} {p.asalSekolah ? `(${p.asalSekolah})` : ""}
+              {displayName || "-"} {p.asalSekolah ? `(${p.asalSekolah})` : ""} {p.nisn ? `[NISN: ${p.nisn}]` : ""}
              </div>
              <div className="text-muted-foreground">{cat?.name || "-"}</div>
             </div>

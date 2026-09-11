@@ -123,14 +123,26 @@ export default function CheckoutReviewPage() {
          <span className="text-muted-foreground">Wilayah</span>
          <span className="col-span-2 font-medium">{order.kabupatenKota}, {order.provinsi}</span>
         </div>
-      {order.registrationType === "Individu" && (
-       <div className="grid grid-cols-3 gap-2 border-b pb-2">
-        <span className="text-muted-foreground">Asal Sekolah</span>
-        <span className="col-span-2 font-medium">
-         {order.participants[0].asalSekolah}
-        </span>
-       </div>
-      )}
+       {order.registrationType === "Individu" && (
+        <>
+         {order.participants[0]?.asalSekolah && (
+          <div className="grid grid-cols-3 gap-2 border-b pb-2">
+           <span className="text-muted-foreground">Asal Sekolah</span>
+           <span className="col-span-2 font-medium">
+            {order.participants[0].asalSekolah}
+           </span>
+          </div>
+         )}
+         {order.participants[0]?.nisn && (
+          <div className="grid grid-cols-3 gap-2 border-b pb-2">
+           <span className="text-muted-foreground">NISN</span>
+           <span className="col-span-2 font-medium">
+            {order.participants[0].nisn}
+           </span>
+          </div>
+         )}
+        </>
+       )}
       <div className="grid grid-cols-3 border-b gap-2  pb-2">
        <span className="text-muted-foreground">WhatsApp</span>
        <span className="col-span-2 font-medium">{order.whatsapp}</span>
@@ -159,7 +171,7 @@ export default function CheckoutReviewPage() {
            className="flex justify-between items-center text-sm border-b pb-2">
            <div>
             <div className="font-medium text-base">
-             {displayName || "-"} {p.asalSekolah ? `(${p.asalSekolah})` : ""}
+             {displayName || "-"} {p.asalSekolah ? `(${p.asalSekolah})` : ""} {p.nisn ? `[NISN: ${p.nisn}]` : ""}
             </div>
             <div className="text-muted-foreground">
              {cat?.name || "-"} {p.email ? `(${p.email})` : ""}

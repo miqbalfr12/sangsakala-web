@@ -40,7 +40,7 @@ export async function submitToGoogleSheets(data: any) {
    waMessage += `*DATA PESERTA:*\n`;
 
    data.participants.forEach((p: any, index: number) => {
-    waMessage += `[${p.uniqueId}] ${p.name} ${p.asalSekolah ? `(${p.asalSekolah})` : ""}\n> Kategori : ${p.categoryIds.join(", ")} \n`;
+    waMessage += `[${p.uniqueId}] ${p.name} ${p.asalSekolah ? `(${p.asalSekolah})` : ""}${p.nisn ? ` [NISN: ${p.nisn}]` : ""}\n> Kategori : ${p.categoryIds.join(", ")} \n`;
    });
 
    waMessage += `\n*Total Tagihan: Rp ${data.totalPrice.toLocaleString("id-ID")}*\n\n`;
@@ -112,7 +112,7 @@ export async function submitToGoogleSheets(data: any) {
 
     adminMessage += `*DATA PESERTA:*\n`;
     data.participants.forEach((p: any, index: number) => {
-     adminMessage += `[${p.uniqueId}] ${p.name} ${p.asalSekolah ? `(${p.asalSekolah})` : ""}\n> Kategori : ${p.categoryIds.join(", ")} \n`;
+     adminMessage += `[${p.uniqueId}] ${p.name} ${p.asalSekolah ? `(${p.asalSekolah})` : ""}${p.nisn ? ` [NISN: ${p.nisn}]` : ""}\n> Kategori : ${p.categoryIds.join(", ")} \n`;
     });
 
     adminMessage += `\n*Total Tagihan: Rp ${data.totalPrice.toLocaleString("id-ID")}*\n\n`;
