@@ -39,24 +39,27 @@ const formSchema = z.object({
    provinsi: z.string().min(2, "Provinsi harus diisi"),
    kabupatenKota: z.string().min(2, "Kabupaten/Kota harus diisi"),
  whatsapp: z.string().min(9, "Nomor WhatsApp tidak valid"),
- participants: z
-  .array(
-   z.object({
-    name: z.string().min(2, "Nama peserta harus diisi"),
-    asalSekolah: z.string().optional(),
-    nisn: z.string().optional(),
-    email: z
-     .string()
-     .email("Format email tidak valid")
-     .or(z.literal(""))
-     .optional(),
-    whatsapp: z.string().optional(),
-    gender: z.string().optional(),
-    birthDate: z.string().optional(),
-    categoryIds: z.array(z.string()).min(1, "Minimal pilih satu kategori"),
-   }),
-  )
-  .min(1, "Minimal satu peserta harus ditambahkan"),
+  participants: z
+   .array(
+    z.object({
+     name: z.string().min(2, "Nama peserta harus diisi"),
+     klub: z.string().optional(),
+     provinsi: z.string().optional(),
+     kabupatenKota: z.string().optional(),
+     asalSekolah: z.string().optional(),
+     nisn: z.string().optional(),
+     email: z
+      .string()
+      .email("Format email tidak valid")
+      .or(z.literal(""))
+      .optional(),
+     whatsapp: z.string().optional(),
+     gender: z.string().optional(),
+     birthDate: z.string().optional(),
+     categoryIds: z.array(z.string()).min(1, "Minimal pilih satu kategori"),
+    }),
+   )
+   .min(1, "Minimal satu peserta harus ditambahkan"),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -717,6 +720,38 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
              type="tel"
              placeholder="08..."
              {...form.register(`participants.${index}.whatsapp`)}
+            />
+           </div>
+          </div>
+          <div className="space-y-2 mb-4">
+           <div className="flex justify-between items-center">
+            <Label>Asal Klub / Utusan (Opsional)</Label>
+            <span className="text-[11px] text-muted-foreground">Kosongkan jika sama dengan koordinator</span>
+           </div>
+           <Input
+            placeholder={`Sama dengan koordinator (${watchAll.klub || "Klub Koordinator"})`}
+            {...form.register(`participants.${index}.klub`)}
+           />
+          </div>
+          <div className="grid sm:grid-cols-2 gap-4 mb-4">
+           <div className="space-y-2">
+            <div className="flex justify-between items-center">
+             <Label>Provinsi (Opsional)</Label>
+             <span className="text-[10px] text-muted-foreground">Abaikan jika sama</span>
+            </div>
+            <Input
+             placeholder={`Sama dengan koordinator (${watchAll.provinsi || "Provinsi"})`}
+             {...form.register(`participants.${index}.provinsi`)}
+            />
+           </div>
+           <div className="space-y-2">
+            <div className="flex justify-between items-center">
+             <Label>Kabupaten / Kota (Opsional)</Label>
+             <span className="text-[10px] text-muted-foreground">Abaikan jika sama</span>
+            </div>
+            <Input
+             placeholder={`Sama dengan koordinator (${watchAll.kabupatenKota || "Kab/Kota"})`}
+             {...form.register(`participants.${index}.kabupatenKota`)}
             />
            </div>
           </div>
