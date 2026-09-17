@@ -99,15 +99,7 @@ export default async function EventTimeline({ spreadsheetId, title }: { spreadsh
  const startOf19Sep = new Date("2026-09-19T00:00:00+07:00").getTime();
  const endOf19Sep = new Date("2026-09-19T23:59:59+07:00").getTime();
 
- // 1. Pelaksanaan / Pertandingan: otomatis by tanggal
- let statusPelaksanaan = "akan-datang";
- if (now > endOf19Sep) {
-  statusPelaksanaan = "selesai";
- } else if (now >= startOf19Sep) {
-  statusPelaksanaan = "berlangsung";
- }
-
- // 2. Ambil Stage Locks (Kualifikasi, Eliminasi, Aduan) dari API
+ // 1. Ambil Stage Locks (Kualifikasi, Eliminasi, Aduan) dari API
  let stagesList: any[] = [];
  try {
   const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.sangsakala.com";
@@ -129,34 +121,7 @@ export default async function EventTimeline({ spreadsheetId, title }: { spreadsh
   (c) => !c.slug?.toLowerCase().includes("u9") && !c.name?.toLowerCase().includes("u9")
  );
 
- // Kualifikasi: Semua kategori lomba (8 kategori)
- const kualifikasiOpenCount = competitionCategories.filter((c) => Boolean(c.showKualifikasi)).length;
- let statusKualifikasi = "akan-datang";
- if (competitionCategories.length > 0 && kualifikasiOpenCount >= competitionCategories.length) {
-  statusKualifikasi = "selesai";
- } else if (kualifikasiOpenCount > 0) {
-  statusKualifikasi = "berlangsung";
- }
-
- // Eliminasi: Kategori non-U9 (6 kategori)
- const eliminasiOpenCount = nonU9Categories.filter((c) => Boolean(c.showEliminasi)).length;
- let statusEliminasi = "akan-datang";
- if (nonU9Categories.length > 0 && eliminasiOpenCount >= nonU9Categories.length) {
-  statusEliminasi = "selesai";
- } else if (eliminasiOpenCount > 0) {
-  statusEliminasi = "berlangsung";
- }
-
- // Aduan: Kategori non-U9 (6 kategori)
- const aduanOpenCount = nonU9Categories.filter((c) => Boolean(c.showAduan)).length;
- let statusAduan = "akan-datang";
- if (nonU9Categories.length > 0 && aduanOpenCount >= nonU9Categories.length) {
-  statusAduan = "selesai";
- } else if (aduanOpenCount > 0) {
-  statusAduan = "berlangsung";
- }
-
- // 3. Ambil Status Acara (UPP & Sertifikat) dari Sangsakala Socket Server
+ // 2. Ambil Status Acara (Aduan, UPP, & Sertifikat) dari Sangsakala Socket Server
  let socketState: any = {};
  try {
   const SOCKET_URL = process.env.NEXT_PUBLIC_SOCKET_URL || "https://socket.sangsakala.com";
@@ -177,8 +142,54 @@ export default async function EventTimeline({ spreadsheetId, title }: { spreadsh
   return "akan-datang";
  };
 
+ const statusAduanController = parseSocketState(socketState.aduan);
  const statusUpp = parseSocketState(socketState.upp);
  const statusSertifikat = parseSocketState(socketState.sertifikat);
+
+ // Kualifikasi: Selesai jika 8 kategori terbuka + minimal 1 eliminasi terbuka
+ const kualifikasiOpenCount = competitionCategories.filter((c) => Boolean(c.showKualifikasi)).length;
+ const eliminasiOpenCount = nonU9Categories.filter((c) => Boolean(c.showEliminasi)).length;
+ const aduanOpenCount = nonU9Categories.filter((c) => Boolean(c.showAduan)).length;
+
+ let statusKualifikasi = "akan-datang";
+ if (
+  competitionCategories.length > 0 &&
+  kualifikasiOpenCount >= competitionCategories.length &&
+  (eliminasiOpenCount > 0 || aduanOpenCount > 0 || statusAduanController === "selesai")
+ ) {
+  statusKualifikasi = "selesai";
+ } else if (kualifikasiOpenCount > 0) {
+  statusKualifikasi = "berlangsung";
+ }
+
+ // Eliminasi: Kategori non-U9 (6 kategori). Selesai jika 6 terbuka + aduan mulai dibuka / selesai
+ let statusEliminasi = "akan-datang";
+ if (
+  nonU9Categories.length > 0 &&
+  eliminasiOpenCount >= nonU9Categories.length &&
+  (aduanOpenCount > 0 || statusAduanController === "selesai")
+ ) {
+  statusEliminasi = "selesai";
+ } else if (eliminasiOpenCount > 0) {
+  statusEliminasi = "berlangsung";
+ }
+
+ // Aduan: Terbuka jika stage lock terbuka, tapi baru selesai jika dipicu trigger di controller
+ let statusAduan = "akan-datang";
+ if (statusAduanController === "selesai") {
+  statusAduan = "selesai";
+ } else if (aduanOpenCount > 0 || statusAduanController === "berlangsung") {
+  statusAduan = "berlangsung";
+ }
+
+ // 1. Pelaksanaan / Pertandingan:
+ // Pada Hari H (19/09/2026), baru hijau jika Eliminasi & Aduan sudah semua hijau
+ let statusPelaksanaan = "akan-datang";
+ if (statusEliminasi === "selesai" && statusAduan === "selesai") {
+  statusPelaksanaan = "selesai";
+ } else if (now >= startOf19Sep) {
+  statusPelaksanaan = "berlangsung";
+ }
 
  const applySmartStatus = (judul: string, rawStatus: string): string => {
   const j = judul.toLowerCase();

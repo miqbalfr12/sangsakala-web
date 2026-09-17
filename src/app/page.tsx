@@ -4,6 +4,9 @@ import { HeroCarousel } from "@/components/home/HeroCarousel";
 import SponsorMarquee from "@/components/SponsorMarquee";
 import { Calendar, MapPin, ArrowRight } from "lucide-react";
 import { TypewriterText } from "@/components/ui/TypewriterText";
+import { EventPhaseBadge } from "@/components/EventPhaseBadge";
+
+export const dynamic = "force-dynamic";
 
 export default function Home() {
  const upcomingEvents = events.filter((e) => getEventPhase(e).phase !== "completed");
@@ -45,8 +48,6 @@ export default function Home() {
     {upcomingEvents.length > 0 ? (
      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
       {upcomingEvents.map((event) => {
-       const phase = getEventPhase(event);
-
        return (
         <div
          key={event.slug}
@@ -58,10 +59,7 @@ export default function Home() {
            className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60" />
-          <div className={`absolute top-3 left-3 ${phase.badgeClass} text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1.5`}>
-           {phase.pulseClass && <span className={`w-2 h-2 rounded-full ${phase.pulseClass}`} />}
-           <span>{phase.label}</span>
-          </div>
+          <EventPhaseBadge event={event} />
          </div>
 
         <div className="p-6 flex flex-col flex-1">

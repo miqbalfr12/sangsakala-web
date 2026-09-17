@@ -1,5 +1,8 @@
 import { events } from '@/lib/data';
 import Link from 'next/link';
+import { EventPhaseBadge } from '@/components/EventPhaseBadge';
+
+export const dynamic = "force-dynamic";
 
 export default function EventsPage() {
   return (
@@ -12,11 +15,7 @@ export default function EventsPage() {
           <div key={event.slug} className="group rounded-xl border bg-card text-card-foreground shadow transition-all hover:shadow-lg overflow-hidden flex flex-col">
             <div className="aspect-[4/3] bg-muted relative overflow-hidden">
               <img src={event.imageUrl} alt={event.title} className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300" />
-              {event.status === 'upcoming' && (
-                <div className="absolute top-3 left-3 bg-primary text-primary-foreground text-xs font-bold px-3 py-1 rounded-full">
-                  Upcoming
-                </div>
-              )}
+              <EventPhaseBadge event={event} />
             </div>
             <div className="p-6 flex flex-col flex-1">
               <h3 className="font-semibold text-xl mb-2">{event.title}</h3>
@@ -24,7 +23,7 @@ export default function EventsPage() {
               
               {event.status === 'upcoming' ? (
                 <Link href={`/events/${event.slug}`} className="mt-auto inline-flex w-full items-center justify-center rounded-md bg-primary h-10 px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors">
-                  Daftar Sekarang
+                  Detail Event
                 </Link>
               ) : (
                 <div className="mt-auto">
