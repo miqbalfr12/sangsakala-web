@@ -37,6 +37,78 @@ export interface EventData {
  }[];
 }
 
+export type EventPhaseType = "buka" | "persiapan" | "bertanding" | "completed";
+
+export interface EventPhaseInfo {
+ phase: EventPhaseType;
+ label: string;
+ badgeClass: string;
+ pulseClass: string;
+}
+
+export function getEventPhase(event: {
+ date: string;
+ registrationEndDate?: string;
+ registrationEndTime?: string;
+ status?: string;
+}): EventPhaseInfo {
+ if (event.status === "completed") {
+  return {
+   phase: "completed",
+   label: "Completed",
+   badgeClass: "bg-muted/90 backdrop-blur-xs text-foreground border border-border",
+   pulseClass: "",
+  };
+ }
+
+ const now = Date.now();
+ const regEnd = event.registrationEndDate
+  ? new Date(`${event.registrationEndDate}T${event.registrationEndTime || "23:59"}:00+07:00`).getTime()
+  : 0;
+
+ // Event start (00:00:00 WIB pada hari H) & Event end (23:59:59 WIB pada hari H)
+ const eventStart = new Date(`${event.date}T00:00:00+07:00`).getTime();
+ const eventEnd = new Date(`${event.date}T23:59:59+07:00`).getTime();
+
+ // 4. Selepas hari H: Completed
+ if (now > eventEnd) {
+  return {
+   phase: "completed",
+   label: "Completed",
+   badgeClass: "bg-muted/90 backdrop-blur-xs text-foreground border border-border shadow-xs",
+   pulseClass: "",
+  };
+ }
+
+ // 3. Hari H: Bertanding
+ if (now >= eventStart && now <= eventEnd) {
+  return {
+   phase: "bertanding",
+   label: "Bertanding",
+   badgeClass: "bg-red-600/95 backdrop-blur-xs text-white border border-red-400/40 shadow-md shadow-red-500/25",
+   pulseClass: "bg-white animate-pulse",
+  };
+ }
+
+ // 2. Setelah batas pendaftaran tutup menuju hari H: Persiapan Pertandingan
+ if (regEnd && now >= regEnd) {
+  return {
+   phase: "persiapan",
+   label: "Persiapan Pertandingan",
+   badgeClass: "bg-amber-600/90 backdrop-blur-xs text-white border border-amber-400/30 shadow-md shadow-amber-500/25",
+   pulseClass: "bg-white animate-pulse",
+  };
+ }
+
+ // 1. Sebelum pendaftaran tutup: Pendaftaran Buka
+ return {
+  phase: "buka",
+  label: "Pendaftaran Buka",
+  badgeClass: "bg-emerald-600/90 backdrop-blur-xs text-white border border-emerald-400/30 shadow-md shadow-emerald-500/25",
+  pulseClass: "bg-white animate-pulse",
+ };
+}
+
 export const events: EventData[] = [
  {
   id: "1",

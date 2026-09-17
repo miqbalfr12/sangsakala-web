@@ -5,6 +5,8 @@ import {Metadata} from "next";
 import EventTimeline from "@/components/EventTimeline";
 import SponsorMarquee from "@/components/SponsorMarquee";
 import EventCountdown from "@/components/EventCountdown";
+import EventRegistrationCard from "@/components/EventRegistrationCard";
+import { Calendar, MapPin, ChevronRight } from "lucide-react";
 
 export async function generateMetadata({
  params,
@@ -45,45 +47,72 @@ export default async function EventDetailPage({
  }
 
  return (
-  <div className="container mx-auto px-4 py-12 max-w-5xl">
-   {/* countdown hari:jam:menit:detik ke batas pendaftaran dan hari pelaksanaan event */}
+  <div className="container mx-auto px-4 py-8 md:py-12 max-w-5xl">
+   {/* Breadcrumbs */}
+   <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-6 overflow-x-auto whitespace-nowrap">
+    <Link href="/" className="hover:text-primary transition-colors">
+     Beranda
+    </Link>
+    <ChevronRight className="w-3.5 h-3.5 text-muted-foreground/60" />
+    <Link href="/events" className="hover:text-primary transition-colors">
+     Events
+    </Link>
+    <ChevronRight className="w-3.5 h-3.5 text-muted-foreground/60" />
+    <span className="text-foreground font-semibold truncate max-w-[200px] sm:max-w-none">
+     {event.title}
+    </span>
+   </div>
+
+   {/* Countdown hari:jam:menit:detik ke batas pendaftaran dan hari pelaksanaan event */}
    <EventCountdown
     targetDate={event.date}
     registrationEndDate={event.registrationEndDate}
     registrationEndTime={event.registrationEndTime}
     status={event.status}
    />
+
    {event.spreadsheetId && (
-    <div className="mb-12">
+    <div className="mb-10">
      {event.slug === "indonesia-horsebow-competition-2026" && (
       <SponsorMarquee />
      )}
     </div>
    )}
 
-   <div className="grid md:grid-cols-2 gap-12">
+   <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-start">
     {/* Left Col: Image & Details */}
     <div>
-     <div className="rounded-xl overflow-hidden shadow-md bg-muted mb-8 aspect-video">
+     <div className="rounded-2xl overflow-hidden shadow-md bg-muted mb-6 aspect-video border border-border/70 relative">
       <img
        src={event.imageUrl}
        alt={event.title}
        className="w-full h-full object-cover"
       />
      </div>
-     <h1 className="text-3xl font-bold mb-4">{event.title}</h1>
-     <div className="flex flex-wrap gap-4 text-sm text-muted-foreground mb-6">
-      <span className="flex items-center gap-1">📅 {event.date}</span>
-      <span className="flex items-center gap-1">📍 {event.location}</span>
+
+     <h1 className="text-2xl sm:text-3xl font-black text-foreground mb-4 leading-tight tracking-tight">
+      {event.title}
+     </h1>
+
+     <div className="flex flex-wrap gap-4 text-xs sm:text-sm text-muted-foreground mb-6">
+      <span className="flex items-center gap-1.5 bg-muted/60 border border-border/70 px-3 py-1.5 rounded-lg">
+       <Calendar className="w-4 h-4 text-primary" />
+       {event.date}
+      </span>
+      <span className="flex items-center gap-1.5 bg-muted/60 border border-border/70 px-3 py-1.5 rounded-lg">
+       <MapPin className="w-4 h-4 text-primary" />
+       {event.location}
+      </span>
      </div>
 
-     <div className="flex gap-4 mb-8">
+     {/* Quick Actions / Link Badges */}
+     <div className="flex flex-wrap gap-2.5 mb-8">
       {event.thbUrl && (
        <a
         href={event.thbUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-sm font-medium text-primary hover:underline bg-primary/10 px-3 py-1.5 rounded-md">
+        className="text-xs sm:text-sm font-semibold text-primary hover:bg-primary/20 bg-primary/10 border border-primary/20 px-3.5 py-2 rounded-xl transition-all shadow-xs flex items-center gap-1.5">
         📄 Download THB
        </a>
       )}
@@ -92,8 +121,8 @@ export default async function EventDetailPage({
         href={event.wagUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-sm font-medium text-primary hover:underline bg-primary/10 px-3 py-1.5 rounded-md">
-        💬 Gabung Grup WhatsApp
+        className="text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 bg-emerald-500/10 border border-emerald-500/20 px-3.5 py-2 rounded-xl transition-all shadow-xs flex items-center gap-1.5">
+        💬 Grup WhatsApp
        </a>
       )}
       {event.scoreUrl && (
@@ -101,85 +130,41 @@ export default async function EventDetailPage({
         href={event.scoreUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-sm font-medium text-primary hover:underline bg-primary/10 px-3 py-1.5 rounded-md">
-        📊 List Peserta / Live Score
+        className="text-xs sm:text-sm font-bold text-white hover:bg-red-700 bg-red-600 px-3.5 py-2 rounded-xl shadow-md shadow-red-600/25 transition-all flex items-center gap-2">
+        <span className="relative flex h-2 w-2">
+         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-80" />
+         <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
+        </span>
+        <span>List Peserta / Live Score</span>
        </a>
       )}
      </div>
 
-     <p className="text-foreground leading-relaxed mb-8 text-justify ">
-      {event.description}
-     </p>
+     <div className="prose dark:prose-invert max-w-none text-foreground/90 text-sm leading-relaxed mb-8 text-justify">
+      <p>{event.description}</p>
+     </div>
 
      {event.apresiasiJuara && (
-      <div className="mb-8 p-4 bg-muted/50 rounded-lg border border-border">
-       <h3 className="font-bold text-lg mb-2">Apresiasi Juara 🏆</h3>
-       <p className="text-sm text-muted-foreground">{event.apresiasiJuara}</p>
+      <div className="mb-8 p-5 bg-card/60 backdrop-blur-xs rounded-2xl border border-border/80 shadow-xs">
+       <h3 className="font-extrabold text-base sm:text-lg mb-2 text-foreground flex items-center gap-2">
+        <span>🏆</span> Apresiasi Juara
+       </h3>
+       <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+        {event.apresiasiJuara}
+       </p>
       </div>
      )}
     </div>
 
-    {/* Right Col: Categories & Registration */}
+    {/* Right Col: Categories & Registration (Dynamic Client Component) */}
     <div>
-     <div className="rounded-xl border bg-card text-card-foreground shadow-sm p-6 sticky top-24">
-      {event.status === "upcoming" ? (
-       <>
-        <h3 className="font-bold text-xl mb-4 border-b pb-2">
-         Kategori & Biaya
-        </h3>
-         <ul className="space-y-3 mb-8">
-          {event.categories
-           .filter((cat) => !cat.isDemo || process.env.NEXT_PUBLIC_SHOW_DEMO === "true")
-           .map((cat) => (
-           <li
-            key={cat.id}
-            className="flex justify-between items-center text-sm">
-            <span className="font-medium">{cat.name}</span>
-            <span className="font-bold">
-             Rp {cat.price.toLocaleString("id-ID")}
-            </span>
-           </li>
-          ))}
-        </ul>
-        <div className="bg-muted p-4 rounded-lg mb-6 text-sm">
-         <p>
-          <strong>Siap untuk mendaftar?</strong>
-          <br />
-          Anda bisa mendaftarkan satu peserta secara individu, atau mendaftarkan
-          banyak peserta sekaligus sebagai kolektif/klub.
-         </p>
-        </div>
-        <Link
-         href={`/checkout/registration?event=${event.slug}`}
-         className="inline-flex w-full items-center justify-center rounded-md bg-primary h-12 px-8 text-base font-medium text-primary-foreground hover:bg-primary/90 transition-colors">
-         Lanjut ke Pendaftaran
-        </Link>
-       </>
-      ) : (
-       <div className="text-center py-8">
-        <h3 className="font-bold text-xl mb-2 text-muted-foreground">
-         Pendaftaran Ditutup
-        </h3>
-        <p className="text-sm text-muted-foreground mb-6">
-         Event ini telah selesai diselenggarakan.
-        </p>
-        {event.scoreUrl && (
-         <a
-          href={event.scoreUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center rounded-md bg-primary h-10 px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors">
-          Lihat Hasil Skor
-         </a>
-        )}
-       </div>
-      )}
-     </div>
+     <EventRegistrationCard event={event} />
     </div>
    </div>
 
+   {/* Rangkaian Acara Timeline */}
    {event.spreadsheetId && (
-    <div className="mb-12 mt-6">
+    <div className="mb-12 mt-12">
      <EventTimeline
       spreadsheetId={event.spreadsheetId}
       title={event.title}

@@ -101,16 +101,16 @@ export function HeroCarousel() {
        Sangsakala.com adalah platform resmi manajemen event dan kompetisi
        panahan horsebow dari Yayasan WALUYA RAHMAT INSANI NUSANTARA.
       </p>
-      <div className="flex justify-center gap-4">
+      <div className="flex justify-center gap-4 flex-wrap">
        <Link
         href="/events"
-        className="inline-flex h-11 items-center justify-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors">
+        className="inline-flex h-11 items-center justify-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors shadow-md shadow-primary/20">
         Lihat Jadwal Event
        </Link>
        <Link
-        href="/donasi"
-        className="inline-flex h-11 items-center justify-center rounded-md border border-input bg-background px-8 text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-colors">
-        Mulai Donasi
+        href="/about"
+        className="inline-flex h-11 items-center justify-center rounded-md border border-input bg-background/80 backdrop-blur-xs px-8 text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-colors shadow-xs">
+        Tentang Kami
        </Link>
       </div>
      </div>

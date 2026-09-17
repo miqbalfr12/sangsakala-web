@@ -305,20 +305,20 @@ export default function EventCountdown({
       /* Registration Closed State: stylish banner with icon and badge */
       <div className="flex items-center justify-between gap-4 flex-wrap py-1">
        <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-full bg-muted border border-border/80 flex items-center justify-center text-muted-foreground shrink-0">
-         <CheckCircle2 className="w-5 h-5 text-muted-foreground" />
+        <div className="w-10 h-10 rounded-full bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
+         <CheckCircle2 className="w-5 h-5 text-amber-500" />
         </div>
         <div>
          <h3 className="font-bold text-sm sm:text-base text-foreground">
-          Pendaftaran Telah Ditutup
+          Pendaftaran Ditutup • Persiapan Pertandingan
          </h3>
          <p className="text-xs text-muted-foreground">
-          Batas pendaftaran berakhir pada {formattedRegDate}
+          Batas pendaftaran resmi telah berakhir pada {formattedRegDate}
          </p>
         </div>
        </div>
-       <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground bg-muted border border-border/80 px-3 py-1.5 rounded-full">
-        <CheckCircle2 className="w-3.5 h-3.5" /> Ditutup
+       <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-400 bg-amber-500/15 border border-amber-500/30 px-3.5 py-1.5 rounded-full shadow-xs">
+        <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" /> Persiapan Pertandingan
        </div>
       </div>
      ) : (
