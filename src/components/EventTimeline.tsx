@@ -176,12 +176,17 @@ export default async function EventTimeline({ spreadsheetId, title }: { spreadsh
        const rawStatus = cStatus !== -1 ? (row[cStatus] || "akan-datang").toString().trim().toLowerCase() : "akan-datang";
        const status = applySmartStatus(judul, rawStatus);
 
+       let link = cLink !== -1 ? (row[cLink] || "").toString().trim() : "";
+       if (j.includes("technical meeting")) {
+        link = "https://drive.google.com/file/d/1d1OSLNFrJq0JiwgLkhNnQlMbR-rWQIhC/view?usp=drive_link";
+       }
+
        return {
         no: cNo !== -1 ? (row[cNo] || "").toString().trim() : "",
         judul,
         tanggalMulai: cMulai !== -1 ? (row[cMulai] || "").toString().trim() : "",
         tanggalSelesai: cSelesai !== -1 ? (row[cSelesai] || "").toString().trim() : "",
-        link: cLink !== -1 ? (row[cLink] || "").toString().trim() : "",
+        link,
         ikon: mappedIcon,
         status,
         tampilDi: cTampil !== -1 ? (row[cTampil] || "semua").toString().trim().toLowerCase() : "semua",
@@ -204,7 +209,7 @@ export default async function EventTimeline({ spreadsheetId, title }: { spreadsh
     tanggalSelesai: "17/09/2026",
     link: "",
     ikon: "📝",
-    status: isPast17Sep ? "selesai" : "berlangsung",
+    status: "selesai",
     tampilDi: "web",
    },
    {
@@ -224,7 +229,7 @@ export default async function EventTimeline({ spreadsheetId, title }: { spreadsh
     tanggalSelesai: "17/09/2026",
     link: "",
     ikon: "📄",
-    status: isPast17Sep ? "selesai" : "berlangsung",
+    status: "selesai",
     tampilDi: "web",
    },
    {
@@ -232,7 +237,7 @@ export default async function EventTimeline({ spreadsheetId, title }: { spreadsh
     judul: "Technical Meeting Online",
     tanggalMulai: "17/09/2026",
     tanggalSelesai: "17/09/2026",
-    link: "",
+    link: "https://drive.google.com/file/d/1d1OSLNFrJq0JiwgLkhNnQlMbR-rWQIhC/view?usp=drive_link",
     ikon: "💻",
     status: "selesai", // TM Online sudah dilaksanakan
     tampilDi: "web",
