@@ -95,28 +95,135 @@ function TimelineCard({item}: {item: TimelineItem}) {
 
 export default async function EventTimeline({ spreadsheetId, title }: { spreadsheetId: string, title?: string }) {
  const now = Date.now();
- // Batas waktu pendaftaran: 17 September 2026 23:59:00 WIB (UTC+7)
- const deadline17Sep = new Date("2026-09-17T23:59:00+07:00").getTime();
- const isPast17Sep = now >= deadline17Sep;
+ // Waktu WIB (UTC+7)
+ const startOf19Sep = new Date("2026-09-19T00:00:00+07:00").getTime();
+ const endOf19Sep = new Date("2026-09-19T23:59:59+07:00").getTime();
+
+ // 1. Pelaksanaan / Pertandingan: otomatis by tanggal
+ let statusPelaksanaan = "akan-datang";
+ if (now > endOf19Sep) {
+  statusPelaksanaan = "selesai";
+ } else if (now >= startOf19Sep) {
+  statusPelaksanaan = "berlangsung";
+ }
+
+ // 2. Ambil Stage Locks (Kualifikasi, Eliminasi, Aduan) dari API
+ let stagesList: any[] = [];
+ try {
+  const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.sangsakala.com";
+  const resStages = await fetch(`${API_URL}/scores/stages`, { next: { revalidate: 30 } });
+  if (resStages.ok) {
+   const json = await resStages.json();
+   if (json.success && Array.isArray(json.list)) {
+    stagesList = json.list;
+   }
+  }
+ } catch (err) {
+  console.warn("Could not fetch stages from API:", err);
+ }
+
+ const competitionCategories = stagesList.filter(
+  (c) => !c.slug?.toLowerCase().includes("official") && !c.name?.toLowerCase().includes("official")
+ );
+ const nonU9Categories = competitionCategories.filter(
+  (c) => !c.slug?.toLowerCase().includes("u9") && !c.name?.toLowerCase().includes("u9")
+ );
+
+ // Kualifikasi: Semua kategori lomba (8 kategori)
+ const kualifikasiOpenCount = competitionCategories.filter((c) => Boolean(c.showKualifikasi)).length;
+ let statusKualifikasi = "akan-datang";
+ if (competitionCategories.length > 0 && kualifikasiOpenCount >= competitionCategories.length) {
+  statusKualifikasi = "selesai";
+ } else if (kualifikasiOpenCount > 0) {
+  statusKualifikasi = "berlangsung";
+ }
+
+ // Eliminasi: Kategori non-U9 (6 kategori)
+ const eliminasiOpenCount = nonU9Categories.filter((c) => Boolean(c.showEliminasi)).length;
+ let statusEliminasi = "akan-datang";
+ if (nonU9Categories.length > 0 && eliminasiOpenCount >= nonU9Categories.length) {
+  statusEliminasi = "selesai";
+ } else if (eliminasiOpenCount > 0) {
+  statusEliminasi = "berlangsung";
+ }
+
+ // Aduan: Kategori non-U9 (6 kategori)
+ const aduanOpenCount = nonU9Categories.filter((c) => Boolean(c.showAduan)).length;
+ let statusAduan = "akan-datang";
+ if (nonU9Categories.length > 0 && aduanOpenCount >= nonU9Categories.length) {
+  statusAduan = "selesai";
+ } else if (aduanOpenCount > 0) {
+  statusAduan = "berlangsung";
+ }
+
+ // 3. Ambil Status Acara (UPP & Sertifikat) dari Sangsakala Socket Server
+ let socketState: any = {};
+ try {
+  const SOCKET_URL = process.env.NEXT_PUBLIC_SOCKET_URL || "https://socket.sangsakala.com";
+  const resSocket = await fetch(`${SOCKET_URL}/global-state`, { next: { revalidate: 15 } });
+  if (resSocket.ok) {
+   const json = await resSocket.json();
+   if (json.success && json.state) {
+    socketState = json.state;
+   }
+  }
+ } catch (err) {
+  console.warn("Could not fetch global state from socket:", err);
+ }
+
+ const parseSocketState = (val: any): string => {
+  if (val === "done" || val === true) return "selesai";
+  if (val === "loading") return "berlangsung";
+  return "akan-datang";
+ };
+
+ const statusUpp = parseSocketState(socketState.upp);
+ const statusSertifikat = parseSocketState(socketState.sertifikat);
 
  const applySmartStatus = (judul: string, rawStatus: string): string => {
   const j = judul.toLowerCase();
-  // 1. Pengumuman Pasca Sanggah: proses (berlangsung)
-  if (j.includes("pasca sanggah")) {
-   return "berlangsung";
+
+  // 1. Pelaksanaan: by tanggal otomatis (19/09/2026: proses, lewat: selesai)
+  if (j.includes("pelaksanaan") || (j.includes("pertandingan") && !j.includes("hasil"))) {
+   return statusPelaksanaan;
   }
-  // 2. Technical Meeting Online: sudah dilaksanakan
+  // 2. Kualifikasi: dari Stage Lock
+  if (j.includes("kualifikasi")) {
+   return statusKualifikasi;
+  }
+  // 3. Eliminasi: dari Stage Lock
+  if (j.includes("eliminasi")) {
+   return statusEliminasi;
+  }
+  // 4. Aduan: dari Stage Lock
+  if (j.includes("aduan")) {
+   return statusAduan;
+  }
+  // 5. UPP: dari Status Acara controller
+  if (j.includes("upp") || j.includes("upacara penerimaan piagam")) {
+   return statusUpp;
+  }
+  // 6. Sertifikat: dari Status Acara controller
+  if (j.includes("sertifikat")) {
+   return statusSertifikat;
+  }
+  // 7. Pengumuman Pasca Sanggah: proses
+  if (j.includes("pasca sanggah")) {
+   return now >= startOf19Sep ? "selesai" : "berlangsung";
+  }
+  // 8. Technical Meeting Online: selesai
   if (j.includes("technical meeting")) {
    return "selesai";
   }
-  // 3. Pendaftaran & Masa Sanggah Pendaftaran: hijau (selesai)
+  // 9. Pendaftaran & Masa Sanggah: selesai
   if (j.includes("pendaftaran") || j.includes("sanggah")) {
    return "selesai";
   }
-  // 4. Pengumuman Pendaftaran & Pengumuman Hasil: selesai
+  // 10. Pengumuman Pendaftaran & Pengumuman Hasil: selesai
   if (j.includes("pengumuman")) {
    return "selesai";
   }
+
   return rawStatus;
  };
 
@@ -204,6 +311,16 @@ export default async function EventTimeline({ spreadsheetId, title }: { spreadsh
   items = [
    {
     no: "1",
+    judul: "Pengumuman Pendaftaran",
+    tanggalMulai: "01/08/2026",
+    tanggalSelesai: "",
+    link: "",
+    ikon: "📢",
+    status: "selesai",
+    tampilDi: "web",
+   },
+   {
+    no: "2",
     judul: "Pendaftaran",
     tanggalMulai: "01/08/2026",
     tanggalSelesai: "17/09/2026",
@@ -213,17 +330,17 @@ export default async function EventTimeline({ spreadsheetId, title }: { spreadsh
     tampilDi: "web",
    },
    {
-    no: "2",
+    no: "3",
     judul: "Pengumuman Hasil Pendaftaran",
     tanggalMulai: "10/09/2026",
     tanggalSelesai: "10/09/2026",
-    link: "",
-    ikon: "📢",
+    link: "https://indonesia-horsebow-competition-2026.sangsakala.com/",
+    ikon: "📋",
     status: "selesai",
     tampilDi: "web",
    },
    {
-    no: "3",
+    no: "4",
     judul: "Masa Sanggah Pendaftaran",
     tanggalMulai: "10/09/2026",
     tanggalSelesai: "17/09/2026",
@@ -233,23 +350,83 @@ export default async function EventTimeline({ spreadsheetId, title }: { spreadsh
     tampilDi: "web",
    },
    {
-    no: "4",
+    no: "5",
     judul: "Technical Meeting Online",
     tanggalMulai: "17/09/2026",
     tanggalSelesai: "17/09/2026",
     link: "https://drive.google.com/file/d/1d1OSLNFrJq0JiwgLkhNnQlMbR-rWQIhC/view?usp=drive_link",
     ikon: "💻",
-    status: "selesai", // TM Online sudah dilaksanakan
+    status: "selesai",
     tampilDi: "web",
    },
    {
-    no: "5",
-    judul: "Pelaksanaan Event & Scoring",
+    no: "6",
+    judul: "Pengumuman Pasca Sanggah",
+    tanggalMulai: "18/09/2026",
+    tanggalSelesai: "",
+    link: "",
+    ikon: "📜",
+    status: "berlangsung",
+    tampilDi: "web",
+   },
+   {
+    no: "7",
+    judul: "Pelaksanaan",
     tanggalMulai: "19/09/2026",
-    tanggalSelesai: "19/09/2026",
+    tanggalSelesai: "",
     link: "",
     ikon: "🏹",
-    status: "akan-datang",
+    status: statusPelaksanaan,
+    tampilDi: "web",
+   },
+   {
+    no: "8",
+    judul: "Kualifikasi",
+    tanggalMulai: "19/09/2026",
+    tanggalSelesai: "",
+    link: "",
+    ikon: "🎯",
+    status: statusKualifikasi,
+    tampilDi: "web",
+   },
+   {
+    no: "9",
+    judul: "Eliminasi",
+    tanggalMulai: "19/09/2026",
+    tanggalSelesai: "",
+    link: "",
+    ikon: "🏹",
+    status: statusEliminasi,
+    tampilDi: "web",
+   },
+   {
+    no: "10",
+    judul: "Aduan",
+    tanggalMulai: "19/09/2026",
+    tanggalSelesai: "",
+    link: "",
+    ikon: "⚔️",
+    status: statusAduan,
+    tampilDi: "web",
+   },
+   {
+    no: "11",
+    judul: "Upacara Penerimaan Piagam (UPP)",
+    tanggalMulai: "19/09/2026",
+    tanggalSelesai: "",
+    link: "",
+    ikon: "🏆",
+    status: statusUpp,
+    tampilDi: "web",
+   },
+   {
+    no: "12",
+    judul: "Sertifikat",
+    tanggalMulai: "20/09/2026",
+    tanggalSelesai: "",
+    link: "",
+    ikon: "🏅",
+    status: statusSertifikat,
     tampilDi: "web",
    },
   ];
