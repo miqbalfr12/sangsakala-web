@@ -48,6 +48,7 @@ const formSchema = z.object({
      kabupatenKota: z.string().optional(),
      asalSekolah: z.string().optional(),
      nisn: z.string().optional(),
+     noKta: z.string().optional(),
      email: z
       .string()
       .email("Format email tidak valid")
@@ -90,6 +91,7 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
      name: "",
      asalSekolah: "",
      nisn: "",
+     noKta: "",
      email: "",
      whatsapp: "",
      gender: "",
@@ -512,6 +514,23 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
         </div>
        )}
 
+       {watchAll.registrationType === "Individu" && eventData.requireKta && (
+        <div className="space-y-2 mt-4 p-3.5 rounded-lg border border-red-200 bg-red-50/50 dark:bg-red-950/20 dark:border-red-900/40">
+         <Label htmlFor="noKtaIndividu" className="flex items-center gap-1.5 font-semibold text-foreground">
+          <span>{eventData.ktaLabel || "No. KTA FESPATI Garut"}</span>
+          <span className="text-xs text-muted-foreground font-normal">(Opsional)</span>
+         </Label>
+         <Input
+          id="noKtaIndividu"
+          placeholder="Masukkan No. KTA atau '-' jika bukan anggota..."
+          {...form.register("participants.0.noKta")}
+         />
+         <p className="text-xs text-muted-foreground leading-relaxed">
+          Jika anggota FESPATI Garut, <strong>wajib mengisi</strong> No. KTA untuk masuk evaluasi/penjaringan kontingen resmi SELEKCAB. Jika bukan anggota isi dengan tanda strip (<strong>-</strong>) dan tidak akan masuk evaluasi SELEKCAB.
+         </p>
+        </div>
+       )}
+
        {watchAll.registrationType === "Individu" && (
         <div className="space-y-4 pt-6 border-t mt-6">
          <h3 className="font-bold text-lg">Validasi Kategori</h3>
@@ -711,6 +730,22 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
              {...form.register(`participants.${index}.nisn`)}
             />
            </div>
+
+           {eventData.requireKta && (
+            <div className="space-y-2 mb-4 p-3.5 rounded-lg border border-red-200 bg-red-50/50 dark:bg-red-950/20 dark:border-red-900/40">
+             <Label className="flex items-center gap-1.5 font-semibold text-foreground">
+              <span>{eventData.ktaLabel || "No. KTA FESPATI Garut"}</span>
+              <span className="text-xs text-muted-foreground font-normal">(Opsional)</span>
+             </Label>
+             <Input
+              placeholder="Masukkan No. KTA atau '-' jika bukan anggota..."
+              {...form.register(`participants.${index}.noKta`)}
+             />
+             <p className="text-xs text-muted-foreground leading-relaxed">
+              Jika anggota FESPATI Garut, <strong>wajib mengisi</strong> No. KTA untuk masuk evaluasi/penjaringan kontingen resmi SELEKCAB. Jika bukan anggota isi dengan tanda strip (<strong>-</strong>) dan tidak akan masuk evaluasi SELEKCAB.
+             </p>
+            </div>
+           )}
           </div>
           <div className="grid sm:grid-cols-2 gap-4 mb-4">
            <div className="space-y-2">
@@ -825,6 +860,7 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
          name: "",
          asalSekolah: "",
          nisn: "",
+         noKta: "",
          email: "",
          whatsapp: "",
          gender: "L",
@@ -865,6 +901,11 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
            <strong>NISN:</strong> {watchAll.participants[0].nisn}
           </p>
          )}
+         {watchAll.participants[0].noKta && (
+          <p>
+           <strong>No. KTA:</strong> {watchAll.participants[0].noKta}
+          </p>
+         )}
         </>
        )}
        <p><strong>Wilayah:</strong> {watchAll.kabupatenKota}, {watchAll.provinsi}</p><p><strong>WhatsApp:</strong> {watchAll.whatsapp}</p>
@@ -889,7 +930,7 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
             className="p-4 flex justify-between items-center text-sm">
             <div>
              <div className="font-medium text-base">
-              {displayName || "-"} {p.asalSekolah ? `(${p.asalSekolah})` : ""} {p.nisn ? `[NISN: ${p.nisn}]` : ""}
+              {displayName || "-"} {p.asalSekolah ? `(${p.asalSekolah})` : ""} {p.nisn ? `[NISN: ${p.nisn}]` : ""} {p.noKta ? `[KTA: ${p.noKta}]` : ""}
              </div>
              <div className="text-muted-foreground">{cat?.name || "-"}</div>
             </div>

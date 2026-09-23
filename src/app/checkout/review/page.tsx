@@ -141,6 +141,14 @@ export default function CheckoutReviewPage() {
            </span>
           </div>
          )}
+         {order.participants[0]?.noKta && (
+          <div className="grid grid-cols-3 gap-2 border-b pb-2">
+           <span className="text-muted-foreground">No. KTA</span>
+           <span className="col-span-2 font-medium">
+            {order.participants[0].noKta}
+           </span>
+          </div>
+         )}
         </>
        )}
       <div className="grid grid-cols-3 border-b gap-2  pb-2">
@@ -171,7 +179,7 @@ export default function CheckoutReviewPage() {
            className="flex justify-between items-center text-sm border-b pb-2">
            <div>
             <div className="font-medium text-base">
-             {displayName || "-"} {p.asalSekolah ? `(${p.asalSekolah})` : ""} {p.nisn ? `[NISN: ${p.nisn}]` : ""}
+             {displayName || "-"} {p.asalSekolah ? `(${p.asalSekolah})` : ""} {p.nisn ? `[NISN: ${p.nisn}]` : ""} {p.noKta ? `[KTA: ${p.noKta}]` : ""}
             </div>
             <div className="text-muted-foreground">
              {cat?.name || "-"} {p.email ? `(${p.email})` : ""}

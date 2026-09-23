@@ -24,6 +24,8 @@ export interface EventData {
  wagUrl?: string; // Link gabung grup WhatsApp peserta
  apresiasiJuara?: string; // Informasi hadiah
  allowMultipleCategories?: boolean; // Mengizinkan 1 orang daftar banyak kategori
+ requireKta?: boolean; // Khusus event yang membutuhkan No. KTA
+ ktaLabel?: string;
  spreadsheetId?: string; // ID Google Sheets untuk menyimpan data event ini
  categories: EventCategory[];
  bankInfo?: {
@@ -217,6 +219,8 @@ export const events: EventData[] = [
   thbUrl: "/documents/THB-Scoring-Day-dan-Selekcab-FESPATI-Garut-2026.pdf",
   wagUrl: "https://chat.whatsapp.com/JWxjbkPM4ffLbKysVsRUm7",
   allowMultipleCategories: false,
+  requireKta: true,
+  ktaLabel: "No. KTA FESPATI Garut",
   categories: [
    {id: "u9-pa", name: "Pelajar U-9 Putra", price: 30000, gender: "L", maxAge: 9},
    {id: "u9-pi", name: "Pelajar U-9 Putri", price: 30000, gender: "P", maxAge: 9},
