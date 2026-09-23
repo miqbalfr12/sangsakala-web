@@ -256,6 +256,7 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
      <div className="text-sm text-muted-foreground italic border p-3 rounded-md bg-muted/20">
       Kategori atlet akan muncul setelah Jenis Kelamin dan Tanggal Lahir diisi.
       {watchAll.registrationType === "Kolektif" &&
+       eventData.categories.some((c) => c.isOfficial) &&
        " Untuk pendaftaran Official/Pendamping, Anda bisa langsung memilih opsi di bawah ini."}
      </div>
     )}
@@ -555,7 +556,7 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
          </div>
 
          <div className="space-y-2 pt-2">
-          <Label>Kategori Lomba (Bisa pilih lebih dari satu)</Label>
+          <Label>Kategori Lomba {eventData.allowMultipleCategories ? "(Bisa pilih lebih dari satu)" : "(Pilih satu kategori)"}</Label>
           {renderCategorySelector(0)}
           {form.formState.errors.participants?.[0]?.categoryIds && (
            <p className="text-xs text-destructive">
@@ -564,10 +565,11 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
           )}
          </div>
 
-         <div className="space-y-4 pt-4 border-t mt-4">
-          <h4 className="font-bold text-sm text-primary">
-           Tambahkan Official / Pendamping (Opsional)
-          </h4>
+         {eventData.categories.some((c) => c.isOfficial) && (
+          <div className="space-y-4 pt-4 border-t mt-4">
+           <h4 className="font-bold text-sm text-primary">
+            Tambahkan Official / Pendamping (Opsional)
+           </h4>
 
           {fields.length > 1 && (
            <div className="space-y-3">
@@ -648,6 +650,7 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
            + Tambah Official / Pendamping
           </Button>
          </div>
+         )}
         </div>
        )}
       </div>
@@ -656,7 +659,9 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
 
     {step === 3 && watchAll.registrationType === "Kolektif" && (
      <div className="space-y-4 animate-in fade-in slide-in-from-right-4">
-      <h2 className="text-xl font-bold">3. Data Peserta & Official</h2>
+      <h2 className="text-xl font-bold">
+       3. Data Peserta{eventData.categories.some((c) => c.isOfficial) ? " & Official" : ""}
+      </h2>
       <p className="text-sm text-muted-foreground">
        Tambahkan data peserta. Kategori akan terbuka setelah Jenis Kelamin dan
        Tanggal Lahir diisi.
@@ -676,7 +681,9 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
             ✕ Hapus Peserta
            </button>
           )}
-          <h4 className="font-bold mb-4">Peserta / Official #{index + 1}</h4>
+          <h4 className="font-bold mb-4">
+           Peserta{eventData.categories.some((c) => c.isOfficial) ? " / Official" : ""} #{index + 1}
+          </h4>
           <div className="space-y-2 mb-4">
            <Label>Nama Lengkap</Label>
            <Input
@@ -796,7 +803,7 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
           </div>
 
           <div className="space-y-2">
-           <Label>Pilih Kategori Lomba</Label>
+           <Label>Pilih Kategori Lomba {eventData.allowMultipleCategories ? "(Bisa pilih lebih dari satu)" : "(Pilih satu kategori)"}</Label>
            {renderCategorySelector(index)}
            {form.formState.errors.participants?.[index]?.categoryIds && (
             <p className="text-xs text-destructive">

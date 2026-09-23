@@ -216,8 +216,6 @@ export const events: EventData[] = [
   imageUrl: "/images/poster-selekcab-garut-2026.png",
   thbUrl: "/documents/THB-Scoring-Day-dan-Selekcab-FESPATI-Garut-2026.pdf",
   wagUrl: "https://chat.whatsapp.com/JWxjbkPM4ffLbKysVsRUm7",
-  apresiasiJuara:
-   "Piagam Penghargaan, Medali, dan Kesempatan Menjadi Kontingen Resmi SELEKCAB FESPATI Garut!",
   allowMultipleCategories: false,
   categories: [
    {id: "u9-pa", name: "Pelajar U-9 Putra", price: 30000, gender: "L", maxAge: 9},
