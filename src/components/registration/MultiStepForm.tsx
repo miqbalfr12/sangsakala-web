@@ -36,31 +36,31 @@ const formSchema = z.object({
  koordinatorName: z.string().min(2, "Nama harus diisi"),
  email: z.string().email("Format email tidak valid"),
  klub: z.string().min(2, "Asal klub harus diisi"),
-   provinsi: z.string().min(2, "Provinsi harus diisi"),
-   kabupatenKota: z.string().min(2, "Kabupaten/Kota harus diisi"),
+ provinsi: z.string().min(2, "Provinsi harus diisi"),
+ kabupatenKota: z.string().min(2, "Kabupaten/Kota harus diisi"),
  whatsapp: z.string().min(9, "Nomor WhatsApp tidak valid"),
-  participants: z
-   .array(
-    z.object({
-     name: z.string().min(2, "Nama peserta harus diisi"),
-     klub: z.string().optional(),
-     provinsi: z.string().optional(),
-     kabupatenKota: z.string().optional(),
-     asalSekolah: z.string().optional(),
-     nisn: z.string().optional(),
-     noKta: z.string().optional(),
-     email: z
-      .string()
-      .email("Format email tidak valid")
-      .or(z.literal(""))
-      .optional(),
-     whatsapp: z.string().optional(),
-     gender: z.string().optional(),
-     birthDate: z.string().optional(),
-     categoryIds: z.array(z.string()).min(1, "Minimal pilih satu kategori"),
-    }),
-   )
-   .min(1, "Minimal satu peserta harus ditambahkan"),
+ participants: z
+  .array(
+   z.object({
+    name: z.string().min(2, "Nama peserta harus diisi"),
+    klub: z.string().optional(),
+    provinsi: z.string().optional(),
+    kabupatenKota: z.string().optional(),
+    asalSekolah: z.string().optional(),
+    nisn: z.string().optional(),
+    noKta: z.string().optional(),
+    email: z
+     .string()
+     .email("Format email tidak valid")
+     .or(z.literal(""))
+     .optional(),
+    whatsapp: z.string().optional(),
+    gender: z.string().optional(),
+    birthDate: z.string().optional(),
+    categoryIds: z.array(z.string()).min(1, "Minimal pilih satu kategori"),
+   }),
+  )
+  .min(1, "Minimal satu peserta harus ditambahkan"),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -83,8 +83,8 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
    koordinatorName: "",
    email: "",
    klub: "",
-     provinsi: "",
-     kabupatenKota: "",
+   provinsi: "",
+   kabupatenKota: "",
    whatsapp: "",
    participants: [
     {
@@ -123,10 +123,10 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
      "koordinatorName",
      "email",
      "klub",
-       "provinsi",
-       "kabupatenKota",
-       "whatsapp",
-       "participants",
+     "provinsi",
+     "kabupatenKota",
+     "whatsapp",
+     "participants",
     ]);
     if (isValid) {
      setStep(4);
@@ -137,10 +137,10 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
      "koordinatorName",
      "email",
      "klub",
-       "provinsi",
-       "kabupatenKota",
-       "whatsapp",
-      ]);
+     "provinsi",
+     "kabupatenKota",
+     "whatsapp",
+    ]);
    }
   }
 
@@ -502,9 +502,7 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
           />
          </div>
          <div className="space-y-2">
-          <Label htmlFor="nisnIndividu">
-           NISN (Jika Pelajar)
-          </Label>
+          <Label htmlFor="nisnIndividu">NISN (Jika Pelajar)</Label>
           <Input
            id="nisnIndividu"
            placeholder="10 digit NISN..."
@@ -516,9 +514,13 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
 
        {watchAll.registrationType === "Individu" && eventData.requireKta && (
         <div className="space-y-2 mt-4 p-3.5 rounded-lg border border-red-200 bg-red-50/50 dark:bg-red-950/20 dark:border-red-900/40">
-         <Label htmlFor="noKtaIndividu" className="flex items-center gap-1.5 font-semibold text-foreground">
+         <Label
+          htmlFor="noKtaIndividu"
+          className="flex items-center gap-1.5 font-semibold text-foreground">
           <span>{eventData.ktaLabel || "No. KTA FESPATI Garut"}</span>
-          <span className="text-xs text-muted-foreground font-normal">(Opsional)</span>
+          <span className="text-xs text-muted-foreground font-normal">
+           (Opsional)
+          </span>
          </Label>
          <Input
           id="noKtaIndividu"
@@ -526,7 +528,10 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
           {...form.register("participants.0.noKta")}
          />
          <p className="text-xs text-muted-foreground leading-relaxed">
-          Jika anggota FESPATI Garut, <strong>wajib mengisi</strong> No. KTA untuk masuk evaluasi/penjaringan kontingen resmi SELEKCAB. Jika bukan anggota isi dengan tanda strip (<strong>-</strong>) dan tidak akan masuk evaluasi SELEKCAB.
+          Jika anggota FESPATI Garut, <strong>wajib mengisi</strong> No. KTA
+          untuk masuk evaluasi/penjaringan kontingen resmi SELEKCAB. Jika bukan
+          anggota isi dengan tanda strip (<strong>-</strong>) dan tidak akan
+          masuk evaluasi SELEKCAB.
          </p>
         </div>
        )}
@@ -575,7 +580,12 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
          </div>
 
          <div className="space-y-2 pt-2">
-          <Label>Kategori Lomba {eventData.allowMultipleCategories ? "(Bisa pilih lebih dari satu)" : "(Pilih satu kategori)"}</Label>
+          <Label>
+           Kategori Lomba{" "}
+           {eventData.allowMultipleCategories
+            ? "(Bisa pilih lebih dari satu)"
+            : "(Pilih satu kategori)"}
+          </Label>
           {renderCategorySelector(0)}
           {form.formState.errors.participants?.[0]?.categoryIds && (
            <p className="text-xs text-destructive">
@@ -590,85 +600,85 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
             Tambahkan Official / Pendamping (Opsional)
            </h4>
 
-          {fields.length > 1 && (
-           <div className="space-y-3">
-            {fields.map((field, idx) => {
-             if (idx === 0) return null; // Skip athlete
-             return (
-              <div
-               key={field.id}
-               className="relative p-4 border rounded-lg bg-muted/10 animate-in fade-in slide-in-from-top-2">
-               <div className="flex justify-between items-center mb-2">
-                <Label className="font-bold text-base">
-                 Data Official {idx}
-                </Label>
-                <button
-                 type="button"
-                 onClick={() => remove(idx)}
-                 className="text-xs text-destructive hover:underline font-bold">
-                 Hapus
-                </button>
-               </div>
-
-               <div className="space-y-3 mt-2">
-                <div>
-                 <Label className="text-xs text-muted-foreground">
-                  Nama Official / Pelatih
+           {fields.length > 1 && (
+            <div className="space-y-3">
+             {fields.map((field, idx) => {
+              if (idx === 0) return null; // Skip athlete
+              return (
+               <div
+                key={field.id}
+                className="relative p-4 border rounded-lg bg-muted/10 animate-in fade-in slide-in-from-top-2">
+                <div className="flex justify-between items-center mb-2">
+                 <Label className="font-bold text-base">
+                  Data Official {idx}
                  </Label>
-                 <Input
-                  placeholder="Nama lengkap pelatih/official..."
-                  className="mt-1"
-                  {...form.register(`participants.${idx}.name` as const)}
-                 />
-                 {form.formState.errors.participants?.[idx]?.name && (
-                  <p className="text-xs text-destructive mt-1">
-                   {form.formState.errors.participants[idx]?.name?.message}
-                  </p>
-                 )}
+                 <button
+                  type="button"
+                  onClick={() => remove(idx)}
+                  className="text-xs text-destructive hover:underline font-bold">
+                  Hapus
+                 </button>
                 </div>
 
-                <div>
-                 <Label className="text-xs text-muted-foreground">
-                  Nomor WhatsApp Aktif
-                 </Label>
-                 <Input
-                  type="tel"
-                  placeholder="08123456789"
-                  className="mt-1"
-                  {...form.register(`participants.${idx}.whatsapp` as const)}
-                 />
-                 {form.formState.errors.participants?.[idx]?.whatsapp && (
-                  <p className="text-xs text-destructive mt-1">
-                   {form.formState.errors.participants[idx]?.whatsapp?.message}
-                  </p>
-                 )}
+                <div className="space-y-3 mt-2">
+                 <div>
+                  <Label className="text-xs text-muted-foreground">
+                   Nama Official / Pelatih
+                  </Label>
+                  <Input
+                   placeholder="Nama lengkap pelatih/official..."
+                   className="mt-1"
+                   {...form.register(`participants.${idx}.name` as const)}
+                  />
+                  {form.formState.errors.participants?.[idx]?.name && (
+                   <p className="text-xs text-destructive mt-1">
+                    {form.formState.errors.participants[idx]?.name?.message}
+                   </p>
+                  )}
+                 </div>
+
+                 <div>
+                  <Label className="text-xs text-muted-foreground">
+                   Nomor WhatsApp Aktif
+                  </Label>
+                  <Input
+                   type="tel"
+                   placeholder="08123456789"
+                   className="mt-1"
+                   {...form.register(`participants.${idx}.whatsapp` as const)}
+                  />
+                  {form.formState.errors.participants?.[idx]?.whatsapp && (
+                   <p className="text-xs text-destructive mt-1">
+                    {form.formState.errors.participants[idx]?.whatsapp?.message}
+                   </p>
+                  )}
+                 </div>
+                </div>
+
+                <div className="opacity-0 h-0 overflow-hidden">
+                 {renderCategorySelector(idx)}
                 </div>
                </div>
+              );
+             })}
+            </div>
+           )}
 
-               <div className="opacity-0 h-0 overflow-hidden">
-                {renderCategorySelector(idx)}
-               </div>
-              </div>
-             );
-            })}
-           </div>
-          )}
-
-          <Button
-           type="button"
-           variant="outline"
-           className="w-full border-dashed border-2 hover:bg-muted/50"
-           onClick={() => {
-            const officialCat = eventData.categories.find((c) => c.isOfficial);
-            append({
-             name: "",
-             gender: "L", // Default
-             categoryIds: officialCat ? [officialCat.id] : [],
-            });
-           }}>
-           + Tambah Official / Pendamping
-          </Button>
-         </div>
+           <Button
+            type="button"
+            variant="outline"
+            className="w-full border-dashed border-2 hover:bg-muted/50"
+            onClick={() => {
+             const officialCat = eventData.categories.find((c) => c.isOfficial);
+             append({
+              name: "",
+              gender: "L", // Default
+              categoryIds: officialCat ? [officialCat.id] : [],
+             });
+            }}>
+            + Tambah Official / Pendamping
+           </Button>
+          </div>
          )}
         </div>
        )}
@@ -679,7 +689,8 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
     {step === 3 && watchAll.registrationType === "Kolektif" && (
      <div className="space-y-4 animate-in fade-in slide-in-from-right-4">
       <h2 className="text-xl font-bold">
-       3. Data Peserta{eventData.categories.some((c) => c.isOfficial) ? " & Official" : ""}
+       3. Data Peserta
+       {eventData.categories.some((c) => c.isOfficial) ? " & Official" : ""}
       </h2>
       <p className="text-sm text-muted-foreground">
        Tambahkan data peserta. Kategori akan terbuka setelah Jenis Kelamin dan
@@ -701,7 +712,11 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
            </button>
           )}
           <h4 className="font-bold mb-4">
-           Peserta{eventData.categories.some((c) => c.isOfficial) ? " / Official" : ""} #{index + 1}
+           Peserta
+           {eventData.categories.some((c) => c.isOfficial)
+            ? " / Official"
+            : ""}{" "}
+           #{index + 1}
           </h4>
           <div className="space-y-2 mb-4">
            <Label>Nama Lengkap</Label>
@@ -730,23 +745,27 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
              {...form.register(`participants.${index}.nisn`)}
             />
            </div>
-
-           {eventData.requireKta && (
-            <div className="space-y-2 mb-4 p-3.5 rounded-lg border border-red-200 bg-red-50/50 dark:bg-red-950/20 dark:border-red-900/40">
-             <Label className="flex items-center gap-1.5 font-semibold text-foreground">
-              <span>{eventData.ktaLabel || "No. KTA FESPATI Garut"}</span>
-              <span className="text-xs text-muted-foreground font-normal">(Opsional)</span>
-             </Label>
-             <Input
-              placeholder="Masukkan No. KTA atau '-' jika bukan anggota..."
-              {...form.register(`participants.${index}.noKta`)}
-             />
-             <p className="text-xs text-muted-foreground leading-relaxed">
-              Jika anggota FESPATI Garut, <strong>wajib mengisi</strong> No. KTA untuk masuk evaluasi/penjaringan kontingen resmi SELEKCAB. Jika bukan anggota isi dengan tanda strip (<strong>-</strong>) dan tidak akan masuk evaluasi SELEKCAB.
-             </p>
-            </div>
-           )}
           </div>
+          {eventData.requireKta && (
+           <div className="space-y-2 mb-4 p-3.5 rounded-lg border border-red-200 bg-red-50/50 dark:bg-red-950/20 dark:border-red-900/40">
+            <Label className="flex items-center gap-1.5 font-semibold text-foreground">
+             <span>{eventData.ktaLabel || "No. KTA FESPATI Garut"}</span>
+             <span className="text-xs text-muted-foreground font-normal">
+              (Opsional)
+             </span>
+            </Label>
+            <Input
+             placeholder="Masukkan No. KTA atau '-' jika bukan anggota..."
+             {...form.register(`participants.${index}.noKta`)}
+            />
+            <p className="text-xs text-muted-foreground leading-relaxed">
+             Jika anggota FESPATI Garut, <strong>wajib mengisi</strong> No. KTA
+             untuk masuk evaluasi/penjaringan kontingen resmi SELEKCAB. Jika
+             bukan anggota isi dengan tanda strip (<strong>-</strong>) dan tidak
+             akan masuk evaluasi SELEKCAB.
+            </p>
+           </div>
+          )}
           <div className="grid sm:grid-cols-2 gap-4 mb-4">
            <div className="space-y-2">
             <Label>Email (Opsional)</Label>
@@ -768,7 +787,9 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
           <div className="space-y-2 mb-4">
            <div className="flex justify-between items-center">
             <Label>Asal Klub / Utusan (Opsional)</Label>
-            <span className="text-[11px] text-muted-foreground">Kosongkan jika sama dengan koordinator</span>
+            <span className="text-[11px] text-muted-foreground">
+             Kosongkan jika sama dengan koordinator
+            </span>
            </div>
            <Input
             placeholder={`Sama dengan koordinator (${watchAll.klub || "Klub Koordinator"})`}
@@ -779,7 +800,9 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
            <div className="space-y-2">
             <div className="flex justify-between items-center">
              <Label>Provinsi (Opsional)</Label>
-             <span className="text-[10px] text-muted-foreground">Abaikan jika sama</span>
+             <span className="text-[10px] text-muted-foreground">
+              Abaikan jika sama
+             </span>
             </div>
             <Input
              placeholder={`Sama dengan koordinator (${watchAll.provinsi || "Provinsi"})`}
@@ -789,7 +812,9 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
            <div className="space-y-2">
             <div className="flex justify-between items-center">
              <Label>Kabupaten / Kota (Opsional)</Label>
-             <span className="text-[10px] text-muted-foreground">Abaikan jika sama</span>
+             <span className="text-[10px] text-muted-foreground">
+              Abaikan jika sama
+             </span>
             </div>
             <Input
              placeholder={`Sama dengan koordinator (${watchAll.kabupatenKota || "Kab/Kota"})`}
@@ -838,7 +863,12 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
           </div>
 
           <div className="space-y-2">
-           <Label>Pilih Kategori Lomba {eventData.allowMultipleCategories ? "(Bisa pilih lebih dari satu)" : "(Pilih satu kategori)"}</Label>
+           <Label>
+            Pilih Kategori Lomba{" "}
+            {eventData.allowMultipleCategories
+             ? "(Bisa pilih lebih dari satu)"
+             : "(Pilih satu kategori)"}
+           </Label>
            {renderCategorySelector(index)}
            {form.formState.errors.participants?.[index]?.categoryIds && (
             <p className="text-xs text-destructive">
@@ -908,7 +938,12 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
          )}
         </>
        )}
-       <p><strong>Wilayah:</strong> {watchAll.kabupatenKota}, {watchAll.provinsi}</p><p><strong>WhatsApp:</strong> {watchAll.whatsapp}</p>
+       <p>
+        <strong>Wilayah:</strong> {watchAll.kabupatenKota}, {watchAll.provinsi}
+       </p>
+       <p>
+        <strong>WhatsApp:</strong> {watchAll.whatsapp}
+       </p>
        <p>
         <strong>Email:</strong> {watchAll.email}
        </p>
@@ -930,7 +965,9 @@ export function MultiStepForm({eventData}: {eventData: EventData}) {
             className="p-4 flex justify-between items-center text-sm">
             <div>
              <div className="font-medium text-base">
-              {displayName || "-"} {p.asalSekolah ? `(${p.asalSekolah})` : ""} {p.nisn ? `[NISN: ${p.nisn}]` : ""} {p.noKta ? `[KTA: ${p.noKta}]` : ""}
+              {displayName || "-"} {p.asalSekolah ? `(${p.asalSekolah})` : ""}{" "}
+              {p.nisn ? `[NISN: ${p.nisn}]` : ""}{" "}
+              {p.noKta ? `[KTA: ${p.noKta}]` : ""}
              </div>
              <div className="text-muted-foreground">{cat?.name || "-"}</div>
             </div>
