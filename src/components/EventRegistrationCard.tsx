@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { EventData, getEventPhase, EventPhaseInfo } from "@/lib/data";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Trophy, Zap, Copy, Check, ShieldCheck } from "lucide-react";
+import { TacticalOutline } from "@/components/tactical/TacticalOutline";
 
 interface EventRegistrationCardProps {
   event: EventData;
@@ -11,6 +12,7 @@ interface EventRegistrationCardProps {
 
 export default function EventRegistrationCard({ event }: EventRegistrationCardProps) {
   const [mounted, setMounted] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [phaseInfo, setPhaseInfo] = useState<EventPhaseInfo>(() => getEventPhase(event));
 
   useEffect(() => {
@@ -27,100 +29,182 @@ export default function EventRegistrationCard({ event }: EventRegistrationCardPr
   const currentPhase = mounted ? phaseInfo : getEventPhase(event);
   const isRegistrationClosed = currentPhase.phase !== "buka";
 
+  const copyBankNumber = (num: string) => {
+    navigator.clipboard.writeText(num);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
   return (
-    <div className="rounded-2xl border border-border/80 bg-card text-card-foreground shadow-lg p-6 sm:p-7 sticky top-24 transition-all duration-300">
-      <div className="flex items-center justify-between border-b border-border/80 pb-4 mb-5">
-        <h3 className="font-extrabold text-xl text-foreground tracking-tight">
-          Kategori & Biaya
-        </h3>
-        <span className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full shadow-xs ${currentPhase.badgeClass}`}>
-          {currentPhase.pulseClass && <span className={`w-2 h-2 rounded-full ${currentPhase.pulseClass}`} />}
-          {currentPhase.label}
-        </span>
-      </div>
-
-      <ul className="space-y-3 mb-6 divide-y divide-border/40">
-        {event.categories
-          .filter((cat) => !cat.isDemo || process.env.NEXT_PUBLIC_SHOW_DEMO === "true")
-          .map((cat) => (
-            <li
-              key={cat.id}
-              className="flex justify-between items-center text-sm pt-2.5 first:pt-0">
-              <span className="font-medium text-foreground/90">{cat.name}</span>
-              <span className="font-bold font-mono text-foreground">
-                Rp {cat.price.toLocaleString("id-ID")}
-              </span>
-            </li>
-          ))}
-      </ul>
-
-      {isRegistrationClosed ? (
-        /* Status Non-Pendaftaran (Persiapan Pertandingan, Bertanding, atau Completed) */
-        <div className="space-y-4">
-          {currentPhase.phase === "bertanding" ? (
-            <div className="bg-red-500/10 border border-red-500/25 p-4 rounded-xl text-sm">
-              <div className="flex items-center gap-2 text-red-600 dark:text-red-400 font-bold mb-1.5">
-                <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
-                <span>Pertandingan Sedang Berlangsung! 🏹</span>
-              </div>
-              <p className="text-muted-foreground text-xs leading-relaxed">
-                Hari ini adalah hari pelaksanaan {event.title}. Pantau perolehan skor langsung, klasemen rambahan, serta babak eliminasi melalui Live Score!
-              </p>
-            </div>
-          ) : currentPhase.phase === "completed" ? (
-            <div className="bg-muted border border-border p-4 rounded-xl text-sm">
-              <div className="flex items-center gap-2 text-foreground font-bold mb-1.5">
-                <span>🏆 Event Telah Selesai Diselenggarakan</span>
-              </div>
-              <p className="text-muted-foreground text-xs leading-relaxed">
-                Pertandingan telah selesai dilaksanakan. Anda dapat melihat arsip hasil skor akhir dan rekap juara melalui tautan Live Score di bawah ini.
-              </p>
-            </div>
-          ) : (
-            /* Persiapan Pertandingan */
-            <div className="bg-amber-500/10 border border-amber-500/25 p-4 rounded-xl text-sm">
-              <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-bold mb-1.5">
-                <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-                <span>Pendaftaran Ditutup • Persiapan Pertandingan</span>
-              </div>
-              <p className="text-muted-foreground text-xs leading-relaxed">
-                Batas waktu pendaftaran telah berakhir pada {event.registrationEndDate || "17 September 2026"} pukul {event.registrationEndTime || "23:59"} WIB. Saat ini seluruh panitia dan atlet memasuki tahap persiapan pertandingan. Anda dapat memantau daftar peserta, jadwal kualifikasi, dan hasil skor langsung melalui Live Score.
-              </p>
-            </div>
-          )}
-
-          {event.scoreUrl && (
-            <a
-              href={event.scoreUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-red-600 hover:bg-red-700 h-12 px-6 text-sm sm:text-base font-bold text-white shadow-lg shadow-red-600/30 hover:shadow-red-600/50 hover:scale-[1.01] active:scale-[0.99] transition-all">
-              <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-80" />
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-white" />
-              </span>
-              <span>Lihat Live Score & Hasil</span>
-            </a>
-          )}
-        </div>
-      ) : (
-        /* Pendaftaran Buka State */
-        <div className="space-y-4">
-          <div className="bg-primary/5 border border-primary/20 p-4 rounded-xl text-sm">
-            <p className="font-bold text-foreground mb-1">Siap untuk mendaftar?</p>
-            <p className="text-muted-foreground text-xs leading-relaxed">
-              Anda bisa mendaftarkan satu peserta secara individu, atau mendaftarkan banyak peserta sekaligus sebagai kolektif/klub.
-            </p>
+    <div className="relative bg-[#121820] clip-chamfer-card sticky top-24 shadow-2xl overflow-hidden">
+      <TacticalOutline variant="card" className="text-white/15" />
+      <div className="p-6 sm:p-7 flex flex-col justify-between space-y-6">
+        {/* Card Header */}
+        <div className="border-b border-white/10 pb-4">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-[10px] font-mono text-[#FF4655] tracking-widest uppercase font-bold">
+              // 01_REGISTRATION_CONTROL
+            </span>
+            <span className="relative inline-flex items-center gap-1.5 px-2.5 py-1 bg-white/5 text-[10px] font-mono tracking-widest uppercase font-bold text-white clip-chamfer-btn">
+              <TacticalOutline variant="btn" className="text-white/20" />
+              {currentPhase.pulseClass ? (
+                <span className="w-1.5 h-1.5 bg-[#FF4655] animate-ping" />
+              ) : (
+                <span className="w-1.5 h-1.5 bg-emerald-400" />
+              )}
+              <span>{currentPhase.label.toUpperCase()}</span>
+            </span>
           </div>
 
-          <Link
-            href={`/checkout/registration?event=${event.slug}`}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary h-12 px-8 text-base font-bold text-primary-foreground hover:bg-primary/90 hover:scale-[1.01] active:scale-[0.99] transition-all shadow-lg shadow-primary/25">
-            <span>Lanjut ke Pendaftaran</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+          <h3 className="font-display uppercase text-2xl font-bold text-white tracking-wide">
+            KATEGORI & BIAYA TANDING
+          </h3>
         </div>
-      )}
+
+        {/* Categories List with Aesthetic Scrollbar */}
+        <div className="space-y-2 max-h-[360px] overflow-y-auto pr-2 tactical-scrollbar">
+          {event.categories
+            .filter((cat) => !cat.isDemo || process.env.NEXT_PUBLIC_SHOW_DEMO === "true")
+            .map((cat, idx) => {
+              const genderLabel = cat.gender === "L" ? "PA" : cat.gender === "P" ? "PI" : "ALL";
+
+              return (
+                <div
+                  key={cat.id}
+                  className="group/item relative flex justify-between items-center bg-[#0B0E14] p-3 clip-chamfer-btn transition-colors"
+                >
+                  <TacticalOutline variant="btn" className="text-white/5 group-hover/item:text-white/25" />
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-mono text-white/30 w-4">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <span className="text-xs sm:text-sm font-semibold text-white block">
+                        {cat.name}
+                      </span>
+                      <div className="flex items-center gap-2 text-[10px] font-mono text-white/40">
+                        <span>GENDER: {genderLabel}</span>
+                        {cat.maxAge && <span>• MAX: {cat.maxAge} TH</span>}
+                      </div>
+                    </div>
+                  </div>
+
+                  <span className="font-mono text-xs sm:text-sm font-bold text-[#FF4655] shrink-0">
+                    Rp {cat.price.toLocaleString("id-ID")}
+                  </span>
+                </div>
+              );
+            })}
+        </div>
+
+        {/* Registration Actions & Status */}
+        {isRegistrationClosed ? (
+          <div className="space-y-4 pt-2">
+            {currentPhase.phase === "bertanding" ? (
+              <div className="relative bg-[#FF4655]/10 p-4 clip-chamfer-btn">
+                <TacticalOutline variant="btn" className="text-[#FF4655]/40" />
+                <div className="flex items-center gap-2 text-[#FF4655] font-bold text-xs font-mono uppercase mb-1">
+                  <span className="w-2 h-2 rounded-full bg-[#FF4655] animate-ping" />
+                  <span>PERTANDINGAN SEDANG BERLANGSUNG 🏹</span>
+                </div>
+                <p className="text-xs text-white/70 font-sans leading-relaxed">
+                  Hari ini adalah hari pelaksanaan {event.title}. Pantau perolehan skor langsung setiap bantalan di portal Live Score.
+                </p>
+              </div>
+            ) : currentPhase.phase === "completed" ? (
+              <div className="relative bg-white/5 p-4 clip-chamfer-btn">
+                <TacticalOutline variant="btn" className="text-white/15" />
+                <div className="flex items-center gap-2 text-white font-bold text-xs font-mono uppercase mb-1">
+                  <Trophy className="w-3.5 h-3.5 text-amber-400" />
+                  <span>EVENT TELAH SELESAI // ARCHIVED</span>
+                </div>
+                <p className="text-xs text-white/60 font-sans leading-relaxed">
+                  Pertandingan telah selesai. Arsip skor akhir dan klasemen medali dapat diakses melalui portal Live Score.
+                </p>
+              </div>
+            ) : (
+              <div className="relative bg-amber-500/10 p-4 clip-chamfer-btn">
+                <TacticalOutline variant="btn" className="text-amber-500/40" />
+                <div className="flex items-center gap-2 text-amber-400 font-bold text-xs font-mono uppercase mb-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                  <span>PENDAFTARAN DITUTUP • PERSIAPAN PERTANDINGAN</span>
+                </div>
+                <p className="text-xs text-white/70 font-sans leading-relaxed">
+                  Batas waktu pendaftaran telah berakhir. Panitia dan wasit FESPATI sedang melakukan verifikasi data peserta dan bagan aduan.
+                </p>
+              </div>
+            )}
+
+            {event.scoreUrl && (
+              <a
+                href={event.scoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-6 bg-[#FF4655] hover:bg-[#e03444] text-white text-xs font-bold uppercase tracking-widest clip-chamfer-btn shadow-lg shadow-red-950/50 transition-all cursor-pointer"
+              >
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-80" />
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white" />
+                </span>
+                <span>LIHAT LIVE SCORE & HASIL</span>
+              </a>
+            )}
+          </div>
+        ) : (
+          <div className="space-y-4 pt-2">
+            <div className="relative bg-white/5 p-4 clip-chamfer-btn">
+              <TacticalOutline variant="btn" className="text-white/15" />
+              <p className="font-display uppercase text-sm font-bold text-white mb-1">
+                SIAP BERKOMPETISI?
+              </p>
+              <p className="text-xs text-white/60 font-sans leading-relaxed">
+                Tersedia registrasi individu mandiri maupun pendaftaran kolektif klub panahan dengan sistem verifikasi digital otomatis.
+              </p>
+            </div>
+
+            <Link
+              href={`/checkout/registration?event=${event.slug}`}
+              className="w-full inline-flex items-center justify-center gap-2 py-4 px-6 bg-[#FF4655] hover:bg-[#e03444] text-white text-xs sm:text-sm font-bold uppercase tracking-widest clip-chamfer-btn shadow-lg shadow-red-950/60 transition-all duration-200 cursor-pointer active:scale-95"
+            >
+              <span>Lanjut ke Form Pendaftaran</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        )}
+
+        {/* Bank Account Information */}
+        {event.bankInfo && (
+          <div className="border-t border-white/10 pt-4">
+            <span className="text-[10px] font-mono text-white/40 tracking-wider uppercase block mb-2">
+              REKENING RESMI PENDAFTARAN
+            </span>
+            <div className="relative bg-[#0B0E14] p-3 clip-chamfer-btn flex items-center justify-between">
+              <TacticalOutline variant="btn" className="text-white/15" />
+              <div>
+                <span className="text-xs font-bold font-mono text-white block">
+                  {event.bankInfo.bank} - {event.bankInfo.accountNumber}
+                </span>
+                <span className="text-[10px] text-white/50 block">
+                  a.n {event.bankInfo.accountName}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => copyBankNumber(event.bankInfo!.accountNumber)}
+                className="relative p-2 text-white/60 hover:text-white bg-white/5 hover:bg-white/10 clip-chamfer-btn transition-colors cursor-pointer"
+                title="Salin Rekening"
+              >
+                <TacticalOutline variant="btn" className="text-white/15 hover:text-white/40" />
+                {copied ? (
+                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5" />
+                )}
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

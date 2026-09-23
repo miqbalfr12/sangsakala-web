@@ -1,0 +1,166 @@
+"use client";
+
+import Link from "next/link";
+import { ArrowRight, Trophy, Target, Shield, Play } from "lucide-react";
+
+interface TacticalHeroProps {
+  videoUrl?: string;
+  posterUrl?: string;
+}
+
+export function TacticalHero({
+  videoUrl,
+  posterUrl = "/indonesia-horsebow-competition-2026.png",
+}: TacticalHeroProps) {
+  return (
+    <section className="relative w-full min-h-[90vh] lg:min-h-screen bg-[#080B10] text-[#ECE8E1] flex items-center justify-center overflow-hidden border-b border-white/10 select-none">
+      {/* 1. BACKGROUND VIDEO / BACKDROP CONTAINER */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        {videoUrl ? (
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            poster={posterUrl}
+            className="w-full h-full object-cover object-center opacity-40 filter contrast-125"
+          >
+            <source src={videoUrl} type="video/mp4" />
+          </video>
+        ) : (
+          <div
+            className="w-full h-full bg-cover bg-center opacity-30 filter grayscale contrast-125 scale-105 transition-transform duration-1000"
+            style={{
+              backgroundImage: `url('${posterUrl}')`,
+            }}
+          />
+        )}
+
+        {/* Tactical Dark Overlays */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#080B10] via-[#080B10]/70 to-[#080B10]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#080B10] via-transparent to-[#080B10]" />
+        
+        {/* Tactical Grid Overlay */}
+        <div className="absolute inset-0 tactical-grid opacity-60 pointer-events-none" />
+
+        {/* Ambient Red Glow */}
+        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-[#FF4655]/15 rounded-full blur-[120px] pointer-events-none" />
+      </div>
+
+      {/* 2. TACTICAL HUD CORNERS & METADATA */}
+      <div className="absolute top-6 left-6 hidden lg:flex items-center gap-3 text-[11px] font-mono tracking-widest text-white/40">
+        <span className="w-2 h-2 bg-[#FF4655] animate-pulse" />
+        <span>SYS.ONLINE // ARCHERY TOURNAMENT MANAGEMENT</span>
+      </div>
+
+      <div className="absolute top-6 right-6 hidden lg:flex items-center gap-2 text-[11px] font-mono tracking-widest text-white/40">
+        <span>LOC // GARUT_WEST_JAVA</span>
+        <span className="text-[#FF4655]">[+07:00_WIB]</span>
+      </div>
+
+      {/* Subtle Crosshairs in Corners */}
+      <div className="absolute top-12 left-12 text-white/20 text-xs font-mono select-none pointer-events-none">+</div>
+      <div className="absolute top-12 right-12 text-white/20 text-xs font-mono select-none pointer-events-none">+</div>
+      <div className="absolute bottom-16 left-12 text-white/20 text-xs font-mono select-none pointer-events-none">+</div>
+      <div className="absolute bottom-16 right-12 text-white/20 text-xs font-mono select-none pointer-events-none">+</div>
+
+      {/* Watermark Vertical Text */}
+      <div className="absolute left-4 bottom-24 hidden xl:block text-[9px] font-mono tracking-[0.3em] text-white/15 uppercase rotate-180 [writing-mode:vertical-rl]">
+        SANGSAKALA PRECISION SCORING // 2026 EDITION
+      </div>
+
+      {/* 3. HERO CONTENT */}
+      <div className="container mx-auto px-4 lg:px-8 relative z-10 py-24 flex flex-col items-center text-center">
+        {/* Pill Tag */}
+        <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/10 backdrop-blur-md mb-6 clip-chamfer-btn">
+          <span className="w-1.5 h-1.5 bg-[#FF4655]" />
+          <span className="text-[11px] font-mono tracking-widest uppercase text-white/80">
+            PLATFORM RESMI PERTANDINGAN HORSEBOW & PANAHAN TRADISIONAL
+          </span>
+        </div>
+
+        {/* Main Punchy Display Headline (Valorant-Style) */}
+        <h1 className="font-display uppercase text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-bold tracking-tight leading-[0.9] mb-6 max-w-5xl">
+          <span className="block text-white drop-shadow-md">SETIAP LESATAN,</span>
+          <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#FF4655] via-red-500 to-[#FF4655] drop-shadow-[0_10px_35px_rgba(255,70,85,0.4)]">
+            SATU KEHORMATAN.
+          </span>
+        </h1>
+
+        {/* Description */}
+        <p className="text-sm sm:text-base md:text-lg text-white/70 max-w-2xl mx-auto mb-10 font-sans leading-relaxed tracking-wide">
+          Sistem manajemen kejuaraan panahan tradisional & horsebow dengan pendaftaran kolektif instan, integrasi WhatsApp otomatis, dan pencatatan skor real-time di setiap bantalan.
+        </p>
+
+        {/* CTA Buttons (Chamfered Corner + Sliding Effect) */}
+        <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+          {/* Primary Action */}
+          <Link
+            href="/events"
+            className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-white text-xs sm:text-sm font-bold uppercase tracking-widest tactical-btn-chamfer-solid shadow-[0_0_30px_rgba(255,70,85,0.4)] transition-all duration-200 cursor-pointer active:scale-95"
+          >
+            <Target className="w-4 h-4 text-white group-hover:rotate-45 transition-transform duration-300" />
+            <span>Jelajahi Turnamen</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </Link>
+
+          {/* Secondary Action: Portal Live Score Event Terdekat / Berlangsung */}
+          <a
+            href="https://scoring-day-selekcab-garut-2026.sangsakala.com/"
+            target="_blank"
+            rel="noreferrer"
+            className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-white text-xs sm:text-sm font-bold uppercase tracking-widest tactical-btn-chamfer-red transition-all duration-200 cursor-pointer active:scale-95"
+          >
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF4655] opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#FF4655]"></span>
+            </span>
+            <span>PORTAL LIVE SCORE SELEKCAB</span>
+          </a>
+        </div>
+
+        {/* Quick Stats Strip */}
+        <div className="mt-16 pt-8 border-t border-white/10 w-full max-w-4xl grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+          <div className="flex flex-col items-center">
+            <span className="font-display text-3xl sm:text-4xl font-bold text-white tracking-wider">
+              100%
+            </span>
+            <span className="text-[10px] font-mono uppercase tracking-widest text-white/50 mt-1">
+              REAL-TIME SCORING
+            </span>
+          </div>
+
+          <div className="flex flex-col items-center">
+            <span className="font-display text-3xl sm:text-4xl font-bold text-white tracking-wider">
+              QR CODE
+            </span>
+            <span className="text-[10px] font-mono uppercase tracking-widest text-white/50 mt-1">
+              DIGITAL E-TICKET
+            </span>
+          </div>
+
+          <div className="flex flex-col items-center">
+            <span className="font-display text-3xl sm:text-4xl font-bold text-white tracking-wider">
+              AUTO
+            </span>
+            <span className="text-[10px] font-mono uppercase tracking-widest text-white/50 mt-1">
+              ELIMINASI BRACKET
+            </span>
+          </div>
+
+          <div className="flex flex-col items-center">
+            <span className="font-display text-3xl sm:text-4xl font-bold text-[#FF4655] tracking-wider">
+              OFFICIAL
+            </span>
+            <span className="text-[10px] font-mono uppercase tracking-widest text-white/50 mt-1">
+              FESPATI SANCTIONED
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Angle Slash */}
+      <div className="absolute bottom-0 left-0 right-0 h-4 bg-gradient-to-r from-[#FF4655] via-transparent to-[#FF4655] opacity-20 pointer-events-none" />
+    </section>
+  );
+}

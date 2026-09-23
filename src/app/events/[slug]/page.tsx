@@ -1,178 +1,238 @@
-import {events} from "@/lib/data";
-import {notFound} from "next/navigation";
+import { events } from "@/lib/data";
+import { notFound } from "next/navigation";
 import Link from "next/link";
-import {Metadata} from "next";
+import { Metadata } from "next";
 import EventTimeline from "@/components/EventTimeline";
 import SponsorMarquee from "@/components/SponsorMarquee";
 import EventCountdown from "@/components/EventCountdown";
 import EventRegistrationCard from "@/components/EventRegistrationCard";
-import { Calendar, MapPin, ChevronRight } from "lucide-react";
+import { Calendar, MapPin, ChevronRight, FileText, MessageCircle, Trophy, Zap, ShieldCheck } from "lucide-react";
+import { TacticalOutline } from "@/components/tactical/TacticalOutline";
 
 export async function generateMetadata({
- params,
+  params,
 }: {
- params: Promise<{slug: string}>;
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
- const resolvedParams = await params;
- const event = events.find((e) => e.slug === resolvedParams.slug);
+  const resolvedParams = await params;
+  const event = events.find((e) => e.slug === resolvedParams.slug);
 
- if (!event) return {};
+  if (!event) return {};
 
- let ogImage = event.imageUrl;
- if (event.slug === "indonesia-horsebow-competition-2026") {
-  ogImage = "/images/opengraph-ihc.jpg";
- } else if (event.slug === "scoring-day-selekcab-garut-2026") {
-  ogImage = "/images/opengraph-selekcab-garut-2026.jpeg";
- }
+  let ogImage = event.imageUrl;
+  if (event.slug === "indonesia-horsebow-competition-2026") {
+    ogImage = "/images/opengraph-ihc.jpg";
+  } else if (event.slug === "scoring-day-selekcab-garut-2026") {
+    ogImage = "/images/opengraph-selekcab-garut-2026.jpeg";
+  }
 
- return {
-  title: `${event.title} | Sangsakala`,
-  description: event.description.substring(0, 150) + "...",
-  openGraph: {
-   title: `${event.title} | Sangsakala`,
-   description: event.description.substring(0, 150) + "...",
-   images: [ogImage],
-  },
- };
+  return {
+    title: `${event.title} | Sangsakala`,
+    description: event.description.substring(0, 150) + "...",
+    openGraph: {
+      title: `${event.title} | Sangsakala`,
+      description: event.description.substring(0, 150) + "...",
+      images: [ogImage],
+    },
+  };
 }
 
 export default async function EventDetailPage({
- params,
+  params,
 }: {
- params: Promise<{slug: string}>;
+  params: Promise<{ slug: string }>;
 }) {
- const resolvedParams = await params;
- const event = events.find((e) => e.slug === resolvedParams.slug);
+  const resolvedParams = await params;
+  const event = events.find((e) => e.slug === resolvedParams.slug);
 
- if (!event) {
-  notFound();
- }
+  if (!event) {
+    notFound();
+  }
 
- return (
-  <div className="container mx-auto px-4 py-8 md:py-12 max-w-5xl">
-   {/* Breadcrumbs */}
-   <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-6 overflow-x-auto whitespace-nowrap">
-    <Link href="/" className="hover:text-primary transition-colors">
-     Beranda
-    </Link>
-    <ChevronRight className="w-3.5 h-3.5 text-muted-foreground/60" />
-    <Link href="/events" className="hover:text-primary transition-colors">
-     Events
-    </Link>
-    <ChevronRight className="w-3.5 h-3.5 text-muted-foreground/60" />
-    <span className="text-foreground font-semibold truncate max-w-[200px] sm:max-w-none">
-     {event.title}
-    </span>
-   </div>
-
-   {/* Countdown hari:jam:menit:detik ke batas pendaftaran dan hari pelaksanaan event */}
-   <EventCountdown
-    targetDate={event.date}
-    registrationEndDate={event.registrationEndDate}
-    registrationEndTime={event.registrationEndTime}
-    status={event.status}
-   />
-
-   {event.spreadsheetId && (
-    <div className="mb-10">
-     {event.slug === "indonesia-horsebow-competition-2026" && (
-      <SponsorMarquee />
-     )}
-    </div>
-   )}
-
-   <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-start">
-    {/* Left Col: Image & Details */}
-    <div>
-     <div className="rounded-2xl overflow-hidden shadow-md bg-muted mb-6 aspect-video border border-border/70 relative">
-      <img
-       src={event.imageUrl}
-       alt={event.title}
-       className="w-full h-full object-cover"
-      />
-     </div>
-
-     <h1 className="text-2xl sm:text-3xl font-black text-foreground mb-4 leading-tight tracking-tight">
-      {event.title}
-     </h1>
-
-     <div className="flex flex-wrap gap-4 text-xs sm:text-sm text-muted-foreground mb-6">
-      <span className="flex items-center gap-1.5 bg-muted/60 border border-border/70 px-3 py-1.5 rounded-lg">
-       <Calendar className="w-4 h-4 text-primary" />
-       {event.date}
-      </span>
-      <span className="flex items-center gap-1.5 bg-muted/60 border border-border/70 px-3 py-1.5 rounded-lg">
-       <MapPin className="w-4 h-4 text-primary" />
-       {event.location}
-      </span>
-     </div>
-
-     {/* Quick Actions / Link Badges */}
-     <div className="flex flex-wrap gap-2.5 mb-8">
-      {event.thbUrl && (
-       <a
-        href={event.thbUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-xs sm:text-sm font-semibold text-primary hover:bg-primary/20 bg-primary/10 border border-primary/20 px-3.5 py-2 rounded-xl transition-all shadow-xs flex items-center gap-1.5">
-        📄 Download THB
-       </a>
-      )}
-      {event.wagUrl && (
-       <a
-        href={event.wagUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 bg-emerald-500/10 border border-emerald-500/20 px-3.5 py-2 rounded-xl transition-all shadow-xs flex items-center gap-1.5">
-        💬 Grup WhatsApp
-       </a>
-      )}
-      {event.scoreUrl && (
-       <a
-        href={event.scoreUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-xs sm:text-sm font-bold text-white hover:bg-red-700 bg-red-600 px-3.5 py-2 rounded-xl shadow-md shadow-red-600/25 transition-all flex items-center gap-2">
-        <span className="relative flex h-2 w-2">
-         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-80" />
-         <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
+  return (
+    <div className="min-h-screen bg-[#080B10] text-[#ECE8E1] relative overflow-hidden select-none pb-24">
+      {/* Background Grid & Watermark */}
+      <div className="absolute inset-0 tactical-grid opacity-30 pointer-events-none" />
+      <div className="absolute right-6 top-20 hidden lg:block text-right pointer-events-none">
+        <span className="text-9xl font-display font-bold text-white/[0.03] tracking-widest uppercase block">
+          DATABASE
         </span>
-        <span>List Peserta / Live Score</span>
-       </a>
-      )}
-     </div>
-
-     <div className="prose dark:prose-invert max-w-none text-foreground/90 text-sm leading-relaxed mb-8 text-justify">
-      <p>{event.description}</p>
-     </div>
-
-     {event.apresiasiJuara && (
-      <div className="mb-8 p-5 bg-card/60 backdrop-blur-xs rounded-2xl border border-border/80 shadow-xs">
-       <h3 className="font-extrabold text-base sm:text-lg mb-2 text-foreground flex items-center gap-2">
-        <span>🏆</span> Apresiasi Juara
-       </h3>
-       <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-        {event.apresiasiJuara}
-       </p>
       </div>
-     )}
-    </div>
 
-    {/* Right Col: Categories & Registration (Dynamic Client Component) */}
-    <div>
-     <EventRegistrationCard event={event} />
-    </div>
-   </div>
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-10 max-w-6xl relative z-10">
+        {/* Tactical Breadcrumbs */}
+        <div className="flex items-center gap-2 text-xs font-mono text-white/50 mb-8 overflow-x-auto whitespace-nowrap">
+          <Link href="/" className="hover:text-[#FF4655] transition-colors">
+            BERANDA
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5 text-white/30" />
+          <Link href="/events" className="hover:text-[#FF4655] transition-colors">
+            AGENDA KEJUARAAN
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5 text-white/30" />
+          <span className="text-[#FF4655] font-bold uppercase truncate max-w-[240px] sm:max-w-none">
+            {event.title}
+          </span>
+        </div>
 
-   {/* Rangkaian Acara Timeline */}
-   {event.spreadsheetId && (
-    <div className="mb-12 mt-12">
-     <EventTimeline
-      spreadsheetId={event.spreadsheetId}
-      title={event.title}
-     />
+        {/* Countdown Timer HUD */}
+        <EventCountdown
+          targetDate={event.date}
+          registrationEndDate={event.registrationEndDate}
+          registrationEndTime={event.registrationEndTime}
+          status={event.status}
+        />
+
+        {/* Sponsor Marquee Strip if event is IHC */}
+        {event.slug === "indonesia-horsebow-competition-2026" && (
+          <div className="mb-10 bg-[#0B0E14] border-y border-white/10 py-3">
+            <SponsorMarquee />
+          </div>
+        )}
+
+        {/* Main Grid: Left (Event Details) & Right (Registration Controls) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left Column (Span 7) */}
+          <div className="lg:col-span-7 space-y-8">
+            {/* Poster in Continuous Chamfer Frame */}
+            <div className="relative bg-[#121820] clip-chamfer-card overflow-hidden shadow-2xl">
+              <TacticalOutline variant="card" className="text-white/20" zIndex="z-30" />
+              <div className="aspect-[16/10] bg-black/60 relative overflow-hidden clip-chamfer-card">
+                <img
+                  src={event.imageUrl}
+                  alt={event.title}
+                  className="w-full h-full object-cover filter contrast-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#121820] via-transparent to-black/30" />
+
+                {/* HUD Overlay Markers */}
+                <div className="absolute top-3 left-3 z-20">
+                  <span className="relative inline-flex items-center gap-1.5 px-3 py-1 bg-black/85 backdrop-blur-md text-[10px] font-mono tracking-widest uppercase font-bold text-white clip-chamfer-btn">
+                    <TacticalOutline variant="btn" className="text-white/25" />
+                    <span className="w-1.5 h-1.5 bg-[#FF4655] animate-ping" />
+                    <span>SANCTIONED // FESPATI</span>
+                  </span>
+                </div>
+
+                <div className="absolute bottom-2 left-4 right-4 flex items-center justify-between text-[10px] font-mono text-white/60">
+                  <span>PANAHAN TRADISIONAL // HORSEBOW</span>
+                  <span>STANDAR NASIONAL</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Event Title */}
+            <div>
+              <div className="flex items-center gap-2 text-xs font-mono text-[#FF4655] tracking-widest uppercase mb-2">
+                <span className="w-2 h-2 bg-[#FF4655]" />
+                <span>// OFFICIAL_TOURNAMENT_INTEL</span>
+              </div>
+              <h1 className="font-display uppercase text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
+                {event.title}
+              </h1>
+            </div>
+
+            {/* Metadata Chips Strip with continuous chamfer outlines */}
+            <div className="flex flex-wrap gap-3 text-xs font-mono">
+              <div className="flex items-center gap-2 px-3.5 py-2 tactical-chip-chamfer text-white/80">
+                <Calendar className="w-3.5 h-3.5 text-[#FF4655]" />
+                <span>{event.date}</span>
+              </div>
+              <div className="flex items-center gap-2 px-3.5 py-2 tactical-chip-chamfer text-white/80">
+                <MapPin className="w-3.5 h-3.5 text-[#FF4655]" />
+                <span>{event.location}</span>
+              </div>
+            </div>
+
+            {/* Quick Action Buttons with continuous chamfer outlines */}
+            <div className="flex flex-wrap gap-3 pt-2">
+              {event.thbUrl && (
+                <a
+                  href={event.thbUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold font-mono uppercase tracking-wider text-white tactical-btn-chamfer transition-colors cursor-pointer"
+                >
+                  <FileText className="w-3.5 h-3.5 text-white/70" />
+                  <span>Download THB (Juknis)</span>
+                </a>
+              )}
+
+              {event.wagUrl && (
+                <a
+                  href={event.wagUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold font-mono uppercase tracking-wider text-emerald-300 tactical-btn-chamfer-green transition-colors cursor-pointer"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>Grup WhatsApp Peserta</span>
+                </a>
+              )}
+
+              {event.scoreUrl && (
+                <a
+                  href={event.scoreUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 px-4 py-2.5 text-white text-xs font-bold font-mono uppercase tracking-wider tactical-btn-chamfer-solid shadow-md shadow-red-950/40 transition-all cursor-pointer"
+                >
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-90" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
+                  </span>
+                  <span>Portal Live Score</span>
+                </a>
+              )}
+            </div>
+
+            {/* Event Description in Continuous Chamfer Box */}
+            <div className="p-6 tactical-box-chamfer-tr">
+              <span className="text-[10px] font-mono text-[#FF4655] uppercase tracking-widest block mb-3 font-bold">
+                // DESKRIPSI & REGULASI TURNAMEN
+              </span>
+              <p className="text-sm sm:text-base text-white/80 font-sans leading-relaxed text-justify">
+                {event.description}
+              </p>
+            </div>
+
+            {/* Apresiasi Juara Card in Continuous Chamfer Box */}
+            {event.apresiasiJuara && (
+              <div className="relative p-6 tactical-card-chamfer-tr shadow-[0_0_30px_rgba(245,158,11,0.08)]">
+                <div className="flex items-center gap-2.5 text-amber-400 font-mono text-xs uppercase tracking-wider mb-2">
+                  <Trophy className="w-4 h-4 text-amber-400" />
+                  <span className="font-bold">APRESIASI JUARA // MEDALI & PENGHARGAAN</span>
+                </div>
+                <p className="text-sm font-sans text-white/90 leading-relaxed">
+                  {event.apresiasiJuara}
+                </p>
+              </div>
+            )}
+          </div>
+
+          {/* Right Column: Registration Card (Span 5) */}
+          <div className="lg:col-span-5">
+            <EventRegistrationCard event={event} />
+          </div>
+        </div>
+
+        {/* Timeline Acara */}
+        {event.spreadsheetId && (
+          <div className="mt-16 pt-12 border-t border-white/10">
+            <div className="flex items-center gap-2 text-xs font-mono text-[#FF4655] tracking-widest uppercase mb-2">
+              <span className="w-2 h-2 bg-[#FF4655]" />
+              <span>// EVENT_RUNDOWN // TIMELINE_ACARA</span>
+            </div>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase text-white tracking-wide mb-8">
+              RANGKAIAN JADWAL KEGIATAN
+            </h2>
+            <EventTimeline
+              spreadsheetId={event.spreadsheetId}
+              title={event.title}
+            />
+          </div>
+        )}
+      </div>
     </div>
-   )}
-  </div>
- );
+  );
 }
