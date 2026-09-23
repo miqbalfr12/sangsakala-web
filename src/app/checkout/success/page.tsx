@@ -67,11 +67,24 @@ Saya sudah mentransfer ke rekening ${bank?.bank} ${bank?.accountNumber} a.n ${ba
 Berikut saya lampirkan bukti transfernya. Terima kasih!`;
     }
 
+    // Khusus konfirmasi pendaftaran/pembayaran diarahkan ke admin resmi: +6289524284811
+    let rawContact = "6289524284811";
+    if (order.contacts && Array.isArray(order.contacts)) {
+      const personal = order.contacts.find(
+        (c: any) => c.phone && !c.phone.includes("@g.us") && !c.phone.startsWith("120363")
+      );
+      if (personal?.phone) {
+        rawContact = personal.phone;
+      }
+    }
+
     const encodedText = encodeURIComponent(text);
-    const cleanPhone = contact.replace(/\D/g, "");
+    const cleanPhone = rawContact.replace(/\D/g, "");
     const waPhone = cleanPhone.startsWith("0")
       ? "62" + cleanPhone.substring(1)
-      : cleanPhone;
+      : cleanPhone.startsWith("62")
+      ? cleanPhone
+      : "62" + cleanPhone;
 
     return `https://wa.me/${waPhone}?text=${encodedText}`;
   };

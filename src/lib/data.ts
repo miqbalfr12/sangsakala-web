@@ -241,6 +241,7 @@ export const events: EventData[] = [
    accountNumber: "1770026066255",
   },
   contacts: [
+   {name: "Admin Konfirmasi Pembayaran", phone: "0895-2428-4811"},
    {name: "Grup Panitia WAG Selekcab", phone: "120363429580179622@g.us"},
   ],
  },

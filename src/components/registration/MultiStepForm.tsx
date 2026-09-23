@@ -1215,28 +1215,31 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
                     return (
                       <div
                         key={`${i}-${catIdx}`}
-                        className="p-4 flex justify-between items-center text-sm gap-4"
+                        className="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:justify-between sm:items-center text-sm gap-2 sm:gap-4 border-b border-white/5 last:border-b-0"
                       >
-                        <div>
-                          <div className="font-bold text-white flex items-center gap-2">
-                            <span>{displayName || "-"}</span>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="font-bold text-white break-words text-sm sm:text-base">
+                              {displayName || "-"}
+                            </span>
                             {p.asalSekolah && (
                               <span className="text-xs font-mono text-white/60">
                                 ({p.asalSekolah})
                               </span>
                             )}
                             {p.noKta && (
-                              <span className="text-[10px] font-mono bg-[#FF4655]/20 text-[#FF4655] px-1.5 py-0.5 border border-[#FF4655]/30">
+                              <span className="text-[10px] font-mono bg-[#FF4655]/20 text-[#FF4655] px-1.5 py-0.5 border border-[#FF4655]/30 shrink-0">
                                 KTA: {p.noKta}
                               </span>
                             )}
                           </div>
-                          <div className="text-xs font-mono text-white/50 mt-0.5">
+                          <div className="text-xs font-mono text-white/50 mt-1">
                             {cat?.name || "-"}
                           </div>
                         </div>
-                        <div className="font-mono font-bold text-white text-base">
-                          Rp {cat?.price.toLocaleString("id-ID") || 0}
+                        <div className="font-mono font-bold text-white text-sm sm:text-base shrink-0 self-start sm:self-center whitespace-nowrap flex items-center justify-between sm:justify-end w-full sm:w-auto pt-1 sm:pt-0 border-t border-white/5 sm:border-t-0">
+                          <span className="text-xs font-mono text-white/40 sm:hidden">Biaya:</span>
+                          <span className="text-[#ECE8E1]">Rp {cat?.price.toLocaleString("id-ID") || 0}</span>
                         </div>
                       </div>
                     );
