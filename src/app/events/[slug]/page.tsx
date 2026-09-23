@@ -18,10 +18,12 @@ export async function generateMetadata({
 
  if (!event) return {};
 
- const ogImage =
-  event.slug === "indonesia-horsebow-competition-2026"
-   ? "/images/opengraph-ihc.jpg"
-   : event.imageUrl;
+ let ogImage = event.imageUrl;
+ if (event.slug === "indonesia-horsebow-competition-2026") {
+  ogImage = "/images/opengraph-ihc.jpg";
+ } else if (event.slug === "scoring-day-selekcab-garut-2026") {
+  ogImage = "/images/opengraph-selekcab-garut-2026.jpeg";
+ }
 
  return {
   title: `${event.title} | Sangsakala`,

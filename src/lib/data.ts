@@ -213,7 +213,7 @@ export const events: EventData[] = [
    "Ajang Scoring Day dan Seleksi Cabang (SELEKCAB) FESPATI Pengcab Garut 2026 sebagai sarana evaluasi, standarisasi skor, dan penjaringan atlet panahan horsebow berprestasi di Kabupaten Garut menuju kejuaraan tingkat regional dan nasional.",
   status: "upcoming",
   scoreUrl: "https://scoring-day-selekcab-garut-2026.sangsakala.com/",
-  imageUrl: "/sponsor/Fespati Garut.png",
+  imageUrl: "/images/poster-selekcab-garut-2026.png",
   thbUrl: "/documents/THB-Scoring-Day-dan-Selekcab-FESPATI-Garut-2026.pdf",
   wagUrl: "https://chat.whatsapp.com/JWxjbkPM4ffLbKysVsRUm7",
   apresiasiJuara:
