@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { Calendar, MapPin, ArrowRight, Zap, Trophy, Archive } from "lucide-react";
 import { EventData, getEventPhase } from "@/lib/data";
+import { useInView } from "@/hooks/useInView";
+import { TacticalOutline } from "./TacticalOutline";
+import { ScrambleText } from "./ScrambleText";
 
 interface TacticalEventSectionProps {
   events: EventData[];
@@ -13,6 +16,10 @@ export function TacticalEventSection({
   events,
   completedEvents = [],
 }: TacticalEventSectionProps) {
+  const { ref: headerRef, isInView: headerVisible } = useInView();
+  const { ref: cardsRef, isInView: cardsVisible } = useInView({ threshold: 0.05 });
+  const { ref: archiveRef, isInView: archiveVisible } = useInView();
+
   return (
     <section className="relative w-full bg-[#0B0E14] text-[#ECE8E1] py-24 px-4 sm:px-6 lg:px-8 border-b border-white/10 select-none overflow-hidden">
       {/* Background Grid & Watermark */}
@@ -27,14 +34,22 @@ export function TacticalEventSection({
         {/* ================= SECTION 01: UPCOMING / ACTIVE ================= */}
         <div>
           {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 border-b border-white/10 pb-8">
-            <div>
+          <div
+            ref={headerRef}
+            className={`flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 border-b border-white/10 pb-8 transition-all duration-700 ${
+              headerVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            }`}
+          >            <div>
               <div className="flex items-center gap-2 text-xs font-mono text-[#FF4655] tracking-widest uppercase mb-2">
                 <span className="w-2 h-2 bg-[#FF4655]" />
                 <span>// 01_OFFICIAL_COMPETITIONS</span>
               </div>
               <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight uppercase text-white">
-                AGENDA KEJUARAAN RESMI
+                {headerVisible ? (
+                  <ScrambleText text="AGENDA KEJUARAAN RESMI" scrambleInterval={10000} typeSpeed={35} />
+                ) : (
+                  "AGENDA KEJUARAAN RESMI"
+                )}
               </h2>
             </div>
 
@@ -44,7 +59,12 @@ export function TacticalEventSection({
           </div>
 
           {/* Active Event Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div
+            ref={cardsRef}
+            className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 transition-all duration-700 delay-200 ${
+              cardsVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+            }`}
+          >
             {events.map((event, idx) => {
               const phaseInfo = getEventPhase(event);
               const indexStr = String(idx + 1).padStart(2, "0");
@@ -89,14 +109,16 @@ export function TacticalEventSection({
 
                     {/* Status Badge */}
                     <div className="absolute top-3 left-3">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-black/85 backdrop-blur-md border border-white/20 text-[10px] font-mono tracking-widest uppercase font-bold text-white clip-chamfer-btn">
+                      <span className="relative inline-flex items-center gap-1.5 px-3 py-1 bg-black/85 backdrop-blur-md text-[10px] font-mono tracking-widest uppercase font-bold text-white clip-chamfer-btn">
+                        <TacticalOutline variant="btn" className="text-white/25" />
                         <span className="w-1.5 h-1.5 bg-[#FF4655] animate-ping" />
                         <span>{phaseInfo.label.toUpperCase()}</span>
                       </span>
                     </div>
 
                     {/* Index Indicator positioned neatly */}
-                    <div className="absolute top-3 right-8 font-mono text-[10px] text-white/60 bg-black/70 backdrop-blur-md px-2 py-0.5 border border-white/15 clip-chamfer-btn">
+                    <div className="absolute top-3 right-8 font-mono text-[10px] text-white/60 bg-black/70 backdrop-blur-md px-2 py-0.5 clip-chamfer-btn">
+                      <TacticalOutline variant="btn" className="text-white/20" />
                       {indexStr}
                     </div>
 
@@ -162,16 +184,22 @@ export function TacticalEventSection({
 
         {/* ================= SECTION 02: COMPLETED ARCHIVES ================= */}
         {completedEvents && completedEvents.length > 0 && (
-          <div>
+          <div ref={archiveRef}>
             {/* Header */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 border-b border-white/10 pb-8">
+            <div className={`flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 border-b border-white/10 pb-8 transition-all duration-700 ${
+              archiveVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            }`}>
               <div>
                 <div className="flex items-center gap-2 text-xs font-mono text-white/40 tracking-widest uppercase mb-2">
                   <Archive className="w-3.5 h-3.5 text-white/40" />
                   <span>// 02_COMPLETED_ARCHIVES</span>
                 </div>
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight uppercase text-white/80">
-                  ARSIP KEJUARAAN SELESAI
+                  {archiveVisible ? (
+                    <ScrambleText text="ARSIP KEJUARAAN SELESAI" scrambleInterval={10000} typeSpeed={35} />
+                  ) : (
+                    "ARSIP KEJUARAAN SELESAI"
+                  )}
                 </h2>
               </div>
 
@@ -181,7 +209,9 @@ export function TacticalEventSection({
             </div>
 
             {/* Completed Event Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 transition-all duration-700 delay-200 ${
+              archiveVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+            }`}>
               {completedEvents.map((event, idx) => {
                 const indexStr = String(idx + 1).padStart(2, "0");
 
@@ -220,14 +250,16 @@ export function TacticalEventSection({
 
                       {/* Status Badge */}
                       <div className="absolute top-3 left-3">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-black/85 backdrop-blur-md border border-white/10 text-[10px] font-mono tracking-widest uppercase font-bold text-white/70 clip-chamfer-btn">
+                        <span className="relative inline-flex items-center gap-1.5 px-3 py-1 bg-black/85 backdrop-blur-md text-[10px] font-mono tracking-widest uppercase font-bold text-white/70 clip-chamfer-btn">
+                          <TacticalOutline variant="btn" className="text-white/15" />
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                           <span>EVENT COMPLETED</span>
                         </span>
                       </div>
 
                       {/* Index Indicator positioned neatly */}
-                      <div className="absolute top-3 right-8 font-mono text-[10px] text-white/50 bg-black/70 backdrop-blur-md px-2 py-0.5 border border-white/10 clip-chamfer-btn">
+                      <div className="absolute top-3 right-8 font-mono text-[10px] text-white/50 bg-black/70 backdrop-blur-md px-2 py-0.5 clip-chamfer-btn">
+                        <TacticalOutline variant="btn" className="text-white/15" />
                         ARC_{indexStr}
                       </div>
 
@@ -276,7 +308,8 @@ export function TacticalEventSection({
                             <ArrowRight className="w-3.5 h-3.5" />
                           </a>
                         ) : (
-                          <div className="py-2.5 px-4 bg-white/5 border border-white/5 text-center text-xs font-mono text-white/40 clip-chamfer-btn">
+                          <div className="relative py-2.5 px-4 bg-white/5 text-center text-xs font-mono text-white/40 clip-chamfer-btn">
+                            <TacticalOutline variant="btn" className="text-white/10" />
                             HASIL SKOR BELUM TERSEDIA
                           </div>
                         )}

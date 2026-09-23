@@ -68,7 +68,8 @@ export default function AboutPage() {
           {/* Card: Yayasan */}
           <div className="relative bg-[#121820] clip-chamfer-card p-8 flex flex-col justify-between shadow-xl">
             <TacticalOutline variant="card" className="text-white/15" />
-            <div className="absolute top-3 right-8 font-mono text-[10px] text-white/50 bg-black/70 backdrop-blur-md px-2 py-0.5 border border-white/10 clip-chamfer-btn z-10">
+            <div className="absolute top-3 right-8 font-mono text-[10px] text-white/50 bg-black/70 backdrop-blur-md px-2 py-0.5 clip-chamfer-btn z-10">
+              <TacticalOutline variant="btn" className="text-white/15" />
               YYS
             </div>
 
@@ -94,7 +95,8 @@ export default function AboutPage() {
           {/* Card: Platform Sangsakala.com */}
           <div className="relative bg-[#121820] clip-chamfer-card p-8 flex flex-col justify-between shadow-[0_0_30px_rgba(255,70,85,0.06)]">
             <TacticalOutline variant="card" className="text-white/15" />
-            <div className="absolute top-3 right-8 font-mono text-[10px] text-[#FF4655] bg-black/70 backdrop-blur-md px-2 py-0.5 border border-[#FF4655]/30 clip-chamfer-btn z-10">
+            <div className="absolute top-3 right-8 font-mono text-[10px] text-[#FF4655] bg-black/70 backdrop-blur-md px-2 py-0.5 clip-chamfer-btn z-10">
+              <TacticalOutline variant="btn" className="text-[#FF4655]/40" />
               CMS
             </div>
 

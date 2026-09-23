@@ -1,6 +1,7 @@
 import { events, getEventPhase } from "@/lib/data";
 import Link from "next/link";
 import { Calendar, MapPin, ArrowRight, Zap, Trophy, ShieldCheck, Archive } from "lucide-react";
+import { TacticalOutline } from "@/components/tactical/TacticalOutline";
 
 export const dynamic = "force-dynamic";
 
@@ -121,14 +122,16 @@ export default function EventsPage() {
 
                     {/* Status Badge */}
                     <div className="absolute top-3 left-3">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-black/85 backdrop-blur-md border border-white/20 text-[10px] font-mono tracking-widest uppercase font-bold text-white clip-chamfer-btn">
+                      <span className="relative inline-flex items-center gap-1.5 px-3 py-1 bg-black/85 backdrop-blur-md text-[10px] font-mono tracking-widest uppercase font-bold text-white clip-chamfer-btn">
+                        <TacticalOutline variant="btn" className="text-white/25" />
                         <span className="w-1.5 h-1.5 bg-[#FF4655] animate-ping" />
                         <span>{phaseInfo.label.toUpperCase()}</span>
                       </span>
                     </div>
 
                     {/* Index Indicator positioned neatly */}
-                    <div className="absolute top-3 right-8 font-mono text-[10px] text-white/60 bg-black/70 backdrop-blur-md px-2 py-0.5 border border-white/15 clip-chamfer-btn">
+                    <div className="absolute top-3 right-8 font-mono text-[10px] text-white/60 bg-black/70 backdrop-blur-md px-2 py-0.5 clip-chamfer-btn">
+                      <TacticalOutline variant="btn" className="text-white/20" />
                       {indexStr}
                     </div>
 
@@ -246,14 +249,16 @@ export default function EventsPage() {
 
                       {/* Status Badge */}
                       <div className="absolute top-3 left-3">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-black/85 backdrop-blur-md border border-white/10 text-[10px] font-mono tracking-widest uppercase font-bold text-white/70 clip-chamfer-btn">
+                        <span className="relative inline-flex items-center gap-1.5 px-3 py-1 bg-black/85 backdrop-blur-md text-[10px] font-mono tracking-widest uppercase font-bold text-white/70 clip-chamfer-btn">
+                          <TacticalOutline variant="btn" className="text-white/15" />
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                           <span>EVENT COMPLETED</span>
                         </span>
                       </div>
 
                       {/* Index Indicator positioned neatly */}
-                      <div className="absolute top-3 right-8 font-mono text-[10px] text-white/50 bg-black/70 backdrop-blur-md px-2 py-0.5 border border-white/10 clip-chamfer-btn">
+                      <div className="absolute top-3 right-8 font-mono text-[10px] text-white/50 bg-black/70 backdrop-blur-md px-2 py-0.5 clip-chamfer-btn">
+                        <TacticalOutline variant="btn" className="text-white/15" />
                         ARC_{indexStr}
                       </div>
 
@@ -302,7 +307,8 @@ export default function EventsPage() {
                             <ArrowRight className="w-3.5 h-3.5" />
                           </a>
                         ) : (
-                          <div className="py-2.5 px-4 bg-white/5 border border-white/5 text-center text-xs font-mono text-white/40 clip-chamfer-btn">
+                          <div className="relative py-2.5 px-4 bg-white/5 text-center text-xs font-mono text-white/40 clip-chamfer-btn">
+                            <TacticalOutline variant="btn" className="text-white/10" />
                             HASIL SKOR BELUM TERSEDIA
                           </div>
                         )}

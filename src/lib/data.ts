@@ -236,9 +236,9 @@ export const events: EventData[] = [
    {id: "jemparing-pi", name: "Dewasa Jemparing Putri", price: 30000, gender: "P"},
   ],
   bankInfo: {
-   bank: "BCA",
-   accountName: "Ratih",
-   accountNumber: "4460447688",
+   bank: "MANDIRI",
+   accountName: "ALIF FIRMANSYAH",
+   accountNumber: "1770026066255",
   },
   contacts: [
    {name: "Grup Panitia WAG Selekcab", phone: "120363429580179622@g.us"},

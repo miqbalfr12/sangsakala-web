@@ -45,7 +45,8 @@ export default function SambutanPage() {
         <div className="relative bg-[#121820] p-2 sm:p-3 clip-chamfer-card shadow-2xl">
           <TacticalOutline variant="card" className="text-white/20" />
           {/* Top Corner Technical Accent */}
-          <div className="absolute top-3 right-8 font-mono text-[10px] text-white/50 bg-black/70 backdrop-blur-md px-2 py-0.5 border border-white/10 clip-chamfer-btn z-20">
+          <div className="absolute top-3 right-8 font-mono text-[10px] text-white/50 bg-black/70 backdrop-blur-md px-2 py-0.5 clip-chamfer-btn z-20">
+            <TacticalOutline variant="btn" className="text-white/15" />
             01
           </div>
 
@@ -178,6 +179,9 @@ export default function SambutanPage() {
               </h3>
               <p className="text-xs font-mono text-[#FF4655] tracking-wider uppercase">
                 Founder & Initiator Sangsakala.com
+              </p>
+              <p className="text-[11px] font-mono text-white/50 tracking-tight">
+                Ketua Pembina Yayasan Waluya Rahmat Insani Nusantara
               </p>
             </div>
 

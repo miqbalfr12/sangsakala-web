@@ -1,9 +1,16 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { Quote, ArrowRight, ShieldCheck } from "lucide-react";
 import { TacticalOutline } from "./TacticalOutline";
+import { useInView } from "@/hooks/useInView";
+import { ScrambleText } from "./ScrambleText";
 
 export function TacticalFounderSection() {
+  const { ref: cardRef, isInView: cardVisible } = useInView();
+  const { ref: keynoteRef, isInView: keynoteVisible } = useInView();
+
   return (
     <section className="relative w-full bg-[#0B0E14] text-[#ECE8E1] py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-b border-white/10 select-none overflow-hidden">
       {/* Background Ambience & Grid */}
@@ -21,7 +28,9 @@ export function TacticalFounderSection() {
       <div className="container mx-auto max-w-7xl relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* ================= LEFT COLUMN: COMPACT TACTICAL DOSSIER CARD ================= */}
-          <div className="lg:col-span-5 flex flex-col items-center">
+          <div ref={cardRef} className={`lg:col-span-5 flex flex-col items-center transition-all duration-700 ${
+            cardVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"
+          }`}>
             <div className="relative w-full max-w-[350px] sm:max-w-[375px]">
               {/* Tactical Chamfer Card Backdrop */}
               <div className="relative bg-[#121820] clip-chamfer-card overflow-hidden shadow-2xl">
@@ -72,7 +81,7 @@ export function TacticalFounderSection() {
                     Founder & Initiator Sangsakala.com
                   </p>
                   <p className="text-[10px] font-mono text-white/40 tracking-tight">
-                    Ketua Yayasan Waluya Rahmat Insani Nusantara
+                    Ketua Pembina Yayasan Waluya Rahmat Insani Nusantara
                   </p>
                 </div>
               </div>
@@ -80,7 +89,9 @@ export function TacticalFounderSection() {
           </div>
 
           {/* ================= RIGHT COLUMN: KEYNOTE SPEECH INTEL ================= */}
-          <div className="lg:col-span-7 space-y-8">
+          <div ref={keynoteRef} className={`lg:col-span-7 space-y-8 transition-all duration-700 delay-200 ${
+            keynoteVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"
+          }`}>
             {/* Header Directive Label */}
             <div>
               <div className="flex items-center gap-2 text-xs font-mono text-[#FF4655] tracking-widest uppercase mb-3">
@@ -88,10 +99,23 @@ export function TacticalFounderSection() {
                 <span>// 03_KEYNOTE_DISPATCH // SAMBUTAN_FOUNDER</span>
               </div>
               <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight uppercase text-white leading-[1.05]">
-                MEMIMPIN TRANSFORMASI <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF4655] to-red-400">
-                  DIGITAL PANAHAN.
-                </span>
+                {keynoteVisible ? (
+                  <>
+                    <span className="block">
+                      <ScrambleText text="MEMIMPIN TRANSFORMASI" scrambleInterval={10000} typeSpeed={35} />
+                    </span>
+                    <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#FF4655] to-red-400">
+                      <ScrambleText text="DIGITAL PANAHAN." scrambleInterval={10000} typeSpeed={35} />
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    MEMIMPIN TRANSFORMASI <br />
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF4655] to-red-400">
+                      DIGITAL PANAHAN.
+                    </span>
+                  </>
+                )}
               </h2>
             </div>
 

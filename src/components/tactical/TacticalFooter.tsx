@@ -29,7 +29,7 @@ export function TacticalFooter() {
               Platform ekosistem turnamen panahan & horsebow Indonesia. Menghadirkan akurasi skor real-time, registrasi kolektif, dan sertifikasi digital terverifikasi.
             </p>
             <div className="text-[10px] font-mono text-white/40 tracking-widest">
-              OFFICIAL SANCTIONED // FESPATI GARUT & JABAR
+              OFFICIAL SANCTIONED // FESPATI GARUT
             </div>
           </div>
 

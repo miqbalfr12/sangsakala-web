@@ -1,271 +1,390 @@
 "use client";
 
-import {useEffect, useState} from "react";
-import {useRouter} from "next/navigation";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
-import {events} from "@/lib/data";
-import {Button} from "@/components/ui/button";
-import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card";
-import {submitToGoogleSheets} from "@/app/actions/submitOrder";
-import { toast } from 'sonner';
+import { events } from "@/lib/data";
+import { submitToGoogleSheets } from "@/app/actions/submitOrder";
+import { toast } from "sonner";
+import { TacticalOutline } from "@/components/tactical/TacticalOutline";
+import { 
+  ChevronRight, 
+  ChevronLeft, 
+  CreditCard, 
+  ShieldCheck, 
+  CheckCircle2, 
+  User, 
+  Building2, 
+  MapPin, 
+  Phone, 
+  Mail,
+  Copy,
+  Check
+} from "lucide-react";
 
 export default function CheckoutReviewPage() {
- const router = useRouter();
- const [order, setOrder] = useState<any>(null);
- const [isSubmitting, setIsSubmitting] = useState(false);
- const [agreed, setAgreed] = useState(false);
+  const router = useRouter();
+  const [order, setOrder] = useState<any>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [agreed, setAgreed] = useState(false);
+  const [copiedBank, setCopiedBank] = useState(false);
 
- useEffect(() => {
-  const data = localStorage.getItem("sangsakala_pending_order");
-  if (!data) {
-   router.push("/events");
-   return;
+  useEffect(() => {
+    const data = localStorage.getItem("sangsakala_pending_order");
+    if (!data) {
+      router.push("/events");
+      return;
+    }
+    setOrder(JSON.parse(data));
+  }, [router]);
+
+  if (!order) {
+    return (
+      <div className="min-h-screen bg-[#080B10] flex items-center justify-center text-white/50 font-mono text-sm">
+        <span className="inline-block w-2 h-2 bg-[#FF4655] animate-ping mr-3" />
+        MEMUAT RINGKASAN DOSSIER...
+      </div>
+    );
   }
-  setOrder(JSON.parse(data));
- }, [router]);
 
- if (!order)
+  const event = events.find((e) => e.slug === order.eventId);
+
+  if (!event) {
+    return (
+      <div className="min-h-screen bg-[#080B10] flex items-center justify-center text-[#FF4655] font-mono text-sm">
+        EVENT TIDAK DITEMUKAN.
+      </div>
+    );
+  }
+
+  const handleCopyAccount = (accNo: string) => {
+    navigator.clipboard.writeText(accNo);
+    setCopiedBank(true);
+    toast.success("Nomor rekening berhasil disalin");
+    setTimeout(() => setCopiedBank(false), 2000);
+  };
+
+  const handleSubmit = async () => {
+    if (!agreed) return;
+    setIsSubmitting(true);
+
+    const orderId = `ORD-${Date.now()}`;
+    const updatedParticipants =
+      order.participants?.map((p: any) => ({
+        ...p,
+        uniqueId:
+          p.uniqueId ||
+          `P-${Math.random().toString(36).substring(2, 8).toUpperCase()}`,
+      })) || [];
+
+    // Kirim data ke API Google Sheets via Server Action
+    const response = await submitToGoogleSheets({
+      type: "registration",
+      orderId: orderId,
+      registrationType: order.registrationType,
+      koordinatorName: order.koordinatorName,
+      email: order.email,
+      klub: order.klub,
+      provinsi: order.provinsi,
+      kabupatenKota: order.kabupatenKota,
+      categoryIds: order.categoryIds,
+      whatsapp: order.whatsapp,
+      participants: updatedParticipants,
+      totalPrice: order.totalPrice,
+      eventName: event.title,
+      eventSlug: event.slug,
+      spreadsheetId: order.spreadsheetId,
+      contacts: event.contacts,
+    });
+
+    if (response && response.success === false) {
+      toast.error(response.message || "Terjadi kesalahan saat memproses pendaftaran.");
+      setIsSubmitting(false);
+      return;
+    }
+
+    // Simpan data untuk halaman sukses
+    localStorage.setItem(
+      "sangsakala_success_order",
+      JSON.stringify({
+        ...order,
+        orderId: orderId,
+        participants: updatedParticipants,
+        bankInfo: event.bankInfo,
+        contacts: event.contacts,
+        eventName: event.title,
+        eventSlug: event.slug,
+      })
+    );
+
+    // Hapus sesi order yang pending
+    localStorage.removeItem("sangsakala_pending_order");
+
+    // Arahkan ke Halaman Sukses
+    router.push("/checkout/success");
+  };
+
   return (
-   <div className="text-center py-20 animate-pulse">Memuat ringkasan...</div>
-  );
-
- const event = events.find((e) => e.slug === order.eventId);
-
- if (!event) return <div>Event tidak ditemukan.</div>;
-
- const handleSubmit = async () => {
-  if (!agreed) return;
-  setIsSubmitting(true);
-
-  const orderId = `ORD-${Date.now()}`;
-  const updatedParticipants =
-   order.participants?.map((p: any) => ({
-    ...p,
-    uniqueId:
-     p.uniqueId ||
-     `P-${Math.random().toString(36).substring(2, 8).toUpperCase()}`,
-   })) || [];
-
-  // Kirim data ke API Google Sheets via Server Action
-  const response = await submitToGoogleSheets({
-   type: "registration",
-   orderId: orderId,
-   registrationType: order.registrationType,
-   koordinatorName: order.koordinatorName,
-   email: order.email,
-   klub: order.klub,
-     provinsi: order.provinsi,
-     kabupatenKota: order.kabupatenKota,
-   categoryIds: order.categoryIds,
-   whatsapp: order.whatsapp,
-   participants: updatedParticipants,
-   totalPrice: order.totalPrice,
-   eventName: event.title,
-   eventSlug: event.slug,
-   spreadsheetId: order.spreadsheetId,
-   contacts: event.contacts,
-  });
-
-  console.log("Server Action Response:", response);
-
-  if (response && response.success === false) {
-   toast.error(response.message || "Terjadi kesalahan saat memproses pendaftaran.");
-   setIsSubmitting(false);
-   return;
-  }
-
-  // Simpan data untuk halaman sukses
-  localStorage.setItem(
-   "sangsakala_success_order",
-   JSON.stringify({
-    ...order,
-    orderId: orderId,
-    participants: updatedParticipants,
-    bankInfo: event.bankInfo,
-    contacts: event.contacts,
-    eventName: event.title,
-    eventSlug: event.slug,
-   }),
-  );
-
-  // Hapus sesi order yang pending
-  localStorage.removeItem("sangsakala_pending_order");
-
-  // Arahkan ke Halaman Sukses
-  router.push("/checkout/success");
- };
-
- return (
-  <div className="container mx-auto px-4 py-12 max-w-3xl">
-   <h1 className="text-3xl font-bold mb-8 text-center">Ringkasan Pembayaran</h1>
-
-   <div className="space-y-6">
-    <Card>
-     <CardHeader>
-      <CardTitle>Data Pendaftar</CardTitle>
-     </CardHeader>
-     <CardContent className="space-y-2 text-sm">
-      <div className="grid grid-cols-3 gap-2 border-b pb-2">
-       <span className="text-muted-foreground">Tipe</span>
-       <span className="col-span-2 font-medium">{order.registrationType}</span>
+    <div className="min-h-screen bg-[#080B10] text-[#ECE8E1] relative overflow-hidden select-none pb-24">
+      {/* Background Grid & Watermark */}
+      <div className="absolute inset-0 tactical-grid opacity-30 pointer-events-none" />
+      <div className="absolute right-6 top-20 hidden lg:block text-right pointer-events-none">
+        <span className="text-9xl font-display font-bold text-white/[0.03] tracking-widest uppercase block">
+          SUMMARY
+        </span>
       </div>
-      <div className="grid grid-cols-3 gap-2 border-b pb-2">
-       <span className="text-muted-foreground">
-        {order.registrationType === "Individu" ? "Nama" : "Koordinator"}
-       </span>
-       <span className="col-span-2 font-medium">{order.koordinatorName}</span>
-      </div>
-      <div className="grid grid-cols-3 gap-2 border-b pb-2">
-       <span className="text-muted-foreground">Klub/Utusan</span>
-       <span className="col-span-2 font-medium">{order.klub}</span>
-      </div>
-        <div className="grid grid-cols-3 gap-2 border-b pb-2">
-         <span className="text-muted-foreground">Wilayah</span>
-         <span className="col-span-2 font-medium">{order.kabupatenKota}, {order.provinsi}</span>
+
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-10 max-w-4xl relative z-10">
+        {/* Tactical Breadcrumbs */}
+        <div className="flex items-center gap-2 text-xs font-mono text-white/50 mb-8 overflow-x-auto whitespace-nowrap">
+          <Link href="/" className="hover:text-[#FF4655] transition-colors">
+            BERANDA
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5 text-white/30" />
+          <Link href={`/events/${event.slug}`} className="hover:text-[#FF4655] transition-colors truncate max-w-[200px] sm:max-w-none">
+            {event.title.toUpperCase()}
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5 text-white/30" />
+          <span className="text-[#FF4655] font-bold uppercase">
+            RINGKASAN PEMBAYARAN
+          </span>
         </div>
-       {order.registrationType === "Individu" && (
-        <>
-         {order.participants[0]?.asalSekolah && (
-          <div className="grid grid-cols-3 gap-2 border-b pb-2">
-           <span className="text-muted-foreground">Asal Sekolah</span>
-           <span className="col-span-2 font-medium">
-            {order.participants[0].asalSekolah}
-           </span>
-          </div>
-         )}
-         {order.participants[0]?.nisn && (
-          <div className="grid grid-cols-3 gap-2 border-b pb-2">
-           <span className="text-muted-foreground">NISN</span>
-           <span className="col-span-2 font-medium">
-            {order.participants[0].nisn}
-           </span>
-          </div>
-         )}
-         {order.participants[0]?.noKta && (
-          <div className="grid grid-cols-3 gap-2 border-b pb-2">
-           <span className="text-muted-foreground">No. KTA</span>
-           <span className="col-span-2 font-medium">
-            {order.participants[0].noKta}
-           </span>
-          </div>
-         )}
-        </>
-       )}
-      <div className="grid grid-cols-3 border-b gap-2  pb-2">
-       <span className="text-muted-foreground">WhatsApp</span>
-       <span className="col-span-2 font-medium">{order.whatsapp}</span>
-      </div>
-      <div className="grid grid-cols-3 gap-2 border-b pb-2">
-       <span className="text-muted-foreground">Email</span>
-       <span className="col-span-2 font-medium">{order.email}</span>
-      </div>
-     </CardContent>
-    </Card>
 
-    <Card>
-     <CardHeader>
-      <CardTitle>Rincian Tagihan - {event.title}</CardTitle>
-     </CardHeader>
-     <CardContent>
-      <div className="space-y-3">
-       {order.participants.map((p: any, i: number) => {
-        const displayName =
-         order.registrationType === "Individu" ? order.koordinatorName : p.name;
-        return p.categoryIds?.map((catId: string, catIdx: number) => {
-         const cat = event.categories.find((c) => c.id === catId);
-         return (
-          <div
-           key={`${i}-${catIdx}`}
-           className="flex justify-between items-center text-sm border-b pb-2">
-           <div>
-            <div className="font-medium text-base">
-             {displayName || "-"} {p.asalSekolah ? `(${p.asalSekolah})` : ""} {p.nisn ? `[NISN: ${p.nisn}]` : ""} {p.noKta ? `[KTA: ${p.noKta}]` : ""}
+        {/* Tactical Header Card */}
+        <div className="relative bg-[#0F141E]/95 clip-chamfer-card p-6 sm:p-8 mb-8 shadow-2xl border border-white/10 backdrop-blur-md">
+          <TacticalOutline variant="card" className="text-white/20" zIndex="z-20" />
+          
+          <div className="relative z-10 space-y-2">
+            <div className="flex items-center gap-2 text-xs font-mono text-[#FF4655] tracking-widest uppercase">
+              <span className="inline-block w-2 h-2 bg-[#FF4655] animate-ping" />
+              // PROTOKOL TRANSAKSI // FINAL REVIEW
             </div>
-            <div className="text-muted-foreground">
-             {cat?.name || "-"} {p.email ? `(${p.email})` : ""}
-            </div>
-           </div>
-           <div className="font-bold">
-            Rp {cat?.price.toLocaleString("id-ID")}
-           </div>
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold uppercase tracking-tight text-white">
+              RINGKASAN & INSTRUKSI PEMBAYARAN
+            </h1>
+            <p className="text-xs sm:text-sm text-white/60 font-mono">
+              Event: <strong className="text-white">{event.title}</strong>
+            </p>
           </div>
-         );
-        });
-       })}
-
-       <div className="flex justify-between items-center pt-4 font-bold text-lg">
-        <div>TOTAL TRANSFER</div>
-        <div className="text-primary text-xl">
-         Rp {order.totalPrice.toLocaleString("id-ID")}
         </div>
-       </div>
+
+        <div className="space-y-6">
+          {/* Card 1: Data Pendaftar */}
+          <div className="relative bg-[#0F141E]/95 clip-chamfer-card p-6 shadow-xl border border-white/10">
+            <TacticalOutline variant="card" className="text-white/20" zIndex="z-20" />
+            <div className="relative z-10 space-y-4">
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <span className="font-heading text-base font-bold uppercase text-white tracking-wide">
+                  DATA IDENTITAS PENDAFTAR
+                </span>
+                <span className="text-[10px] font-mono text-[#FF4655] bg-[#FF4655]/10 border border-[#FF4655]/30 px-2 py-0.5">
+                  {order.registrationType.toUpperCase()}
+                </span>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4 text-xs font-mono">
+                <div className="space-y-1">
+                  <span className="text-white/40 block">// NAMA PENANGGUNG JAWAB</span>
+                  <span className="text-white font-bold text-sm">{order.koordinatorName}</span>
+                </div>
+                <div className="space-y-1">
+                  <span className="text-white/40 block">// ASAL KLUB / UTUSAN</span>
+                  <span className="text-white font-bold text-sm">{order.klub}</span>
+                </div>
+                <div className="space-y-1">
+                  <span className="text-white/40 block">// WILAYAH DOMISILI</span>
+                  <span className="text-white">{order.kabupatenKota}, {order.provinsi}</span>
+                </div>
+                <div className="space-y-1">
+                  <span className="text-white/40 block">// WHATSAPP & EMAIL</span>
+                  <span className="text-white">{order.whatsapp} • {order.email}</span>
+                </div>
+                {order.registrationType === "Individu" && (
+                  <>
+                    {order.participants[0]?.asalSekolah && (
+                      <div className="space-y-1">
+                        <span className="text-white/40 block">// ASAL SEKOLAH</span>
+                        <span className="text-white">{order.participants[0].asalSekolah}</span>
+                      </div>
+                    )}
+                    {order.participants[0]?.nisn && (
+                      <div className="space-y-1">
+                        <span className="text-white/40 block">// NISN</span>
+                        <span className="text-white">{order.participants[0].nisn}</span>
+                      </div>
+                    )}
+                    {order.participants[0]?.noKta && (
+                      <div className="space-y-1">
+                        <span className="text-white/40 block">// NO. KTA FESPATI GARUT</span>
+                        <span className="text-[#FF4655] font-bold">{order.participants[0].noKta}</span>
+                      </div>
+                    )}
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Card 2: Rincian Tagihan */}
+          <div className="relative bg-[#0F141E]/95 clip-chamfer-card p-6 shadow-xl border border-white/10">
+            <TacticalOutline variant="card" className="text-white/20" zIndex="z-20" />
+            <div className="relative z-10 space-y-4">
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <span className="font-heading text-base font-bold uppercase text-white tracking-wide">
+                  RINCIAN KEPESERTAAN & BIAYA
+                </span>
+                <span className="text-[10px] font-mono text-white/50">
+                  {order.participants?.length || 0} PESERTA
+                </span>
+              </div>
+
+              <div className="divide-y divide-white/10">
+                {order.participants?.map((p: any, i: number) => {
+                  const displayName =
+                    order.registrationType === "Individu" ? order.koordinatorName : p.name;
+                  return p.categoryIds?.map((catId: string, catIdx: number) => {
+                    const cat = event.categories.find((c) => c.id === catId);
+                    return (
+                      <div
+                        key={`${i}-${catIdx}`}
+                        className="py-3 flex justify-between items-center text-sm gap-4"
+                      >
+                        <div>
+                          <div className="font-bold text-white flex items-center gap-2">
+                            <span>{displayName || "-"}</span>
+                            {p.asalSekolah && (
+                              <span className="text-xs font-mono text-white/60">
+                                ({p.asalSekolah})
+                              </span>
+                            )}
+                            {p.noKta && (
+                              <span className="text-[10px] font-mono bg-[#FF4655]/20 text-[#FF4655] px-1.5 py-0.5 border border-[#FF4655]/30">
+                                KTA: {p.noKta}
+                              </span>
+                            )}
+                          </div>
+                          <div className="text-xs font-mono text-white/50">
+                            {cat?.name || "-"}
+                          </div>
+                        </div>
+                        <div className="font-mono font-bold text-white text-base">
+                          Rp {cat?.price.toLocaleString("id-ID") || 0}
+                        </div>
+                      </div>
+                    );
+                  });
+                })}
+              </div>
+
+              {/* Total Tagihan Bar */}
+              <div className="p-5 flex flex-wrap justify-between items-center bg-[#FF4655]/10 border border-[#FF4655]/30 gap-2 mt-4">
+                <div>
+                  <div className="font-heading text-xs uppercase tracking-widest text-[#FF4655] font-bold">
+                    // TOTAL TRANSFER WAJIB
+                  </div>
+                  <div className="text-[11px] font-mono text-white/60">
+                    Pastikan nominal transfer sesuai persis hingga digit terakhir
+                  </div>
+                </div>
+                <div className="text-2xl sm:text-3xl font-display font-bold text-[#FF4655] tracking-tight">
+                  Rp {order.totalPrice.toLocaleString("id-ID")}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 3: Rekening Pembayaran */}
+          <div className="relative bg-[#141A24]/90 p-6 border border-white/15 space-y-3">
+            <div className="flex items-center gap-2 text-[#FF4655] text-xs font-mono tracking-widest uppercase">
+              <CreditCard className="w-4 h-4" />
+              // REKENING RESMI PENYELENGGARA
+            </div>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+              <div>
+                <div className="text-xs font-mono text-white/60 uppercase">
+                  BANK TUJUAN
+                </div>
+                <div className="text-xl font-display font-bold text-white uppercase tracking-wider">
+                  {event.bankInfo?.bank}
+                </div>
+                <div className="text-xs font-mono text-white/70 mt-1">
+                  Atas Nama: <strong className="text-white">{event.bankInfo?.accountName}</strong>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 bg-[#0F141E] border border-white/20 px-4 py-3">
+                <span className="font-mono text-xl sm:text-2xl font-bold tracking-widest text-[#FF4655]">
+                  {event.bankInfo?.accountNumber}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => handleCopyAccount(event.bankInfo?.accountNumber || "")}
+                  className="p-2 bg-white/5 hover:bg-white/10 text-white/70 hover:text-white border border-white/10 transition-colors"
+                  title="Salin Nomor Rekening"
+                >
+                  {copiedBank ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Persetujuan Terms */}
+          <div className="flex items-start space-x-3 p-4 border border-white/10 bg-white/[0.02]">
+            <input
+              type="checkbox"
+              id="terms"
+              checked={agreed}
+              onChange={(e) => setAgreed(e.target.checked)}
+              className="mt-1 h-4 w-4 rounded-none border-white/30 bg-[#141A24] text-[#FF4655] cursor-pointer accent-[#FF4655]"
+            />
+            <label
+              htmlFor="terms"
+              className="text-xs text-white/70 font-mono leading-relaxed select-none cursor-pointer"
+            >
+              Saya menyatakan telah memeriksa seluruh data dan siap melakukan pembayaran sesuai tagihan, serta menyetujui{" "}
+              <Link href="/terms-and-conditions" target="_blank" className="text-[#FF4655] hover:underline font-bold">
+                Terms & Conditions
+              </Link>
+              ,{" "}
+              <Link href="/privacy-policy" target="_blank" className="text-[#FF4655] hover:underline font-bold">
+                Privacy Policy
+              </Link>
+              , dan{" "}
+              <Link href="/refund-policy" target="_blank" className="text-[#FF4655] hover:underline font-bold">
+                Refund Policy
+              </Link>{" "}
+              Sangsakala.com.
+            </label>
+          </div>
+
+          {/* Navigation Buttons */}
+          <div className="flex flex-col sm:flex-row gap-3 pt-4">
+            <button
+              onClick={() => router.back()}
+              disabled={isSubmitting}
+              className="relative sm:w-1/3 py-4 font-heading uppercase tracking-wider text-xs sm:text-sm font-bold text-white/80 bg-white/5 hover:bg-white/10 transition-all clip-chamfer-btn flex items-center justify-center gap-2"
+            >
+              <TacticalOutline variant="btn" className="text-white/20" />
+              <ChevronLeft className="w-4 h-4" />
+              KEMBALI EDIT DATA
+            </button>
+            <button
+              onClick={handleSubmit}
+              disabled={isSubmitting || !agreed}
+              className="sm:w-2/3 py-4 font-heading uppercase tracking-widest text-xs sm:text-sm font-bold text-white bg-[#FF4655] hover:bg-[#FF5E6D] disabled:opacity-40 disabled:cursor-not-allowed shadow-[0_0_25px_rgba(255,70,85,0.3)] transition-all clip-chamfer-btn flex items-center justify-center gap-2"
+            >
+              {isSubmitting ? (
+                <>MEMPROSES SISTEM & INVOICE...</>
+              ) : (
+                <>
+                  SELESAIKAN PENDAFTARAN & INSTRUKSI BAYAR
+                  <ChevronRight className="w-4 h-4" />
+                </>
+              )}
+            </button>
+          </div>
+        </div>
       </div>
-     </CardContent>
-    </Card>
-
-    <div className="bg-primary/5 border border-primary/20 rounded-xl p-6 text-center space-y-2">
-     <p className="text-sm text-muted-foreground">
-      Pembayaran ditransfer ke rekening:
-     </p>
-     <div className="font-bold text-lg">
-      {event.bankInfo?.bank} {event.bankInfo?.accountNumber}
-     </div>
-     <div className="font-medium">a.n {event.bankInfo?.accountName}</div>
     </div>
-
-    <div className="flex items-start space-x-3 pt-4 px-2">
-     <input
-      type="checkbox"
-      id="terms"
-      checked={agreed}
-      onChange={(e) => setAgreed(e.target.checked)}
-      className="mt-1 h-5 w-5 rounded border-input bg-background text-primary shadow-sm cursor-pointer accent-primary"
-     />
-     <label
-      htmlFor="terms"
-      className="text-sm text-muted-foreground leading-relaxed select-none cursor-pointer">
-      Saya menyetujui{" "}
-      <Link
-       href="/terms-and-conditions"
-       target="_blank"
-       className="text-primary hover:underline font-semibold">
-       Terms & Conditions
-      </Link>
-      ,{" "}
-      <Link
-       href="/privacy-policy"
-       target="_blank"
-       className="text-primary hover:underline font-semibold">
-       Privacy Policy
-      </Link>
-      , dan{" "}
-      <Link
-       href="/refund-policy"
-       target="_blank"
-       className="text-primary hover:underline font-semibold">
-       Refund Policy
-      </Link>{" "}
-      Sangsakala.com
-     </label>
-    </div>
-
-    <div className="flex flex-col gap-3 pt-2">
-     <Button
-      onClick={handleSubmit}
-      disabled={isSubmitting || !agreed}
-      size="lg"
-      className="w-full text-lg h-14 shadow-lg hover:shadow-xl transition-shadow disabled:opacity-50 disabled:cursor-not-allowed">
-      {isSubmitting ? "Memproses..." : "Selesaikan Pendaftaran & Bayar"}
-     </Button>
-     <Button
-      variant="outline"
-      onClick={() => router.back()}
-      disabled={isSubmitting}
-      className="w-full h-12">
-      Kembali Edit Data
-     </Button>
-    </div>
-   </div>
-  </div>
- );
+  );
 }

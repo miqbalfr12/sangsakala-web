@@ -2,6 +2,9 @@
 
 import Link from "next/link";
 import { ArrowRight, Trophy, Target, Shield, Play } from "lucide-react";
+import { useInView } from "@/hooks/useInView";
+import { ScrambleText } from "./ScrambleText";
+import { TacticalOutline } from "./TacticalOutline";
 
 interface TacticalHeroProps {
   videoUrl?: string;
@@ -12,6 +15,8 @@ export function TacticalHero({
   videoUrl,
   posterUrl = "/indonesia-horsebow-competition-2026.png",
 }: TacticalHeroProps) {
+  const { ref: statsRef, isInView: statsVisible } = useInView({ threshold: 0.2 });
+
   return (
     <section className="relative w-full min-h-[90vh] lg:min-h-screen bg-[#080B10] text-[#ECE8E1] flex items-center justify-center overflow-hidden border-b border-white/10 select-none">
       {/* 1. BACKGROUND VIDEO / BACKDROP CONTAINER */}
@@ -72,28 +77,31 @@ export function TacticalHero({
       {/* 3. HERO CONTENT */}
       <div className="container mx-auto px-4 lg:px-8 relative z-10 py-24 flex flex-col items-center text-center">
         {/* Pill Tag */}
-        <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/10 backdrop-blur-md mb-6 clip-chamfer-btn">
+        <div className="relative inline-flex items-center gap-2 px-3 py-1 bg-white/5 backdrop-blur-md mb-6 clip-chamfer-btn animate-in fade-in slide-in-from-bottom-4 duration-700">
+          <TacticalOutline variant="btn" className="text-white/15" />
           <span className="w-1.5 h-1.5 bg-[#FF4655]" />
           <span className="text-[11px] font-mono tracking-widest uppercase text-white/80">
             PLATFORM RESMI PERTANDINGAN HORSEBOW & PANAHAN TRADISIONAL
           </span>
         </div>
 
-        {/* Main Punchy Display Headline (Valorant-Style) */}
+        {/* Main Punchy Display Headline with Scramble Text */}
         <h1 className="font-display uppercase text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-bold tracking-tight leading-[0.9] mb-6 max-w-5xl">
-          <span className="block text-white drop-shadow-md">SETIAP LESATAN,</span>
+          <span className="block text-white drop-shadow-md">
+            <ScrambleText text="SETIAP LESATAN," scrambleInterval={10000} typeSpeed={45} />
+          </span>
           <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#FF4655] via-red-500 to-[#FF4655] drop-shadow-[0_10px_35px_rgba(255,70,85,0.4)]">
-            SATU KEHORMATAN.
+            <ScrambleText text="SATU KEHORMATAN." scrambleInterval={10000} typeSpeed={45} />
           </span>
         </h1>
 
         {/* Description */}
-        <p className="text-sm sm:text-base md:text-lg text-white/70 max-w-2xl mx-auto mb-10 font-sans leading-relaxed tracking-wide">
+        <p className="text-sm sm:text-base md:text-lg text-white/70 max-w-2xl mx-auto mb-10 font-sans leading-relaxed tracking-wide animate-in fade-in slide-in-from-bottom-4 duration-700 delay-500">
           Sistem manajemen kejuaraan panahan tradisional & horsebow dengan pendaftaran kolektif instan, integrasi WhatsApp otomatis, dan pencatatan skor real-time di setiap bantalan.
         </p>
 
         {/* CTA Buttons (Chamfered Corner + Sliding Effect) */}
-        <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+        <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto animate-in fade-in slide-in-from-bottom-4 duration-700 delay-700">
           {/* Primary Action */}
           <Link
             href="/events"
@@ -119,43 +127,34 @@ export function TacticalHero({
           </a>
         </div>
 
-        {/* Quick Stats Strip */}
-        <div className="mt-16 pt-8 border-t border-white/10 w-full max-w-4xl grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
-          <div className="flex flex-col items-center">
-            <span className="font-display text-3xl sm:text-4xl font-bold text-white tracking-wider">
-              100%
-            </span>
-            <span className="text-[10px] font-mono uppercase tracking-widest text-white/50 mt-1">
-              REAL-TIME SCORING
-            </span>
-          </div>
-
-          <div className="flex flex-col items-center">
-            <span className="font-display text-3xl sm:text-4xl font-bold text-white tracking-wider">
-              QR CODE
-            </span>
-            <span className="text-[10px] font-mono uppercase tracking-widest text-white/50 mt-1">
-              DIGITAL E-TICKET
-            </span>
-          </div>
-
-          <div className="flex flex-col items-center">
-            <span className="font-display text-3xl sm:text-4xl font-bold text-white tracking-wider">
-              AUTO
-            </span>
-            <span className="text-[10px] font-mono uppercase tracking-widest text-white/50 mt-1">
-              ELIMINASI BRACKET
-            </span>
-          </div>
-
-          <div className="flex flex-col items-center">
-            <span className="font-display text-3xl sm:text-4xl font-bold text-[#FF4655] tracking-wider">
-              OFFICIAL
-            </span>
-            <span className="text-[10px] font-mono uppercase tracking-widest text-white/50 mt-1">
-              FESPATI SANCTIONED
-            </span>
-          </div>
+        {/* Quick Stats Strip with scroll animation */}
+        <div
+          ref={statsRef}
+          className={`mt-16 pt-8 border-t border-white/10 w-full max-w-4xl grid grid-cols-2 sm:grid-cols-4 gap-6 text-center transition-all duration-700 ${
+            statsVisible
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 translate-y-8"
+          }`}
+        >
+          {[
+            { value: "100%", label: "REAL-TIME SCORING", color: "text-white" },
+            { value: "QR CODE", label: "DIGITAL E-TICKET", color: "text-white" },
+            { value: "AUTO", label: "ELIMINASI BRACKET", color: "text-white" },
+            { value: "OFFICIAL", label: "FESPATI SANCTIONED", color: "text-[#FF4655]" },
+          ].map((stat, i) => (
+            <div
+              key={i}
+              className="flex flex-col items-center"
+              style={{ transitionDelay: `${i * 150}ms` }}
+            >
+              <span className={`font-display text-3xl sm:text-4xl font-bold ${stat.color} tracking-wider`}>
+                {stat.value}
+              </span>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-white/50 mt-1">
+                {stat.label}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
 

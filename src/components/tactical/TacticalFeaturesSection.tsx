@@ -2,12 +2,18 @@
 
 import { Target, QrCode, Swords, Play } from "lucide-react";
 import { TacticalOutline } from "./TacticalOutline";
+import { useInView } from "@/hooks/useInView";
+import { ScrambleText } from "./ScrambleText";
 
 interface TacticalFeaturesSectionProps {
   motionVideoUrl?: string;
 }
 
 export function TacticalFeaturesSection({ motionVideoUrl }: TacticalFeaturesSectionProps) {
+  const { ref: headerRef, isInView: headerVisible } = useInView();
+  const { ref: cardsRef, isInView: cardsVisible } = useInView({ threshold: 0.1 });
+  const { ref: videoRef, isInView: videoVisible } = useInView({ threshold: 0.1 });
+
   const features = [
     {
       code: "ENG.01",
@@ -40,16 +46,34 @@ export function TacticalFeaturesSection({ motionVideoUrl }: TacticalFeaturesSect
 
       <div className="container mx-auto max-w-7xl relative z-10">
         {/* Section Header */}
-        <div className="max-w-3xl mb-20">
+        <div
+          ref={headerRef}
+          className={`max-w-3xl mb-20 transition-all duration-700 ${
+            headerVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          }`}
+        >
           <div className="flex items-center gap-2 text-xs font-mono text-[#FF4655] tracking-widest uppercase mb-3">
             <span className="w-2 h-2 bg-[#FF4655]" />
             <span>// 04_TECHNOLOGY_ARCHITECTURE</span>
           </div>
           <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight uppercase text-white leading-[0.95] mb-6">
-            DIBANGUN DENGAN <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF4655] to-red-400">
-              PRESISI TINGGI.
-            </span>
+            {headerVisible ? (
+              <>
+                <span className="block">
+                  <ScrambleText text="DIBANGUN DENGAN" scrambleInterval={10000} typeSpeed={35} />
+                </span>
+                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#FF4655] to-red-400">
+                  <ScrambleText text="PRESISI TINGGI." scrambleInterval={10000} typeSpeed={35} />
+                </span>
+              </>
+            ) : (
+              <>
+                DIBANGUN DENGAN <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF4655] to-red-400">
+                  PRESISI TINGGI.
+                </span>
+              </>
+            )}
           </h2>
           <p className="text-sm sm:text-base text-white/60 font-sans leading-relaxed">
             Menghilangkan kendala rekapitulasi manual di lapangan dengan arsitektur digital menyeluruh, dirancang khusus untuk memenuhi standar kejuaraan panahan tradisional nasional.
@@ -57,7 +81,12 @@ export function TacticalFeaturesSection({ motionVideoUrl }: TacticalFeaturesSect
         </div>
 
         {/* Feature Cards Grid with Continuous Chamfer Borders */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+        <div
+          ref={cardsRef}
+          className={`grid grid-cols-1 md:grid-cols-3 gap-8 mb-20 transition-all duration-700 delay-200 ${
+            cardsVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+          }`}
+        >
           {features.map((feat) => {
             const Icon = feat.icon;
             return (
@@ -100,7 +129,12 @@ export function TacticalFeaturesSection({ motionVideoUrl }: TacticalFeaturesSect
         </div>
 
         {/* MOTION VIDEO / REALTIME SHOWCASE CONTAINER */}
-        <div className="relative w-full bg-[#121820] clip-chamfer-card overflow-hidden shadow-2xl">
+        <div
+          ref={videoRef}
+          className={`relative w-full bg-[#121820] clip-chamfer-card overflow-hidden shadow-2xl transition-all duration-700 delay-300 ${
+            videoVisible ? "opacity-100 scale-100" : "opacity-0 scale-[0.98]"
+          }`}
+        >
           <TacticalOutline variant="card" className="text-white/15" zIndex="z-30" />
           {/* Tech HUD Frame Header */}
           <div className="flex items-center justify-between px-6 py-3 bg-[#0B0E14] border-b border-white/10 text-xs font-mono text-white/60">
