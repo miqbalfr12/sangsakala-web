@@ -140,7 +140,7 @@ export function TacticalHero({
             { value: "100%", label: "REAL-TIME SCORING", color: "text-white" },
             { value: "QR CODE", label: "DIGITAL E-TICKET", color: "text-white" },
             { value: "AUTO", label: "ELIMINASI BRACKET", color: "text-white" },
-            { value: "OFFICIAL", label: "FESPATI SANCTIONED", color: "text-[#FF4655]" },
+            { value: "OFFICIAL", label: "FESPATI GARUT SANCTIONED", color: "text-[#FF4655]" },
           ].map((stat, i) => (
             <div
               key={i}

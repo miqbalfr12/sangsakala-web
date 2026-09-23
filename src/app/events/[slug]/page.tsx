@@ -110,7 +110,7 @@ export default async function EventDetailPage({
                   <span className="relative inline-flex items-center gap-1.5 px-3 py-1 bg-black/85 backdrop-blur-md text-[10px] font-mono tracking-widest uppercase font-bold text-white clip-chamfer-btn">
                     <TacticalOutline variant="btn" className="text-white/25" />
                     <span className="w-1.5 h-1.5 bg-[#FF4655] animate-ping" />
-                    <span>SANCTIONED // FESPATI</span>
+                    <span>OFFICIAL // FESPATI GARUT</span>
                   </span>
                 </div>
 

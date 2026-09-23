@@ -124,7 +124,7 @@ export function TacticalEventSection({
 
                     {/* Discipline / Category Tag at Bottom of Image */}
                     <div className="absolute bottom-2 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-white/60">
-                      <span>SANCTIONED // FESPATI</span>
+                      <span>OFFICIAL // FESPATI GARUT</span>
                       <span>HORSEBOW ARCHERY</span>
                     </div>
                   </div>

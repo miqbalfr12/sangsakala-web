@@ -50,7 +50,7 @@ export default function SambutanPage() {
             01
           </div>
 
-          <div className="relative overflow-hidden clip-chamfer aspect-[16/9] sm:aspect-[21/9] bg-black">
+          <div className="relative overflow-hidden clip-chamfer aspect-[3/4] md:aspect-[21/9] bg-black">
             <Image
               src="/images/sambutan.jpeg"
               alt="Sambutan Founder Sangsakala (Mobile)"

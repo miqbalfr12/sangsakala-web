@@ -148,7 +148,7 @@ export function TacticalFeaturesSection({ motionVideoUrl }: TacticalFeaturesSect
           </div>
 
           {/* Media Player / Video Slot */}
-          <div className="relative aspect-[21/9] sm:aspect-[16/7] w-full bg-black flex items-center justify-center overflow-hidden">
+          <div className="relative aspect-video w-full bg-black flex items-center justify-center overflow-hidden">
             {motionVideoUrl ? (
               <video
                 autoPlay
@@ -160,21 +160,21 @@ export function TacticalFeaturesSection({ motionVideoUrl }: TacticalFeaturesSect
                 <source src={motionVideoUrl} type="video/mp4" />
               </video>
             ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-black via-[#0B0E14] to-black relative">
+              <div className="w-full h-full flex flex-col items-center justify-center p-4 sm:p-8 text-center bg-gradient-to-br from-black via-[#0B0E14] to-black relative">
                 {/* Background Tech Wireframe Effect */}
                 <div className="absolute inset-0 tactical-grid opacity-40 pointer-events-none" />
 
-                <div className="w-16 h-16 rounded-full bg-[#FF4655]/10 border border-[#FF4655]/40 flex items-center justify-center text-[#FF4655] mb-4 shadow-[0_0_20px_rgba(255,70,85,0.3)]">
-                  <Play className="w-6 h-6 ml-0.5" />
+                <div className="w-10 h-10 sm:w-16 sm:h-16 rounded-full bg-[#FF4655]/10 border border-[#FF4655]/40 flex items-center justify-center text-[#FF4655] mb-2 sm:mb-4 shadow-[0_0_20px_rgba(255,70,85,0.3)]">
+                  <Play className="w-4 h-4 sm:w-6 sm:h-6 ml-0.5" />
                 </div>
 
-                <span className="text-xs font-mono text-[#FF4655] uppercase tracking-widest font-bold mb-1">
+                <span className="text-[10px] sm:text-xs font-mono text-[#FF4655] uppercase tracking-widest font-bold mb-1">
                   WADAH VIDEO MOTION SHOWCASE
                 </span>
-                <h4 className="font-display text-2xl sm:text-3xl font-bold uppercase text-white tracking-wide max-w-lg mb-2">
+                <h4 className="font-display text-base sm:text-2xl md:text-3xl font-bold uppercase text-white tracking-wide max-w-lg mb-1 sm:mb-2 leading-tight">
                   DISIPLIN, FOKUS, DAN PRESTASI DALAM SATU ARENA
                 </h4>
-                <p className="text-xs text-white/50 max-w-md font-sans">
+                <p className="text-[11px] sm:text-xs text-white/50 max-w-md font-sans line-clamp-2 sm:line-clamp-none">
                   Slot ini disiapkan untuk motion video cuplikan atlet panahan tradisional dan animasi realtime scoring yang sedang Anda persiapkan.
                 </p>
               </div>
