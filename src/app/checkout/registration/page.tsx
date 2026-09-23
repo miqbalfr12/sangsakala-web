@@ -3,7 +3,7 @@ import { events } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { ChevronRight, Calendar, MapPin, ShieldCheck, Zap } from 'lucide-react';
+import { ChevronRight, Calendar, MapPin, ShieldCheck, Zap, Lock } from 'lucide-react';
 import { TacticalOutline } from '@/components/tactical/TacticalOutline';
 
 export async function generateMetadata({
@@ -119,8 +119,36 @@ export default async function RegistrationPage({
           </div>
         </div>
 
-        {/* MultiStepForm */}
-        <MultiStepForm eventData={event} />
+        {/* MultiStepForm or Locked Notice */}
+        {event.isRegistrationLocked ? (
+          <div className="relative bg-[#0F141E]/95 clip-chamfer-card p-8 sm:p-12 shadow-2xl border border-amber-500/30 text-center space-y-6">
+            <TacticalOutline variant="card" className="text-amber-500/30" zIndex="z-20" />
+            <div className="w-16 h-16 rounded-full bg-amber-500/10 border border-amber-500/40 flex items-center justify-center text-amber-400 mx-auto shadow-[0_0_30px_rgba(245,158,11,0.2)]">
+              <Lock className="w-8 h-8" />
+            </div>
+            <div className="space-y-2">
+              <span className="text-xs font-mono text-amber-400 uppercase tracking-widest font-bold">
+                // REGISTRATION_TEMPORARILY_LOCKED
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-display font-bold uppercase text-white tracking-wide">
+                PENDAFTARAN DITUTUP SEMENTARA
+              </h2>
+              <p className="text-sm text-white/60 max-w-lg mx-auto font-sans leading-relaxed">
+                {event.registrationLockMessage || "Formulir pendaftaran untuk event ini sedang ditutup sementara khusus untuk malam ini. Silakan kunjungi kembali besok pagi."}
+              </p>
+            </div>
+            <div className="pt-2">
+              <Link
+                href={`/events/${event.slug}`}
+                className="inline-flex items-center gap-2 py-3 px-6 bg-white/10 hover:bg-white/15 text-white text-xs font-mono font-bold uppercase tracking-wider clip-chamfer-btn border border-white/20 transition-all cursor-pointer"
+              >
+                <span>KEMBALI KE DETAIL EVENT</span>
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <MultiStepForm eventData={event} />
+        )}
       </div>
     </div>
   );

@@ -26,6 +26,8 @@ export interface EventData {
  allowMultipleCategories?: boolean; // Mengizinkan 1 orang daftar banyak kategori
  requireKta?: boolean; // Khusus event yang membutuhkan No. KTA
  ktaLabel?: string;
+ isRegistrationLocked?: boolean; // Mengunci tombol dan form pendaftaran sementara
+ registrationLockMessage?: string; // Pesan saat pendaftaran dikunci
  spreadsheetId?: string; // ID Google Sheets untuk menyimpan data event ini
  categories: EventCategory[];
  bankInfo?: {
@@ -221,6 +223,8 @@ export const events: EventData[] = [
   allowMultipleCategories: false,
   requireKta: true,
   ktaLabel: "No. KTA FESPATI Garut",
+  isRegistrationLocked: true,
+  registrationLockMessage: "Pendaftaran ditutup sementara khusus untuk malam ini. Silakan kunjungi kembali besok pagi.",
   categories: [
    {id: "u9-pa", name: "Pelajar U-9 Putra", price: 30000, gender: "L", maxAge: 9},
    {id: "u9-pi", name: "Pelajar U-9 Putri", price: 30000, gender: "P", maxAge: 9},
