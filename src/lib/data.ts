@@ -218,7 +218,7 @@ export const events: EventData[] = [
   wagUrl: "https://chat.whatsapp.com/JWxjbkPM4ffLbKysVsRUm7",
   apresiasiJuara:
    "Piagam Penghargaan, Medali, dan Kesempatan Menjadi Kontingen Resmi SELEKCAB FESPATI Garut!",
-  allowMultipleCategories: true,
+  allowMultipleCategories: false,
   categories: [
    {id: "u9-pa", name: "Pelajar U-9 Putra", price: 30000, gender: "L", maxAge: 9},
    {id: "u9-pi", name: "Pelajar U-9 Putri", price: 30000, gender: "P", maxAge: 9},
