@@ -34,13 +34,30 @@ export async function submitToGoogleSheets(data: any) {
    let waMessage = `✅ *PENDAFTARAN BERHASIL DITERIMA*\n\n`;
    waMessage += `Halo *${data.koordinatorName}*,\nTerima kasih telah mendaftar di event *${data.eventName}*.\n\n`;
    waMessage += `Order ID: ${data.orderId}\n`;
-   waMessage += `Tipe: ${data.registrationType}\n`;
-   waMessage += `Klub/Utusan: ${data.klub}\n\n`;
-   waMessage += `Wilayah: ${data.kabupatenKota}, ${data.provinsi}\n\n`;
+   waMessage += `> Tipe: ${data.registrationType}\n`;
+   waMessage += `> Klub/Utusan: ${data.klub}\n`;
+   waMessage += `> Wilayah: ${data.kabupatenKota}, ${data.provinsi}\n\n`;
    waMessage += `*DATA PESERTA:*\n`;
 
    data.participants.forEach((p: any, index: number) => {
-    waMessage += `[${p.uniqueId}] ${p.name} ${p.asalSekolah ? `(${p.asalSekolah})` : ""}${p.nisn ? ` [NISN: ${p.nisn}]` : ""}${p.noKta ? ` [KTA: ${p.noKta}]` : ""}\n> Kategori : ${p.categoryIds.join(", ")} \n`;
+    waMessage += `[${p.uniqueId}] ${p.name}\n`;
+    const cleanSekolah = p.asalSekolah?.trim();
+    if (cleanSekolah && cleanSekolah !== "-" && cleanSekolah.toLowerCase() !== "none") {
+     waMessage += `> Asal sekolah : ${cleanSekolah}\n`;
+    }
+    const cleanNisn = p.nisn?.trim();
+    if (cleanNisn && cleanNisn !== "-" && cleanNisn.toLowerCase() !== "none") {
+     waMessage += `> NISN : ${cleanNisn}\n`;
+    }
+    const cleanKta = p.noKta?.trim();
+    if (cleanKta && cleanKta !== "-" && cleanKta.toLowerCase() !== "none") {
+     waMessage += `> KTA: ${cleanKta}\n`;
+    }
+    const kats = Array.isArray(p.categoryIds) ? p.categoryIds.join(", ") : (p.categoryIds || "-");
+    waMessage += `> Kategori : ${kats}\n`;
+    if (index < data.participants.length - 1) {
+     waMessage += `\n`;
+    }
    });
 
    waMessage += `\n*Total Tagihan: Rp ${data.totalPrice.toLocaleString("id-ID")}*\n\n`;
@@ -104,15 +121,32 @@ export async function submitToGoogleSheets(data: any) {
     let adminMessage = `🚨 *PENDAFTARAN BARU MASUK!* 🚨\n\n`;
     adminMessage += `Ada pendaftaran baru untuk event *${data.eventName}*.\n\n`;
     adminMessage += `Order ID: ${data.orderId}\n`;
-    adminMessage += `Tipe: ${data.registrationType}\n`;
+    adminMessage += `> Tipe: ${data.registrationType}\n`;
     adminMessage += `Penanggung Jawab: ${data.koordinatorName}\n`;
-    adminMessage += `Klub: ${data.klub}\n`;
-    adminMessage += `Wilayah: ${data.kabupatenKota}, ${data.provinsi}\n`;
-    adminMessage += `WhatsApp: ${data.whatsapp}\n\n`;
+    adminMessage += `> Klub: ${data.klub}\n`;
+    adminMessage += `> Wilayah: ${data.kabupatenKota}, ${data.provinsi}\n`;
+    adminMessage += `> WhatsApp: ${data.whatsapp}\n\n`;
 
     adminMessage += `*DATA PESERTA:*\n`;
     data.participants.forEach((p: any, index: number) => {
-     adminMessage += `[${p.uniqueId}] ${p.name} ${p.asalSekolah ? `(${p.asalSekolah})` : ""}${p.nisn ? ` [NISN: ${p.nisn}]` : ""}${p.noKta ? ` [KTA: ${p.noKta}]` : ""}\n> Kategori : ${p.categoryIds.join(", ")} \n`;
+     adminMessage += `[${p.uniqueId}] ${p.name}\n`;
+     const cleanSekolah = p.asalSekolah?.trim();
+     if (cleanSekolah && cleanSekolah !== "-" && cleanSekolah.toLowerCase() !== "none") {
+      adminMessage += `> Asal sekolah : ${cleanSekolah}\n`;
+     }
+     const cleanNisn = p.nisn?.trim();
+     if (cleanNisn && cleanNisn !== "-" && cleanNisn.toLowerCase() !== "none") {
+      adminMessage += `> NISN : ${cleanNisn}\n`;
+     }
+     const cleanKta = p.noKta?.trim();
+     if (cleanKta && cleanKta !== "-" && cleanKta.toLowerCase() !== "none") {
+      adminMessage += `> KTA: ${cleanKta}\n`;
+     }
+     const kats = Array.isArray(p.categoryIds) ? p.categoryIds.join(", ") : (p.categoryIds || "-");
+     adminMessage += `> Kategori : ${kats}\n`;
+     if (index < data.participants.length - 1) {
+      adminMessage += `\n`;
+     }
     });
 
     adminMessage += `\n*Total Tagihan: Rp ${data.totalPrice.toLocaleString("id-ID")}*\n\n`;
