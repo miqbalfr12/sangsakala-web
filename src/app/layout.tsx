@@ -34,14 +34,6 @@ export const metadata: Metadata = {
    "Tingkatkan pengalaman kompetisi panahan Anda! Sistem registrasi kolektif yang mudah, live scoring akurat, dan informasi kejuaraan horsebow terlengkap di Indonesia.",
   url: "https://sangsakala.com",
   siteName: "Sangsakala",
-  images: [
-   {
-    url: "/opengraph-image.png",
-    width: 1200,
-    height: 630,
-    alt: "Sangsakala - Horsebow Competition Management",
-   },
-  ],
   locale: "id_ID",
   type: "website",
  },
