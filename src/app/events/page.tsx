@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export default function EventsPage() {
   return (
     <div className="container mx-auto px-4 py-12">
-      <h1 className="text-4xl font-bold mb-4">Katalog Event</h1>
+      <h1 className="text-4xl font-bold mb-4">Jadwal Event</h1>
       <p className="text-muted-foreground mb-12">Temukan dan daftar event panahan bergengsi di seluruh wilayah.</p>
       
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
