@@ -34,8 +34,8 @@ export default function RefundPage() {
      untuk proses verifikasi dan pengembalian selisih dana.
     </p>
 
-    <h2 className="text-xl font-semibold text-foreground mt-6">4. Donasi</h2>
-    <p>Dana donasi yang telah disalurkan tidak dapat ditarik kembali.</p>
+    {/* <h2 className="text-xl font-semibold text-foreground mt-6">4. Donasi</h2>
+    <p>Dana donasi yang telah disalurkan tidak dapat ditarik kembali.</p> */}
    </div>
   </div>
  );
