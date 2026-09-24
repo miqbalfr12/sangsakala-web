@@ -215,8 +215,25 @@ export default function CheckoutReviewPage() {
                     )}
                     {order.participants[0]?.noKta && (
                       <div className="space-y-1">
-                        <span className="text-white/40 block">// NO. KTA FESPATI GARUT</span>
-                        <span className="text-[#FF4655] font-bold">{order.participants[0].noKta}</span>
+                        <span className="text-white/40 block">// STATUS JALUR & NO. KTA</span>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-[#FF4655] font-bold font-mono">
+                            KTA: {order.participants[0].noKta}
+                          </span>
+                          {order.participants[0]?.selekcabStatus === "SELEKCAB" ? (
+                            <span className="text-[10px] font-mono bg-emerald-500/20 text-emerald-400 px-2 py-0.5 border border-emerald-500/40 font-bold">
+                              ELIGIBLE SELEKCAB & SCORING DAY
+                            </span>
+                          ) : order.participants[0]?.ktaStatus === "BERAKHIR" ? (
+                            <span className="text-[10px] font-mono bg-amber-500/20 text-amber-300 px-2 py-0.5 border border-amber-500/40">
+                              SCORING DAY (KTA TIDAK AKTIF)
+                            </span>
+                          ) : (
+                            <span className="text-[10px] font-mono bg-white/10 text-white/60 px-2 py-0.5 border border-white/15">
+                              SCORING DAY ONLY
+                            </span>
+                          )}
+                        </div>
                       </div>
                     )}
                   </>
@@ -259,9 +276,22 @@ export default function CheckoutReviewPage() {
                                 ({p.asalSekolah})
                               </span>
                             )}
-                            {p.noKta && (
+                            {p.noKta && p.noKta !== "-" && (
                               <span className="text-[10px] font-mono bg-[#FF4655]/20 text-[#FF4655] px-1.5 py-0.5 border border-[#FF4655]/30 shrink-0">
                                 KTA: {p.noKta}
+                              </span>
+                            )}
+                            {p.selekcabStatus === "SELEKCAB" ? (
+                              <span className="text-[10px] font-mono bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 border border-emerald-500/40 shrink-0 font-bold">
+                                SELEKCAB & SCORING
+                              </span>
+                            ) : p.ktaStatus === "BERAKHIR" ? (
+                              <span className="text-[10px] font-mono bg-amber-500/20 text-amber-300 px-1.5 py-0.5 border border-amber-500/40 shrink-0">
+                                SCORING (KTA TIDAK AKTIF)
+                              </span>
+                            ) : (
+                              <span className="text-[10px] font-mono bg-white/10 text-white/60 px-1.5 py-0.5 border border-white/15 shrink-0">
+                                SCORING DAY
                               </span>
                             )}
                           </div>

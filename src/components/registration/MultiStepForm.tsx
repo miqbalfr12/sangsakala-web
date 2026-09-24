@@ -15,7 +15,10 @@ import {
 } from "@/components/ui/select";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { toast } from "sonner";
 import { TacticalOutline } from "@/components/tactical/TacticalOutline";
+import { KtaVerificationField } from "./KtaVerificationField";
+import { checkKta } from "@/lib/kta";
 import { 
   User, 
   Users, 
@@ -60,6 +63,9 @@ const formSchema = z.object({
         asalSekolah: z.string().optional(),
         nisn: z.string().optional(),
         noKta: z.string().optional(),
+        ktaStatus: z.string().optional(),
+        selekcabStatus: z.string().optional(),
+        klubKta: z.string().optional(),
         email: z
           .string()
           .email("Format email tidak valid")
@@ -139,7 +145,22 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
           "whatsapp",
           "participants",
         ]);
+
         if (isValid) {
+          // Validasi KTA jika ada requireKta
+          if (eventData.requireKta) {
+            const noKta = form.getValues("participants.0.noKta");
+            const name = form.getValues("koordinatorName");
+            const ktaRes = checkKta(noKta, name);
+            if (!ktaRes.isValid) {
+              form.setError("participants.0.noKta", {
+                type: "manual",
+                message: ktaRes.message,
+              });
+              toast.error(ktaRes.message);
+              return;
+            }
+          }
           setStep(4);
           return;
         }
@@ -157,6 +178,21 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
 
     if (step === 3) {
       isValid = await form.trigger(["participants"]);
+      if (isValid && eventData.requireKta) {
+        const parts = form.getValues("participants");
+        for (let i = 0; i < parts.length; i++) {
+          const p = parts[i];
+          const ktaRes = checkKta(p.noKta, p.name);
+          if (!ktaRes.isValid) {
+            form.setError(`participants.${i}.noKta`, {
+              type: "manual",
+              message: ktaRes.message,
+            });
+            toast.error(`Peserta #${i + 1} (${p.name || "Atlet"}): ${ktaRes.message}`);
+            isValid = false;
+          }
+        }
+      }
     }
 
     if (
@@ -217,8 +253,25 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
       data.participants[0].name = data.koordinatorName;
     }
 
+    const enrichedParticipants = data.participants.map((p) => {
+      const pName = data.registrationType === "Individu" ? data.koordinatorName : p.name;
+      const ktaRes = checkKta(p.noKta, pName);
+      return {
+        ...p,
+        name: pName,
+        ktaStatus: ktaRes.member
+          ? ktaRes.member.status.toUpperCase() === "AKTIF"
+            ? "AKTIF"
+            : "BERAKHIR"
+          : "NON_KTA",
+        selekcabStatus: ktaRes.eligibleSelekcab ? "SELEKCAB" : "SCORING_DAY",
+        klubKta: ktaRes.member ? ktaRes.member.klub : undefined,
+      };
+    });
+
     const orderData = {
       ...data,
+      participants: enrichedParticipants,
       eventId: eventData.slug,
       spreadsheetId: eventData.spreadsheetId,
       totalPrice: calculateTotal(),
@@ -664,26 +717,28 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
                   </div>
 
                   {eventData.requireKta && (
-                    <div className="space-y-2 mt-4 p-4 border border-[#FF4655]/40 bg-[#FF4655]/10">
-                      <div className="flex items-center gap-2">
-                        <ShieldAlert className="w-4 h-4 text-[#FF4655]" />
-                        <Label htmlFor="noKtaIndividu" className="text-xs font-mono font-bold uppercase tracking-wider text-white flex items-center gap-2">
-                          <span>{eventData.ktaLabel || "No. KTA FESPATI Garut"}</span>
-                          <span className="text-[10px] text-white/60 font-normal bg-white/10 px-1.5 py-0.5">
-                            OPSIONAL
-                          </span>
-                        </Label>
-                      </div>
-                      <input
-                        id="noKtaIndividu"
-                        placeholder="Masukkan No. KTA atau '-' jika bukan anggota..."
-                        className="w-full bg-[#141A24] border border-white/20 focus:border-[#FF4655] focus:ring-1 focus:ring-[#FF4655] text-white px-3.5 py-2.5 text-sm outline-none transition-all placeholder:text-white/30"
-                        {...form.register("participants.0.noKta")}
-                      />
-                      <p className="text-[11px] font-mono text-white/70 leading-relaxed">
-                        Jika anggota FESPATI Garut, <strong className="text-white">wajib mengisi</strong> No. KTA untuk masuk evaluasi/penjaringan kontingen resmi SELEKCAB. Jika bukan anggota, isi dengan tanda strip (<strong className="text-white">-</strong>).
-                      </p>
-                    </div>
+                    <Controller
+                      name="participants.0.noKta"
+                      control={form.control}
+                      render={({ field }) => (
+                        <KtaVerificationField
+                          id="noKtaIndividu"
+                          value={field.value || ""}
+                          onChange={(val) => {
+                            field.onChange(val);
+                            form.clearErrors("participants.0.noKta");
+                          }}
+                          participantName={watchAll.koordinatorName || ""}
+                          onApplyKtaName={(ktaName) => {
+                            form.setValue("koordinatorName", ktaName);
+                            form.setValue("participants.0.name", ktaName);
+                            form.clearErrors("koordinatorName");
+                            form.clearErrors("participants.0.noKta");
+                          }}
+                          ktaLabel={eventData.ktaLabel}
+                        />
+                      )}
+                    />
                   )}
 
                   {/* Validasi Kategori untuk Individu */}
@@ -946,22 +1001,27 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
                   </div>
 
                   {eventData.requireKta && (
-                    <div className="space-y-2 p-3.5 border border-[#FF4655]/40 bg-[#FF4655]/10">
-                      <Label className="text-xs font-mono font-bold uppercase tracking-wider text-white flex items-center gap-2">
-                        <span>{eventData.ktaLabel || "No. KTA FESPATI Garut"}</span>
-                        <span className="text-[10px] text-white/60 font-normal bg-white/10 px-1.5 py-0.5">
-                          OPSIONAL
-                        </span>
-                      </Label>
-                      <input
-                        placeholder="Masukkan No. KTA atau '-' jika bukan anggota..."
-                        className="w-full bg-[#0F141E] border border-white/20 focus:border-[#FF4655] text-white px-3.5 py-2.5 text-sm outline-none"
-                        {...form.register(`participants.${index}.noKta`)}
-                      />
-                      <p className="text-[11px] font-mono text-white/70 leading-relaxed">
-                        Jika anggota FESPATI Garut, <strong className="text-white">wajib mengisi</strong> No. KTA untuk penjaringan SELEKCAB. Jika bukan anggota, isi tanda strip (<strong className="text-white">-</strong>).
-                      </p>
-                    </div>
+                    <Controller
+                      name={`participants.${index}.noKta`}
+                      control={form.control}
+                      render={({ field }) => (
+                        <KtaVerificationField
+                          id={`noKtaKolektif_${index}`}
+                          value={field.value || ""}
+                          onChange={(val) => {
+                            field.onChange(val);
+                            form.clearErrors(`participants.${index}.noKta`);
+                          }}
+                          participantName={form.watch(`participants.${index}.name`) || ""}
+                          onApplyKtaName={(ktaName) => {
+                            form.setValue(`participants.${index}.name`, ktaName);
+                            form.clearErrors(`participants.${index}.name`);
+                            form.clearErrors(`participants.${index}.noKta`);
+                          }}
+                          ktaLabel={eventData.ktaLabel}
+                        />
+                      )}
+                    />
                   )}
 
                   <div className="grid sm:grid-cols-2 gap-4">

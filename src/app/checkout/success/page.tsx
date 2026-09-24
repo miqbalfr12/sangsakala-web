@@ -52,7 +52,13 @@ Doa/Catatan: ${order.catatan || "-"}
 
 Saya sudah mentransfer ke rekening ${bank?.bank} ${bank?.accountNumber} a.n ${bank?.accountName}.
 Berikut saya lampirkan bukti transfernya. Terima kasih!`;
-    } else {
+      const selekcabLabel =
+        order.participants?.[0]?.selekcabStatus === "SELEKCAB"
+          ? "SELEKCAB & SCORING DAY (KTA Aktif)"
+          : order.participants?.[0]?.ktaStatus === "BERAKHIR"
+          ? "SCORING DAY (KTA Tidak Aktif)"
+          : "SCORING DAY (Umum / Non-KTA)";
+
       text = `Halo Kak, saya mau konfirmasi pendaftaran event *${order.eventName}*.
 
 *Data Pendaftaran:*
@@ -61,7 +67,7 @@ Tipe: ${order.registrationType}
 ${order.registrationType === "Individu" ? "Nama Pendaftar" : "Nama Koordinator"}: ${order.koordinatorName}
 Klub: ${order.klub}
 Wilayah: ${order.kabupatenKota}, ${order.provinsi}
-Total Tagihan: *Rp ${order.totalPrice.toLocaleString("id-ID")}*
+${order.participants?.[0]?.noKta && order.participants[0].noKta !== "-" ? `No. KTA: ${order.participants[0].noKta}\nJalur: *${selekcabLabel}*\n` : ""}Total Tagihan: *Rp ${order.totalPrice.toLocaleString("id-ID")}*
 
 Saya sudah mentransfer ke rekening ${bank?.bank} ${bank?.accountNumber} a.n ${bank?.accountName}.
 Berikut saya lampirkan bukti transfernya. Terima kasih!`;
