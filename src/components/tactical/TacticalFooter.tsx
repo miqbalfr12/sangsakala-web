@@ -96,11 +96,36 @@ export function TacticalFooter() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-white/40">
-          <div>
+        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] font-mono text-white/40">
+          <div className="text-center md:text-left">
             &copy; {new Date().getFullYear()} SANGSAKALA ARENA. ALL RIGHTS RESERVED.
           </div>
-          <div className="flex items-center gap-4">
+
+          {/* Legal / Policy Links */}
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-white/50">
+            <Link
+              href="/terms-and-conditions"
+              className="hover:text-white hover:underline underline-offset-4 transition-colors"
+            >
+              Syarat &amp; Ketentuan
+            </Link>
+            <span className="text-white/20 select-none">•</span>
+            <Link
+              href="/privacy-policy"
+              className="hover:text-white hover:underline underline-offset-4 transition-colors"
+            >
+              Kebijakan Privasi
+            </Link>
+            <span className="text-white/20 select-none">•</span>
+            <Link
+              href="/refund-policy"
+              className="hover:text-white hover:underline underline-offset-4 transition-colors"
+            >
+              Kebijakan Refund
+            </Link>
+          </div>
+
+          <div className="flex items-center gap-4 text-center md:text-right">
             <span>LOC: GARUT, JAWA BARAT</span>
             <span className="text-white/20">|</span>
             <span>VER: 2.0.26_TACTICAL</span>
