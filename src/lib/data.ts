@@ -223,8 +223,7 @@ export const events: EventData[] = [
   allowMultipleCategories: false,
   requireKta: true,
   ktaLabel: "No. KTA FESPATI Garut",
-  isRegistrationLocked: true,
-  registrationLockMessage: "Pendaftaran ditutup sementara khusus untuk malam ini. Silakan kunjungi kembali besok pagi.",
+  isRegistrationLocked: false,
   categories: [
    {id: "u9-pa", name: "Pelajar U-9 Putra", price: 30000, gender: "L", maxAge: 9},
    {id: "u9-pi", name: "Pelajar U-9 Putri", price: 30000, gender: "P", maxAge: 9},
