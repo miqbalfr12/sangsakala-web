@@ -217,7 +217,8 @@ export default async function EventDetailPage({
         </div>
 
         {/* Timeline Acara */}
-        {event.spreadsheetId && (
+        {/* Timeline Acara (Disembunyikan Sementara) */}
+        {/* {event.spreadsheetId && (
           <div className="mt-16 pt-12 border-t border-white/10">
             <div className="flex items-center gap-2 text-xs font-mono text-[#FF4655] tracking-widest uppercase mb-2">
               <span className="w-2 h-2 bg-[#FF4655]" />
@@ -231,7 +232,7 @@ export default async function EventDetailPage({
               title={event.title}
             />
           </div>
-        )}
+        )} */}
       </div>
     </div>
   );
