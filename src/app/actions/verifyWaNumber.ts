@@ -38,7 +38,10 @@ export async function verifyWaNumber(phoneNumber: string): Promise<{ valid: bool
   }
 
   try {
-    const wabotUrl = process.env.URL_WABOT || "http://localhost:3001/cek-nomor";
+    let wabotUrl = "http://localhost:3001/cek-nomor";
+    if (process.env.URL_WABOT) {
+      wabotUrl = process.env.URL_WABOT.replace("/webhook-kirim", "/cek-nomor");
+    }
     
     // Default success bypass if URL_WABOT is not defined properly in local (to prevent blocking dev entirely)
     // But since WABot is supposedly running locally at 3001, we will hit it.
