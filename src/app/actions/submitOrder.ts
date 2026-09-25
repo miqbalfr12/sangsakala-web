@@ -1,9 +1,45 @@
 "use server";
 import {events} from "@/lib/data";
+import { headers } from "next/headers";
+
+// [SPAM PREVENTION] In-memory Rate Limiter
+// Mencegah eksploitasi dan DDoS (Isu F: Spam Abuse)
+// Membatasi maksimal 5 pendaftaran per IP dalam window 1 jam
+const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
+const MAX_REQUESTS = 5; 
+const WINDOW_MS = 60 * 60 * 1000; // 1 Jam
 
 export async function submitToGoogleSheets(data: any) {
- const scriptUrl = process.env.URL_script_google;
+ // 0. Rate Limiting Check
+ try {
+  const headersList = await headers();
+  const forwardedFor = headersList.get("x-forwarded-for") || headersList.get("x-real-ip");
+  const ip = forwardedFor ? forwardedFor.split(',')[0].trim() : "unknown";
 
+  if (ip !== "unknown") {
+   const now = Date.now();
+   const record = rateLimitMap.get(ip) || { count: 0, resetTime: now + WINDOW_MS };
+
+   if (now > record.resetTime) {
+    record.count = 1;
+    record.resetTime = now + WINDOW_MS;
+   } else {
+    record.count += 1;
+   }
+   
+   rateLimitMap.set(ip, record);
+
+   if (record.count > MAX_REQUESTS) {
+    console.warn(`🚨 [RATE LIMIT] IP ${ip} mencoba mendaftar terlalu sering (Potensi Spam).`);
+    return { 
+     success: false, 
+     message: "Terlalu banyak permintaan pendaftaran. Harap tunggu 1 jam sebelum mencoba lagi atau hubungi panitia." 
+    };
+   }
+  }
+ } catch (e) {
+  console.error("Gagal membaca headers untuk rate-limiting", e);
+ }
  // 1. Generate unique IDs for participants
  if (data.type === "registration" && data.participants) {
   data.participants.forEach((p: any) => {
@@ -28,7 +64,33 @@ export async function submitToGoogleSheets(data: any) {
   }
  }
 
- // 2. Format & Send WhatsApp Message via WABot Local API
+ // 2. Simpan data ke Database PostgreSQL (sangsakala-api)
+ // 🚀 PRIORITAS 1 & SATU-SATUNYA SUMBER KEBENARAN
+ const API_URL = process.env.SANGSAKALA_API_URL || "http://localhost:4000";
+ 
+ try {
+  const apiRes = await fetch(`${API_URL}/register`, {
+   method: "POST",
+   headers: { "Content-Type": "application/json" },
+   body: JSON.stringify(data),
+  });
+
+  if (!apiRes.ok) {
+   const errorData = await apiRes.json().catch(() => ({}));
+   console.error("[submitOrder] Gagal menyimpan ke API:", errorData);
+   // Jika API gagal (misal data tidak valid), kita batalkan registrasi dan return error
+   return { success: false, message: errorData.message || "Gagal menyimpan pendaftaran ke server utama." };
+  }
+  
+  const apiJson = await apiRes.json();
+  console.log("✅ [submitOrder] Tersimpan di PostgreSQL sangsakala-api:", apiJson);
+ } catch (apiErr: any) {
+  console.error(`[submitOrder] ⚠️ Server sangsakala-api offline atau error:`, apiErr);
+  return { success: false, message: "Server pendaftaran sedang tidak dapat dihubungi (Offline). Harap coba beberapa saat lagi." };
+ }
+
+ // 3. Format & Send WhatsApp Message via WABot Local API
+ // Dijalankan SETELAH database berhasil tersimpan (Fire-and-Forget)
  if (data.type === "registration" && data.whatsapp) {
   try {
    let waMessage = `✅ *PENDAFTARAN BERHASIL DITERIMA*\n\n`;
@@ -77,11 +139,12 @@ export async function submitToGoogleSheets(data: any) {
    waMessage += `Abaikan pesan ini jika Anda sudah melakukan pembayaran. Terima kasih.`;
 
    // Kirim webhook ke sangsakala-wabot
-   // Menggunakan URL_WABOT dari .env.local (jika ada), jika tidak gunakan localhost lokal
    const wabotUrl =
     process.env.URL_WABOT || "http://localhost:3001/webhook-kirim";
 
    // Kirim ke Peserta
+   // Kita tetap me-wait fetch ini agar terkirim sebelum process berakhir (di serverless environment),
+   // TETAPI tidak menggagalkan response jika fail.
    const wabotRes = await fetch(wabotUrl, {
     method: "POST",
     headers: {
@@ -94,29 +157,21 @@ export async function submitToGoogleSheets(data: any) {
     }),
    });
 
-   // BAGIAN PENTING: Cek apakah Wabot menolak nomornya (misal 404 Unregistered)
+   // Cek apakah Wabot menolak nomornya (misal 404 Unregistered)
    if (!wabotRes.ok) {
     const errData = await wabotRes.json().catch(() => ({}));
-    console.error("Wabot menolak pengiriman ke peserta:", errData);
-    // Langsung lempar error agar tidak tersimpan ke Google Sheets
-    return {
-     success: false,
-     message:
-      errData.error ||
-      "Nomor WhatsApp tidak valid atau tidak terdaftar di WhatsApp. Harap periksa kembali.",
-    };
+    console.error("⚠️ Wabot menolak pengiriman ke peserta (Nomor WA tidak valid):", errData);
+    // KITA TIDAK LAGI ME-RETURN ERROR. Biarkan pendaftar lolos karena data sudah aman di database.
+   } else {
+    console.log("✅ WhatsApp bot notification triggered successfully to participant");
    }
-
-   console.log(
-    "WhatsApp bot notification triggered successfully to participant",
-   );
 
    // Kirim notifikasi ke Admin/Panitia Event HANYA untuk pendaftaran resmi
    const isSimulation = data.participants.some((p: any) =>
      p.categoryIds?.some((c: string) => c.toLowerCase().includes("demo"))
    );
 
-   // 🔥 Fire-and-forget: Kirim notifikasi ke Admin di background (paralel, tidak memblokir)
+   // 🔥 Fire-and-forget: Kirim notifikasi ke Admin di background
    if (!isSimulation && data.contacts && Array.isArray(data.contacts)) {
     let adminMessage = `🚨 *PENDAFTARAN BARU MASUK!* 🚨\n\n`;
     adminMessage += `Ada pendaftaran baru untuk event *${data.eventName}*.\n\n`;
@@ -164,66 +219,21 @@ export async function submitToGoogleSheets(data: any) {
          "x-api-key": process.env.WABOT_API_KEY || "SANGSAKALA_RAHASIA_123",
         },
         body: JSON.stringify({ nomor: contact.phone, pesan: adminMessage }),
-       }).then(() => console.log(`WhatsApp bot notification triggered to admin: ${contact.name}`))
-       .catch((err: any) => console.error(`Failed to send to admin ${contact.name}`, err))
+       }).then(() => console.log(`✅ WhatsApp bot notification triggered to admin: ${contact.name}`))
+       .catch((err: any) => console.error(`❌ Failed to send to admin ${contact.name}`, err))
       )
     ).catch(() => {});
    }
 
   } catch (waError) {
    console.error(
-    "Failed to send WhatsApp notification via bot. Is WABot running on port 3001?",
+    "❌ Failed to send WhatsApp notification via bot. Is WABot running on port 3001?",
     waError,
    );
-   // Kita tidak melakukan throw error agar data tetap masuk ke Google Sheet meski WA bot mati
+   // Tidak melakukan throw error, operasi dianggap sukses
   }
  }
 
- // 3. Simpan data ke Database
- // 🚀 PRIORITAS 1: sangsakala-api (PostgreSQL Kilat + BullMQ Background Sync)
- const API_URL = process.env.SANGSAKALA_API_URL || "http://localhost:4000";
- const USE_NEW_BACKEND = process.env.NEXT_PUBLIC_USE_NEW_BACKEND !== "false";
-
- if (USE_NEW_BACKEND) {
-  try {
-   const apiRes = await fetch(`${API_URL}/register`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
-   });
-
-   if (apiRes.ok) {
-    const apiJson = await apiRes.json();
-    console.log("✅ [submitOrder] Tersimpan di PostgreSQL sangsakala-api:", apiJson);
-    return { success: true };
-   }
-   console.warn(`[submitOrder] ⚠️ sangsakala-api status (${apiRes.status}), beralih ke fallback Google Sheets...`);
-  } catch (apiErr: any) {
-   console.warn(`[submitOrder] ⚠️ Server sangsakala-api offline (${apiErr.message}), beralih otomatis ke Google Sheets!`);
-  }
- }
-
- // 📋 FALLBACK / SISTEM LAMA: Kirim langsung ke Google Sheets (GAS)
- if (!scriptUrl) {
-  console.warn(
-   "URL_script_google is not defined in environment variables. Simulating success for MVP.",
-  );
-  return {success: true};
- }
-
- try {
-  const res = await fetch(scriptUrl, {
-   method: "POST",
-   headers: {"Content-Type": "application/json"},
-   body: JSON.stringify(data),
-  });
-
-  const responseText = await res.text();
-  console.log("GAS Response:", responseText);
-
-  return {success: true};
- } catch (err) {
-  console.error("Error pushing data to google script:", err);
-  return {success: true};
- }
+ // Selalu kembalikan sukses jika berhasil melewati tahap Database
+ return {success: true};
 }

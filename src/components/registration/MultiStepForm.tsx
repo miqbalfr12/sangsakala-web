@@ -19,6 +19,7 @@ import { toast } from "sonner";
 import { TacticalOutline } from "@/components/tactical/TacticalOutline";
 import { KtaVerificationField } from "./KtaVerificationField";
 import { checkKta } from "@/lib/kta";
+import { verifyWaNumber } from "@/app/actions/verifyWaNumber";
 import { 
   User, 
   Users, 
@@ -30,7 +31,8 @@ import {
   ChevronLeft, 
   ShieldAlert, 
   Info,
-  Check
+  Check,
+  RefreshCw
 } from "lucide-react";
 
 const calculateAge = (birthDateString: string, eventDateString: string) => {
@@ -92,6 +94,9 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
     title: "",
     message: "",
   });
+  
+  const [isWaValidated, setIsWaValidated] = useState(false);
+  const [isVerifyingWa, setIsVerifyingWa] = useState(false);
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -147,6 +152,11 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
         ]);
 
         if (isValid) {
+          if (!isWaValidated) {
+            toast.error("Harap validasi nomor WhatsApp Anda terlebih dahulu.");
+            return;
+          }
+
           // Validasi KTA jika ada requireKta
           if (eventData.requireKta) {
             const noKta = form.getValues("participants.0.noKta");
@@ -173,6 +183,10 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
           "kabupatenKota",
           "whatsapp",
         ]);
+        if (isValid && !isWaValidated) {
+          toast.error("Harap validasi nomor WhatsApp Anda terlebih dahulu.");
+          isValid = false;
+        }
       }
     }
 
@@ -244,6 +258,33 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
       });
       return total + pTotal;
     }, 0);
+  };
+
+  const handleVerifyWa = async () => {
+    const waNumber = form.getValues("whatsapp");
+    const isValid = await form.trigger("whatsapp");
+    
+    if (!isValid || !waNumber) {
+      toast.error("Format nomor WhatsApp tidak valid.");
+      return;
+    }
+
+    setIsVerifyingWa(true);
+    try {
+      const res = await verifyWaNumber(waNumber);
+      if (res.valid) {
+        setIsWaValidated(true);
+        toast.success(res.message);
+      } else {
+        setIsWaValidated(false);
+        form.setError("whatsapp", { type: "manual", message: res.message });
+        toast.error(res.message);
+      }
+    } catch (e) {
+      toast.error("Gagal memverifikasi nomor. Coba lagi.");
+    } finally {
+      setIsVerifyingWa(false);
+    }
   };
 
   const onSubmit = async (data: FormValues) => {
@@ -637,13 +678,44 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
                   <Label htmlFor="whatsapp" className="text-xs font-mono uppercase tracking-wider text-white/70">
                     Nomor WhatsApp Aktif *
                   </Label>
-                  <input
-                    id="whatsapp"
-                    type="tel"
-                    placeholder="08123456789"
-                    className="w-full bg-[#141A24] border border-white/15 focus:border-[#FF4655] focus:ring-1 focus:ring-[#FF4655] text-white px-3.5 py-2.5 text-sm outline-none transition-all placeholder:text-white/30"
-                    {...form.register("whatsapp")}
-                  />
+                  <div className="flex items-start gap-2">
+                    <div className="relative flex-1">
+                      <input
+                        id="whatsapp"
+                        type="tel"
+                        placeholder="08123456789"
+                        className={`w-full bg-[#141A24] border ${isWaValidated ? 'border-emerald-500/50 focus:ring-emerald-500' : 'border-white/15 focus:border-[#FF4655] focus:ring-[#FF4655]'} focus:ring-1 text-white px-3.5 py-2.5 text-sm outline-none transition-all placeholder:text-white/30`}
+                        {...form.register("whatsapp")}
+                        onChange={(e) => {
+                          form.register("whatsapp").onChange(e);
+                          if (isWaValidated) setIsWaValidated(false); // Reset validasi saat diedit
+                        }}
+                      />
+                      {isWaValidated && (
+                        <div className="absolute right-3 top-2.5 text-emerald-400">
+                          <CheckCircle2 className="w-5 h-5" />
+                        </div>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleVerifyWa}
+                      disabled={isVerifyingWa || isWaValidated || !watchAll.whatsapp}
+                      className={`px-4 py-2.5 text-xs font-mono font-bold tracking-wider transition-all border ${
+                        isWaValidated
+                          ? "bg-emerald-500/20 border-emerald-500/30 text-emerald-400"
+                          : "bg-white/5 border-white/20 text-white hover:bg-white/10 hover:border-white/40"
+                      } disabled:opacity-50 disabled:cursor-not-allowed h-[42px] flex items-center justify-center min-w-[110px]`}
+                    >
+                      {isVerifyingWa ? (
+                        <RefreshCw className="w-4 h-4 animate-spin" />
+                      ) : isWaValidated ? (
+                        "TERDAFTAR"
+                      ) : (
+                        "CEK NOMOR"
+                      )}
+                    </button>
+                  </div>
                   {form.formState.errors.whatsapp && (
                     <p className="text-xs font-mono text-[#FF4655]">
                       {form.formState.errors.whatsapp.message}
