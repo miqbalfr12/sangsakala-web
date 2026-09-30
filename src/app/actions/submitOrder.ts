@@ -60,6 +60,10 @@ export async function submitToGoogleSheets(data: any) {
      if (category) secureTotalPrice += category.price;
     });
    });
+   if (data.bundleKta) {
+    const ktaPrice = data.bundleType === "RENEWAL" ? 80000 : 125000;
+    secureTotalPrice += ktaPrice;
+   }
    data.totalPrice = secureTotalPrice; // Override malicious client data
   }
  }
@@ -121,6 +125,13 @@ export async function submitToGoogleSheets(data: any) {
      waMessage += `\n`;
     }
    });
+
+   if (data.bundleKta) {
+    const bundleLabel = data.bundleType === "RENEWAL"
+     ? "Perpanjangan KTA FESPATI Garut (+ Rp 80.000)"
+     : "Pembuatan KTA Baru FESPATI Garut (+ Rp 125.000)";
+    waMessage += `\n*LAYANAN TAMBAHAN:*\n> Bundling KTA: ${bundleLabel}\n`;
+   }
 
    waMessage += `\n*Total Tagihan: Rp ${data.totalPrice.toLocaleString("id-ID")}*\n\n`;
 
@@ -204,6 +215,13 @@ export async function submitToGoogleSheets(data: any) {
      }
     });
 
+    if (data.bundleKta) {
+     const bundleLabel = data.bundleType === "RENEWAL"
+      ? "Perpanjangan KTA FESPATI Garut (+ Rp 80.000)"
+      : "Pembuatan KTA Baru FESPATI Garut (+ Rp 125.000)";
+     adminMessage += `\n*LAYANAN TAMBAHAN:*\n> Bundling KTA: ${bundleLabel}\n`;
+    }
+
     adminMessage += `\n*Total Tagihan: Rp ${data.totalPrice.toLocaleString("id-ID")}*\n\n`;
     adminMessage += `Silakan pantau dan konfirmasi jika bukti transfer sudah dikirim oleh pendaftar.`;
 
@@ -223,6 +241,43 @@ export async function submitToGoogleSheets(data: any) {
        .catch((err: any) => console.error(`❌ Failed to send to admin ${contact.name}`, err))
       )
     ).catch(() => {});
+   }
+
+   // 4. Notifikasi ke WAG Pengurus KTA jika ada Bundling KTA
+   const wagKtaNotification = process.env.WAG_KTA_NOTIFICATION || "120363428855563202@g.us";
+   if (data.bundleKta && wagKtaNotification) {
+    const ktaActionText = data.bundleType === "RENEWAL"
+     ? "Perpanjangan Masa Aktif KTA (+ Rp 80.000)"
+     : "Pembuatan KTA Baru (+ Rp 125.000)";
+
+    let ktaMsg = `📋 *PENDAFTARAN BUNDLING KTA FESPATI GARUT* 📋\n\n`;
+    ktaMsg += `Ada pendaftar event yang menyertakan pengajuan *${ktaActionText}*:\n\n`;
+    ktaMsg += `Event: *${data.eventName}*\n`;
+    ktaMsg += `Order ID: ${data.orderId}\n`;
+    ktaMsg += `Nama: *${data.koordinatorName || data.participants[0]?.name}*\n`;
+    const noKtaVal = data.participants[0]?.noKta?.trim();
+    if (noKtaVal && noKtaVal !== "-" && noKtaVal.toLowerCase() !== "none") {
+     ktaMsg += `No. KTA: ${noKtaVal}\n`;
+    } else {
+     ktaMsg += `No. KTA: (Pengajuan Baru)\n`;
+    }
+    ktaMsg += `WhatsApp: ${data.whatsapp}\n`;
+    ktaMsg += `Klub/Utusan: ${data.klub}\n`;
+    ktaMsg += `Wilayah: ${data.kabupatenKota}, ${data.provinsi}\n`;
+    ktaMsg += `Total Tagihan (Event + KTA): *Rp ${data.totalPrice.toLocaleString("id-ID")}*\n\n`;
+    ktaMsg += `Status: *Menunggu Pembayaran*\n`;
+    ktaMsg += `_Sistem Notifikasi Otomatis Sangsakala_`;
+
+    fetch(wabotUrl, {
+     method: "POST",
+     headers: {
+      "Content-Type": "application/json",
+      "x-api-key": process.env.WABOT_API_KEY || "SANGSAKALA_RAHASIA_123",
+     },
+     body: JSON.stringify({ nomor: wagKtaNotification, pesan: ktaMsg }),
+    })
+     .then(() => console.log("✅ Notifikasi bundling KTA berhasil dikirim ke WAG Pengurus KTA"))
+     .catch((err: any) => console.error("❌ Gagal kirim notifikasi ke WAG Pengurus KTA:", err));
    }
 
   } catch (waError) {

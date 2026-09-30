@@ -224,7 +224,7 @@ Berikut saya lampirkan bukti transfernya. Terima kasih!`;
             )}
 
             {/* Rekening Transfer Manual jika paymentMode MANUAL */}
-            {(!order.dokuPaymentUrl || order.paymentMode === "MANUAL") && (
+            {order.paymentMode === "MANUAL" && (
               <div className="pt-3 border-t border-white/10 space-y-2">
                 <div className="text-xs font-mono text-white/50">
                   REKENING TUJUAN TRANSFER:

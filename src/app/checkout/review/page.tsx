@@ -44,8 +44,13 @@ export default function CheckoutReviewPage() {
     const parsed = JSON.parse(data);
     setOrder(parsed);
 
-    // Default payment mode: jika event selekcab -> DOKU Checkout
-    if (parsed.eventId === "scoring-day-selekcab-garut-2026") {
+    const ev = events.find((e) => e.slug === parsed.eventId);
+    const method = ev?.paymentMethod || "HYBRID";
+    if (method === "PAYMENT_GATEWAY") {
+      setPaymentMode("DOKU");
+    } else if (method === "MANUAL") {
+      setPaymentMode("MANUAL");
+    } else {
       setPaymentMode("DOKU");
     }
   }, [router]);
@@ -76,8 +81,21 @@ export default function CheckoutReviewPage() {
     setTimeout(() => setCopiedBank(false), 2000);
   };
 
-  const renewalFee = 80000;
-  const finalPrice = order ? order.totalPrice + (bundleKta ? renewalFee : 0) : 0;
+  const participants = order?.participants || [];
+  const hasExpiredKta = participants.some((p: any) => p.ktaStatus === "BERAKHIR");
+  const hasActiveKta = participants.some((p: any) => p.ktaStatus === "AKTIF");
+  const isNonKta = !hasActiveKta && !hasExpiredKta;
+
+  const bundleType: "RENEWAL" | "NEW" | null = hasExpiredKta
+    ? "RENEWAL"
+    : isNonKta
+    ? "NEW"
+    : null;
+
+  const bundleFee = bundleType === "RENEWAL" ? 80000 : bundleType === "NEW" ? 125000 : 0;
+  const finalPrice = order ? order.totalPrice + (bundleKta && bundleType ? bundleFee : 0) : 0;
+  const isKtaEvent = event.requireKta || event.ktaRequirement === "HYBRID" || event.ktaRequirement === "REQUIRED";
+  const effectivePaymentMethod = event.paymentMethod || "HYBRID";
 
   const handleSubmit = async () => {
     if (!agreed) return;
@@ -110,6 +128,9 @@ export default function CheckoutReviewPage() {
       eventSlug: event.slug,
       spreadsheetId: order.spreadsheetId,
       contacts: event.contacts,
+      bundleKta,
+      bundleType: bundleKta ? bundleType : undefined,
+      bundleFee: bundleKta ? bundleFee : 0,
     });
 
     if (response && response.success === false) {
@@ -135,8 +156,10 @@ export default function CheckoutReviewPage() {
         const checkoutPayload = bundleKta
           ? {
               orderId,
-              ktaMemberId: updatedParticipants[0]?.id || updatedParticipants[0]?.noKta || "member-auto",
+              bundleType,
+              ktaMemberId: updatedParticipants[0]?.id || updatedParticipants[0]?.noKta,
               eventAmount: order.totalPrice,
+              bundleFee,
               callbackUrlResult: window.location.origin + `/checkout/success?order=${orderId}`,
             }
           : {
@@ -158,10 +181,16 @@ export default function CheckoutReviewPage() {
           // Buka popup DOKU modal langsung di atas layar
           openDokuCheckout(json.paymentUrl);
         } else {
-          console.warn("DOKU session created with message:", json);
+          console.error("DOKU session creation failed:", json);
+          toast.error(json.message || "Gagal membuat sesi pembayaran DOKU.");
+          setIsSubmitting(false);
+          return;
         }
-      } catch (dokuErr) {
+      } catch (dokuErr: any) {
         console.error("Gagal inisialisasi DOKU Checkout:", dokuErr);
+        toast.error("Gagal terhubung ke layanan pembayaran DOKU. Silakan coba lagi.");
+        setIsSubmitting(false);
+        return;
       }
     }
 
@@ -379,26 +408,64 @@ export default function CheckoutReviewPage() {
                 })}
               </div>
 
-              {/* Opsi Bundling Perpanjangan KTA FESPATI Garut */}
-              <div className="p-4 border border-amber-500/30 bg-amber-500/5 mt-4 space-y-2">
-                <label className="flex items-start gap-3 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={bundleKta}
-                    onChange={(e) => setBundleKta(e.target.checked)}
-                    className="mt-1 h-4 w-4 rounded-none border-amber-500/40 bg-[#141A24] text-[#FF4655] cursor-pointer accent-[#FF4655]"
-                  />
-                  <div className="text-xs font-mono text-white/80 leading-relaxed">
-                    <div className="flex items-center gap-2 font-bold text-amber-400 uppercase tracking-wide">
-                      <Sparkles className="w-4 h-4 text-amber-400" />
-                      <span>Sekalian Perpanjang KTA FESPATI Garut (+ Rp 80.000)</span>
+              {/* Opsi Bundling KTA FESPATI Garut (Hanya jika event ktaRequirement HYBRID/REQUIRED) */}
+              {isKtaEvent && (
+                <>
+                  {hasActiveKta && !hasExpiredKta ? (
+                    <div className="p-4 border border-emerald-500/30 bg-emerald-500/5 mt-4 flex items-center gap-3">
+                      <Check className="w-5 h-5 text-emerald-400 shrink-0" />
+                      <div className="text-xs font-mono text-white/80">
+                        <div className="font-bold text-emerald-400 uppercase tracking-wide">
+                          KTA FESPATI Garut Terverifikasi Aktif
+                        </div>
+                        <div className="text-white/60 text-[11px] mt-0.5">
+                          Anda terdaftar dan memenuhi kualifikasi nominasi SELEKCAB & Scoring Day. Tidak diperlukan biaya KTA tambahan.
+                        </div>
+                      </div>
                     </div>
-                    <div className="text-white/60 text-[11px] mt-0.5">
-                      Status keanggotaan Anda akan otomatis diajukan ke Pengurus Pusat FESPATI oleh Pengurus Garut setelah pembayaran selesai.
+                  ) : bundleType === "NEW" ? (
+                    <div className="p-4 border border-[#FF4655]/30 bg-[#FF4655]/5 mt-4 space-y-2">
+                      <label className="flex items-start gap-3 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={bundleKta}
+                          onChange={(e) => setBundleKta(e.target.checked)}
+                          className="mt-1 h-4 w-4 rounded-none border-[#FF4655]/40 bg-[#141A24] text-[#FF4655] cursor-pointer accent-[#FF4655]"
+                        />
+                        <div className="text-xs font-mono text-white/80 leading-relaxed">
+                          <div className="flex items-center gap-2 font-bold text-[#FF4655] uppercase tracking-wide">
+                            <Sparkles className="w-4 h-4 text-[#FF4655]" />
+                            <span>Sekalian Buat KTA Baru FESPATI Garut (+ Rp 125.000)</span>
+                          </div>
+                          <div className="text-white/60 text-[11px] mt-0.5">
+                            Daftar menjadi anggota resmi FESPATI Garut. Nomor KTA baru akan diterbitkan dan Anda berhak masuk evaluasi nominasi seleksi cabang (SELEKCAB).
+                          </div>
+                        </div>
+                      </label>
                     </div>
-                  </div>
-                </label>
-              </div>
+                  ) : bundleType === "RENEWAL" ? (
+                    <div className="p-4 border border-amber-500/30 bg-amber-500/5 mt-4 space-y-2">
+                      <label className="flex items-start gap-3 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={bundleKta}
+                          onChange={(e) => setBundleKta(e.target.checked)}
+                          className="mt-1 h-4 w-4 rounded-none border-amber-500/40 bg-[#141A24] text-[#FF4655] cursor-pointer accent-[#FF4655]"
+                        />
+                        <div className="text-xs font-mono text-white/80 leading-relaxed">
+                          <div className="flex items-center gap-2 font-bold text-amber-400 uppercase tracking-wide">
+                            <Sparkles className="w-4 h-4 text-amber-400" />
+                            <span>Sekalian Perpanjang KTA FESPATI Garut (+ Rp 80.000)</span>
+                          </div>
+                          <div className="text-white/60 text-[11px] mt-0.5">
+                            Masa aktif KTA Anda telah berakhir. Perpanjang sekarang agar status keanggotaan kembali aktif dan berhak masuk evaluasi nominasi SELEKCAB.
+                          </div>
+                        </div>
+                      </label>
+                    </div>
+                  ) : null}
+                </>
+              )}
 
               {/* Total Tagihan Bar */}
               <div className="p-5 flex flex-wrap justify-between items-center bg-[#FF4655]/10 border border-[#FF4655]/30 gap-2 mt-4">
@@ -407,8 +474,8 @@ export default function CheckoutReviewPage() {
                     // TOTAL TAGIHAN PEMBAYARAN
                   </div>
                   <div className="text-[11px] font-mono text-white/60">
-                    {bundleKta
-                      ? `Event: Rp ${order.totalPrice.toLocaleString("id-ID")} + KTA: Rp 80.000`
+                    {bundleKta && bundleType
+                      ? `Event: Rp ${order.totalPrice.toLocaleString("id-ID")} + KTA (${bundleType === "NEW" ? "Aktivasi Baru" : "Perpanjangan"}): Rp ${bundleFee.toLocaleString("id-ID")}`
                       : "Nominal resmi tagihan transaksi Anda"}
                   </div>
                 </div>
@@ -426,54 +493,68 @@ export default function CheckoutReviewPage() {
                 <CreditCard className="w-4 h-4" />
                 // METODE PEMBAYARAN RESMI
               </div>
+              {effectivePaymentMethod !== "HYBRID" && (
+                <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 uppercase">
+                  {effectivePaymentMethod === "PAYMENT_GATEWAY" ? "AUTOMATIC GATEWAY" : "MANUAL VERIFICATION"}
+                </span>
+              )}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() => setPaymentMode("DOKU")}
-                className={`p-4 border text-left transition-all ${
-                  paymentMode === "DOKU"
-                    ? "border-[#FF4655] bg-[#FF4655]/10 shadow-[0_0_15px_rgba(255,70,85,0.2)]"
-                    : "border-white/10 bg-white/[0.02] hover:border-white/20"
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 font-bold text-white text-xs font-mono uppercase">
-                    <QrCode className="w-4 h-4 text-[#FF4655]" />
-                    <span>DOKU Checkout (Instant)</span>
+            <div className={`grid gap-3 pt-1 ${effectivePaymentMethod === "HYBRID" ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"}`}>
+              {/* Opsi DOKU: Tampil jika PAYMENT_GATEWAY atau HYBRID */}
+              {(effectivePaymentMethod === "PAYMENT_GATEWAY" || effectivePaymentMethod === "HYBRID") && (
+                <button
+                  type="button"
+                  onClick={() => setPaymentMode("DOKU")}
+                  className={`p-4 border text-left transition-all ${
+                    paymentMode === "DOKU"
+                      ? "border-[#FF4655] bg-[#FF4655]/10 shadow-[0_0_15px_rgba(255,70,85,0.2)]"
+                      : "border-white/10 bg-white/[0.02] hover:border-white/20"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2 font-bold text-white text-xs font-mono uppercase">
+                      <QrCode className="w-4 h-4 text-[#FF4655]" />
+                      <span>DOKU Checkout (Instant)</span>
+                    </div>
+                    {paymentMode === "DOKU" && (
+                      <span className="w-2 h-2 rounded-full bg-[#FF4655] animate-ping" />
+                    )}
                   </div>
-                  {paymentMode === "DOKU" && (
-                    <span className="w-2 h-2 rounded-full bg-[#FF4655] animate-ping" />
-                  )}
-                </div>
-                <div className="text-[11px] font-mono text-white/60 mt-1">
-                  QRIS (GoPay, OVO, Dana) & Virtual Account (BCA, Mandiri, BRI, BNI). Verifikasi otomatis tanpa upload bukti.
-                </div>
-              </button>
+                  <div className="text-[11px] font-mono text-white/60 mt-1">
+                    QRIS (GoPay, OVO, Dana) & Virtual Account (BCA, Mandiri, BRI, BNI). Verifikasi otomatis seketika tanpa upload bukti.
+                  </div>
+                </button>
+              )}
 
-              <button
-                type="button"
-                onClick={() => setPaymentMode("MANUAL")}
-                className={`p-4 border text-left transition-all ${
-                  paymentMode === "MANUAL"
-                    ? "border-[#FF4655] bg-[#FF4655]/10 shadow-[0_0_15px_rgba(255,70,85,0.2)]"
-                    : "border-white/10 bg-white/[0.02] hover:border-white/20"
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 font-bold text-white text-xs font-mono uppercase">
-                    <CreditCard className="w-4 h-4 text-amber-400" />
-                    <span>Transfer Bank Manual</span>
+              {/* Opsi MANUAL: Tampil jika MANUAL atau HYBRID */}
+              {(effectivePaymentMethod === "MANUAL" || effectivePaymentMethod === "HYBRID") && (
+                <button
+                  type="button"
+                  onClick={() => setPaymentMode("MANUAL")}
+                  className={`p-4 border text-left transition-all ${
+                    paymentMode === "MANUAL"
+                      ? "border-[#FF4655] bg-[#FF4655]/10 shadow-[0_0_15px_rgba(255,70,85,0.2)]"
+                      : "border-white/10 bg-white/[0.02] hover:border-white/20"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2 font-bold text-white text-xs font-mono uppercase">
+                      <CreditCard className="w-4 h-4 text-amber-400" />
+                      <span>Transfer Bank Manual</span>
+                    </div>
+                    {paymentMode === "MANUAL" && (
+                      <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
+                    )}
                   </div>
-                </div>
-                <div className="text-[11px] font-mono text-white/60 mt-1">
-                  Transfer rekening manual ke panitia & wajib upload foto bukti transfer untuk validasi manual.
-                </div>
-              </button>
+                  <div className="text-[11px] font-mono text-white/60 mt-1">
+                    Transfer rekening manual ke panitia & wajib upload foto bukti transfer untuk validasi manual.
+                  </div>
+                </button>
+              )}
             </div>
 
-            {/* Info Rekening Jika Memilih MANUAL */}
+            {/* Info Rekening Hanya Jika Memilih MANUAL */}
             {paymentMode === "MANUAL" && (
               <div className="mt-4 pt-4 border-t border-white/10 space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">

@@ -30,6 +30,8 @@ export interface EventData {
  registrationLockMessage?: string; // Pesan saat pendaftaran dikunci
  spreadsheetId?: string; // ID Google Sheets untuk menyimpan data event ini
  categories: EventCategory[];
+ ktaRequirement?: "REQUIRED" | "HYBRID" | "NOT_REQUIRED";
+ paymentMethod?: "PAYMENT_GATEWAY" | "HYBRID" | "MANUAL";
  bankInfo?: {
   bank: string;
   accountName: string;
@@ -132,6 +134,8 @@ export const events: EventData[] = [
   apresiasiJuara:
    "Medali Eksklusif, Sertifikat Nasional, dan Uang Pembinaan Total Jutaan Rupiah!",
   allowMultipleCategories: true,
+  ktaRequirement: "NOT_REQUIRED",
+  paymentMethod: "MANUAL",
   spreadsheetId: "1IXJWpsUVXHJ0BOEfzyFypFzgXbssNgPBEpDVG23Gi_8",
   categories: [
    {
@@ -222,6 +226,8 @@ export const events: EventData[] = [
   wagUrl: "https://chat.whatsapp.com/JWxjbkPM4ffLbKysVsRUm7",
   allowMultipleCategories: false,
   requireKta: true,
+  ktaRequirement: "HYBRID",
+  paymentMethod: "PAYMENT_GATEWAY",
   ktaLabel: "No. KTA FESPATI Garut",
   isRegistrationLocked: false,
   categories: [
