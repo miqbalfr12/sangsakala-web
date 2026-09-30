@@ -30,34 +30,70 @@ function CheckoutSuccessContent() {
   const [dokuStatus, setDokuStatus] = useState<string>("WAITING_PAYMENT");
   const [checkingStatus, setCheckingStatus] = useState(false);
 
-  const invoiceParam = searchParams.get("invoice");
+  const invoiceParam = searchParams.get("invoice") || searchParams.get("inv");
+  const orderParam = searchParams.get("order");
+  const successParam = searchParams.get("success");
+
+  const checkPaymentStatus = (activeLookup: string) => {
+    if (!activeLookup) return;
+    setCheckingStatus(true);
+    const apiUrl =
+      process.env.NEXT_PUBLIC_SANGSAKALA_API_URL ||
+      process.env.NEXT_PUBLIC_API_URL ||
+      "https://api.sangsakala.com";
+
+    fetch(`${apiUrl}/payments/check-doku/${activeLookup}`)
+      .then((res) => res.json())
+      .then((json) => {
+        if (json.success && json.data) {
+          setDokuStatus(json.data.status);
+          if (json.data.status === "SUCCESS") {
+            toast.success("Pembayaran terverifikasi lunas!");
+          }
+        }
+      })
+      .catch(() => {})
+      .finally(() => setCheckingStatus(false));
+  };
 
   useEffect(() => {
     const data = localStorage.getItem("sangsakala_success_order");
-    if (!data) {
-      router.push("/events");
-      return;
-    }
-    const parsed = JSON.parse(data);
-    setOrder(parsed);
+    let parsed: any = data ? JSON.parse(data) : null;
 
-    const activeInvoice = invoiceParam || parsed.invoiceNumber;
-    if (activeInvoice) {
+    const activeLookup = invoiceParam || orderParam || parsed?.invoiceNumber || parsed?.orderId;
+
+    if (!parsed && orderParam) {
       const apiUrl =
         process.env.NEXT_PUBLIC_SANGSAKALA_API_URL ||
         process.env.NEXT_PUBLIC_API_URL ||
         "https://api.sangsakala.com";
 
-      fetch(`${apiUrl}/payments/check-doku/${activeInvoice}`)
+      fetch(`${apiUrl}/register/dashboard-data`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: orderParam }),
+      })
         .then((res) => res.json())
         .then((json) => {
           if (json.success && json.data) {
-            setDokuStatus(json.data.status);
+            setOrder(json.data);
+            if (json.data.statusTagihan === "LUNAS") {
+              setDokuStatus("SUCCESS");
+            }
           }
         })
         .catch(() => {});
+    } else if (parsed) {
+      setOrder(parsed);
+    } else {
+      router.push("/events");
+      return;
     }
-  }, [router, invoiceParam]);
+
+    if (activeLookup) {
+      checkPaymentStatus(activeLookup);
+    }
+  }, [router, invoiceParam, orderParam]);
 
   if (!order) {
     return (
@@ -269,14 +305,36 @@ Berikut saya lampirkan bukti transfernya. Terima kasih!`;
             </a>
           ) : (
             <a
-              href={`${order.eventSlug ? `https://${order.eventSlug}.sangsakala.com` : 'http://localhost:3000'}/dashboard?${order.registrationType === "Individu" && order.participants?.length > 0 ? 'peserta=' + order.participants[0].uniqueId : 'kolektif=' + order.orderId}`}
+              href={`${order.eventSlug ? `https://${order.eventSlug}.sangsakala.com` : 'http://localhost:3000'}/dashboard?${order.registrationType === "Individu" && order.participants?.length > 0 ? 'peserta=' + (order.participants[0].uniqueId || order.participants[0]['ID Peserta']) : 'kolektif=' + (order.orderId || orderParam)}}`}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full py-4 font-heading uppercase tracking-widest text-xs sm:text-sm font-bold text-white bg-[#FF4655] hover:bg-[#FF5E6D] shadow-[0_0_25px_rgba(255,70,85,0.3)] transition-all clip-chamfer-btn flex items-center justify-center gap-2"
             >
-              <UploadCloud className="w-4 h-4" />
-              UPLOAD BUKTI PEMBAYARAN
+              {order.paymentMode === "MANUAL" ? (
+                <>
+                  <UploadCloud className="w-4 h-4" />
+                  UPLOAD BUKTI PEMBAYARAN
+                </>
+              ) : (
+                <>
+                  <ChevronRight className="w-4 h-4" />
+                  BUKA DASHBOARD {order.registrationType === "Kolektif" ? "KONTINGEN" : "PESERTA"}
+                </>
+              )}
             </a>
+          )}
+
+          {/* Tombol Re-check status manual jika masih belum lunas */}
+          {dokuStatus !== "SUCCESS" && (
+            <button
+              type="button"
+              onClick={() => checkPaymentStatus(invoiceParam || orderParam || order?.invoiceNumber || order?.orderId)}
+              disabled={checkingStatus}
+              className="w-full py-3 border border-white/10 bg-white/5 hover:bg-white/10 text-white/70 hover:text-white font-mono text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all clip-chamfer-btn cursor-pointer"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${checkingStatus ? "animate-spin text-[#FF4655]" : ""}`} />
+              {checkingStatus ? "MEMERIKSA STATUS GATEWAY..." : "CEK ULANG STATUS PEMBAYARAN"}
+            </button>
           )}
 
           <a
