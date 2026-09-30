@@ -60,10 +60,19 @@ export async function submitToGoogleSheets(data: any) {
      if (category) secureTotalPrice += category.price;
     });
    });
-   if (data.bundleKta) {
-    const ktaPrice = data.bundleType === "RENEWAL" ? 80000 : 125000;
-    secureTotalPrice += ktaPrice;
+   let ktaBundlesTotal = 0;
+   if (Array.isArray(data.participants)) {
+    data.participants.forEach((p: any) => {
+     if (p.bundleKta) {
+      const fee = p.bundleType === "RENEWAL" ? 80000 : 125000;
+      ktaBundlesTotal += fee;
+     }
+    });
    }
+   if (ktaBundlesTotal === 0 && data.bundleKta) {
+    ktaBundlesTotal = data.bundleType === "RENEWAL" ? 80000 : 125000;
+   }
+   secureTotalPrice += ktaBundlesTotal;
    data.totalPrice = secureTotalPrice; // Override malicious client data
   }
  }
@@ -121,12 +130,26 @@ export async function submitToGoogleSheets(data: any) {
     }
     const kats = Array.isArray(p.categoryIds) ? p.categoryIds.join(", ") : (p.categoryIds || "-");
     waMessage += `> Kategori : ${kats}\n`;
+    if (p.bundleKta) {
+     const ktaAction = p.bundleType === "RENEWAL" ? "Perpanjangan KTA (+ Rp 80.000)" : "Buat KTA Baru (+ Rp 125.000)";
+     waMessage += `> Layanan KTA: ${ktaAction}\n`;
+    }
     if (index < data.participants.length - 1) {
      waMessage += `\n`;
     }
    });
 
-   if (data.bundleKta) {
+   const bundledParticipants = Array.isArray(data.participants)
+    ? data.participants.filter((p: any) => p.bundleKta)
+    : [];
+
+   if (bundledParticipants.length > 0) {
+    waMessage += `\n*LAYANAN TAMBAHAN (KTA FESPATI GARUT):*\n`;
+    bundledParticipants.forEach((bp: any) => {
+     const action = bp.bundleType === "RENEWAL" ? "Perpanjang (+ Rp 80.000)" : "Buat Baru (+ Rp 125.000)";
+     waMessage += `> ${bp.name}: ${action}\n`;
+    });
+   } else if (data.bundleKta) {
     const bundleLabel = data.bundleType === "RENEWAL"
      ? "Perpanjangan KTA FESPATI Garut (+ Rp 80.000)"
      : "Pembuatan KTA Baru FESPATI Garut (+ Rp 125.000)";
@@ -210,12 +233,22 @@ export async function submitToGoogleSheets(data: any) {
      }
      const kats = Array.isArray(p.categoryIds) ? p.categoryIds.join(", ") : (p.categoryIds || "-");
      adminMessage += `> Kategori : ${kats}\n`;
+     if (p.bundleKta) {
+      const ktaAction = p.bundleType === "RENEWAL" ? "Perpanjangan KTA (+ Rp 80.000)" : "Buat KTA Baru (+ Rp 125.000)";
+      adminMessage += `> Layanan KTA: ${ktaAction}\n`;
+     }
      if (index < data.participants.length - 1) {
       adminMessage += `\n`;
      }
     });
 
-    if (data.bundleKta) {
+    if (bundledParticipants.length > 0) {
+     adminMessage += `\n*LAYANAN TAMBAHAN (KTA FESPATI GARUT):*\n`;
+     bundledParticipants.forEach((bp: any) => {
+      const action = bp.bundleType === "RENEWAL" ? "Perpanjang (+ Rp 80.000)" : "Buat Baru (+ Rp 125.000)";
+      adminMessage += `> ${bp.name}: ${action}\n`;
+     });
+    } else if (data.bundleKta) {
      const bundleLabel = data.bundleType === "RENEWAL"
       ? "Perpanjangan KTA FESPATI Garut (+ Rp 80.000)"
       : "Pembuatan KTA Baru FESPATI Garut (+ Rp 125.000)";
@@ -245,26 +278,31 @@ export async function submitToGoogleSheets(data: any) {
 
    // 4. Notifikasi ke WAG Pengurus KTA jika ada Bundling KTA
    const wagKtaNotification = process.env.WAG_KTA_NOTIFICATION || "120363428855563202@g.us";
-   if (data.bundleKta && wagKtaNotification) {
-    const ktaActionText = data.bundleType === "RENEWAL"
-     ? "Perpanjangan Masa Aktif KTA (+ Rp 80.000)"
-     : "Pembuatan KTA Baru (+ Rp 125.000)";
+   const ktaItems = bundledParticipants.length > 0
+    ? bundledParticipants
+    : (data.bundleKta ? [{
+       name: data.koordinatorName || data.participants[0]?.name,
+       noKta: data.participants[0]?.noKta,
+       bundleType: data.bundleType,
+      }] : []);
 
+   if (ktaItems.length > 0 && wagKtaNotification) {
     let ktaMsg = `📋 *PENDAFTARAN BUNDLING KTA FESPATI GARUT* 📋\n\n`;
-    ktaMsg += `Ada pendaftar event yang menyertakan pengajuan *${ktaActionText}*:\n\n`;
+    ktaMsg += `Ada pendaftar event yang menyertakan pengajuan KTA (${ktaItems.length} atlet):\n\n`;
     ktaMsg += `Event: *${data.eventName}*\n`;
     ktaMsg += `Order ID: ${data.orderId}\n`;
-    ktaMsg += `Nama: *${data.koordinatorName || data.participants[0]?.name}*\n`;
-    const noKtaVal = data.participants[0]?.noKta?.trim();
-    if (noKtaVal && noKtaVal !== "-" && noKtaVal.toLowerCase() !== "none") {
-     ktaMsg += `No. KTA: ${noKtaVal}\n`;
-    } else {
-     ktaMsg += `No. KTA: (Pengajuan Baru)\n`;
-    }
+    ktaMsg += `Penanggung Jawab: *${data.koordinatorName || data.participants[0]?.name}*\n`;
     ktaMsg += `WhatsApp: ${data.whatsapp}\n`;
     ktaMsg += `Klub/Utusan: ${data.klub}\n`;
-    ktaMsg += `Wilayah: ${data.kabupatenKota}, ${data.provinsi}\n`;
-    ktaMsg += `Total Tagihan (Event + KTA): *Rp ${data.totalPrice.toLocaleString("id-ID")}*\n\n`;
+    ktaMsg += `Wilayah: ${data.kabupatenKota}, ${data.provinsi}\n\n`;
+    ktaMsg += `*DAFTAR PENGAJUAN KTA:*\n`;
+    ktaItems.forEach((item: any, idx: number) => {
+     const action = item.bundleType === "RENEWAL" ? "Perpanjangan (+ Rp 80.000)" : "Buat Baru (+ Rp 125.000)";
+     const cleanKta = item.noKta?.trim();
+     const ktaInfo = cleanKta && cleanKta !== "-" && cleanKta.toLowerCase() !== "none" ? `No. KTA: ${cleanKta}` : "(Pengajuan Baru)";
+     ktaMsg += `${idx + 1}. *${item.name}* [${ktaInfo}]\n   > Layanan: ${action}\n`;
+    });
+    ktaMsg += `\nTotal Tagihan (Event + KTA): *Rp ${data.totalPrice.toLocaleString("id-ID")}*\n`;
     ktaMsg += `Status: *Menunggu Pembayaran*\n`;
     ktaMsg += `_Sistem Notifikasi Otomatis Sangsakala_`;
 

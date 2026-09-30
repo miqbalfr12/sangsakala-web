@@ -32,8 +32,15 @@ export default function CheckoutReviewPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [agreed, setAgreed] = useState(false);
   const [copiedBank, setCopiedBank] = useState(false);
-  const [bundleKta, setBundleKta] = useState(false);
+  const [selectedKtaBundles, setSelectedKtaBundles] = useState<Record<number, boolean>>({});
   const [paymentMode, setPaymentMode] = useState<"DOKU" | "MANUAL">("DOKU");
+
+  const toggleKtaBundle = (idx: number) => {
+    setSelectedKtaBundles((prev) => ({
+      ...prev,
+      [idx]: !prev[idx],
+    }));
+  };
 
   useEffect(() => {
     const data = localStorage.getItem("sangsakala_pending_order");
@@ -82,20 +89,22 @@ export default function CheckoutReviewPage() {
   };
 
   const participants = order?.participants || [];
-  const hasExpiredKta = participants.some((p: any) => p.ktaStatus === "BERAKHIR");
-  const hasActiveKta = participants.some((p: any) => p.ktaStatus === "AKTIF");
-  const isNonKta = !hasActiveKta && !hasExpiredKta;
-
-  const bundleType: "RENEWAL" | "NEW" | null = hasExpiredKta
-    ? "RENEWAL"
-    : isNonKta
-    ? "NEW"
-    : null;
-
-  const bundleFee = bundleType === "RENEWAL" ? 80000 : bundleType === "NEW" ? 125000 : 0;
-  const finalPrice = order ? order.totalPrice + (bundleKta && bundleType ? bundleFee : 0) : 0;
   const isKtaEvent = event.requireKta || event.ktaRequirement === "HYBRID" || event.ktaRequirement === "REQUIRED";
   const effectivePaymentMethod = event.paymentMethod || "HYBRID";
+
+  // Hitung total biaya KTA berdasarkan pilihan per peserta
+  let totalKtaFee = 0;
+  let totalBundleCount = 0;
+  participants.forEach((p: any, idx: number) => {
+    if (selectedKtaBundles[idx]) {
+      const pStatus = p.ktaStatus || "NON_KTA";
+      const fee = pStatus === "BERAKHIR" ? 80000 : 125000;
+      totalKtaFee += fee;
+      totalBundleCount += 1;
+    }
+  });
+
+  const finalPrice = (order?.totalPrice || 0) + totalKtaFee;
 
   const handleSubmit = async () => {
     if (!agreed) return;
@@ -103,12 +112,21 @@ export default function CheckoutReviewPage() {
 
     const orderId = `ORD-${Date.now()}`;
     const updatedParticipants =
-      order.participants?.map((p: any) => ({
-        ...p,
-        uniqueId:
-          p.uniqueId ||
-          `P-${Math.random().toString(36).substring(2, 8).toUpperCase()}`,
-      })) || [];
+      order.participants?.map((p: any, idx: number) => {
+        const isBundled = !!selectedKtaBundles[idx];
+        const pStatus = p.ktaStatus || "NON_KTA";
+        const bType = isBundled ? (pStatus === "BERAKHIR" ? "RENEWAL" : "NEW") : null;
+        const bFee = isBundled ? (bType === "RENEWAL" ? 80000 : 125000) : 0;
+        return {
+          ...p,
+          uniqueId:
+            p.uniqueId ||
+            `P-${Math.random().toString(36).substring(2, 8).toUpperCase()}`,
+          bundleKta: isBundled,
+          bundleType: bType,
+          bundleFee: bFee,
+        };
+      }) || [];
 
     // Kirim data ke API via Server Action
     const response = await submitToGoogleSheets({
@@ -128,9 +146,8 @@ export default function CheckoutReviewPage() {
       eventSlug: event.slug,
       spreadsheetId: order.spreadsheetId,
       contacts: event.contacts,
-      bundleKta,
-      bundleType: bundleKta ? bundleType : undefined,
-      bundleFee: bundleKta ? bundleFee : 0,
+      totalKtaFee,
+      totalBundleCount,
     });
 
     if (response && response.success === false) {
@@ -149,17 +166,32 @@ export default function CheckoutReviewPage() {
 
     if (paymentMode === "DOKU") {
       try {
-        const checkoutEndpoint = bundleKta
+        const hasAnyKtaBundle = totalBundleCount > 0;
+        const checkoutEndpoint = hasAnyKtaBundle
           ? `${apiUrl}/payments/bundle-checkout`
           : `${apiUrl}/payments/checkout`;
 
-        const checkoutPayload = bundleKta
+        const checkoutPayload = hasAnyKtaBundle
           ? {
               orderId,
-              bundleType,
-              ktaMemberId: updatedParticipants[0]?.id || updatedParticipants[0]?.noKta,
+              bundleItems: updatedParticipants
+                .filter((p: any) => p.bundleKta)
+                .map((p: any) => ({
+                  uniqueId: p.uniqueId,
+                  name: p.name,
+                  noKta: p.noKta,
+                  bundleType: p.bundleType,
+                  bundleFee: p.bundleFee,
+                  whatsapp: p.whatsapp || order.whatsapp,
+                  email: p.email || order.email,
+                  klub: p.klub || order.klub,
+                  provinsi: p.provinsi || order.provinsi,
+                  kabupatenKota: p.kabupatenKota || order.kabupatenKota,
+                  asalSekolah: p.asalSekolah,
+                  nisn: p.nisn,
+                })),
               eventAmount: order.totalPrice,
-              bundleFee,
+              totalBundleFee: totalKtaFee,
               callbackUrlResult: window.location.origin + `/checkout/success?order=${orderId}`,
             }
           : {
@@ -209,7 +241,8 @@ export default function CheckoutReviewPage() {
         paymentMode,
         dokuPaymentUrl,
         invoiceNumber,
-        bundleKta,
+        totalKtaFee,
+        totalBundleCount,
       })
     );
 
@@ -358,114 +391,135 @@ export default function CheckoutReviewPage() {
                 {order.participants?.map((p: any, i: number) => {
                   const displayName =
                     order.registrationType === "Individu" ? order.koordinatorName : p.name;
-                  return p.categoryIds?.map((catId: string, catIdx: number) => {
-                    const cat = event.categories.find((c) => c.id === catId);
-                    return (
-                      <div
-                        key={`${i}-${catIdx}`}
-                        className="py-3.5 flex flex-col sm:flex-row sm:justify-between sm:items-center text-sm gap-2 sm:gap-4 border-b border-white/5 last:border-b-0"
-                      >
-                        <div className="flex-1 min-w-0">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="font-bold text-white break-words text-sm sm:text-base">
-                              {displayName || "-"}
-                            </span>
-                            {p.asalSekolah && (
-                              <span className="text-xs font-mono text-white/60">
-                                ({p.asalSekolah})
-                              </span>
-                            )}
-                            {p.noKta && p.noKta !== "-" && (
-                              <span className="text-[10px] font-mono bg-[#FF4655]/20 text-[#FF4655] px-1.5 py-0.5 border border-[#FF4655]/30 shrink-0">
-                                KTA: {p.noKta}
-                              </span>
-                            )}
-                            {p.selekcabStatus === "SELEKCAB" ? (
-                              <span className="text-[10px] font-mono bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 border border-emerald-500/40 shrink-0 font-bold">
-                                SELEKCAB & SCORING
-                              </span>
-                            ) : p.ktaStatus === "BERAKHIR" ? (
-                              <span className="text-[10px] font-mono bg-amber-500/20 text-amber-300 px-1.5 py-0.5 border border-amber-500/40 shrink-0">
-                                SCORING (KTA TIDAK AKTIF)
-                              </span>
-                            ) : (
-                              <span className="text-[10px] font-mono bg-white/10 text-white/60 px-1.5 py-0.5 border border-white/15 shrink-0">
-                                SCORING DAY
-                              </span>
-                            )}
+                  const pKtaStatus = p.ktaStatus || "NON_KTA";
+                  const pBundleType: "RENEWAL" | "NEW" | null =
+                    pKtaStatus === "BERAKHIR" ? "RENEWAL" : pKtaStatus === "AKTIF" ? null : "NEW";
+                  const isBundled = !!selectedKtaBundles[i];
+
+                  return (
+                    <div key={i} className="py-4 space-y-3">
+                      {p.categoryIds?.map((catId: string, catIdx: number) => {
+                        const cat = event.categories.find((c) => c.id === catId);
+                        return (
+                          <div
+                            key={`${i}-${catIdx}`}
+                            className="flex flex-col sm:flex-row sm:justify-between sm:items-center text-sm gap-2 sm:gap-4"
+                          >
+                            <div className="flex-1 min-w-0">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="font-bold text-white break-words text-sm sm:text-base">
+                                  {displayName || "-"}
+                                </span>
+                                {p.asalSekolah && (
+                                  <span className="text-xs font-mono text-white/60">
+                                    ({p.asalSekolah})
+                                  </span>
+                                )}
+                                {p.noKta && p.noKta !== "-" && (
+                                  <span className="text-[10px] font-mono bg-[#FF4655]/20 text-[#FF4655] px-1.5 py-0.5 border border-[#FF4655]/30 shrink-0">
+                                    KTA: {p.noKta}
+                                  </span>
+                                )}
+                                {p.selekcabStatus === "SELEKCAB" ? (
+                                  <span className="text-[10px] font-mono bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 border border-emerald-500/40 shrink-0 font-bold">
+                                    SELEKCAB & SCORING
+                                  </span>
+                                ) : p.ktaStatus === "BERAKHIR" ? (
+                                  <span className="text-[10px] font-mono bg-amber-500/20 text-amber-300 px-1.5 py-0.5 border border-amber-500/40 shrink-0">
+                                    SCORING (KTA TIDAK AKTIF)
+                                  </span>
+                                ) : (
+                                  <span className="text-[10px] font-mono bg-white/10 text-white/60 px-1.5 py-0.5 border border-white/15 shrink-0">
+                                    SCORING DAY
+                                  </span>
+                                )}
+                              </div>
+                              <div className="text-xs font-mono text-white/50 mt-1">
+                                {cat?.name || "-"}
+                              </div>
+                            </div>
+                            <div className="font-mono font-bold text-white text-sm sm:text-base shrink-0 self-start sm:self-center whitespace-nowrap flex items-center justify-between sm:justify-end w-full sm:w-auto pt-1 sm:pt-0 border-t border-white/5 sm:border-t-0">
+                              <span className="text-xs font-mono text-white/40 sm:hidden">Biaya:</span>
+                              <span className="text-[#ECE8E1]">Rp {cat?.price.toLocaleString("id-ID") || 0}</span>
+                            </div>
                           </div>
-                          <div className="text-xs font-mono text-white/50 mt-1">
-                            {cat?.name || "-"}
-                          </div>
+                        );
+                      })}
+
+                      {/* Opsi Bundling KTA Per Peserta (Khusus turnamen dengan ktaRequirement HYBRID / REQUIRED) */}
+                      {isKtaEvent && (
+                        <div className="pt-1">
+                          {pKtaStatus === "AKTIF" ? (
+                            <div className="p-2.5 border border-emerald-500/30 bg-emerald-500/5 flex items-center gap-2.5 text-xs font-mono">
+                              <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                              <span className="text-emerald-400 font-bold">KTA FESPATI Garut Terverifikasi Aktif</span>
+                              <span className="text-white/50 text-[11px]">— Lolos syarat nominasi SELEKCAB & Scoring Day.</span>
+                            </div>
+                          ) : pBundleType === "NEW" ? (
+                            <div className={`p-3 border transition-all ${
+                              isBundled
+                                ? "border-[#FF4655] bg-[#FF4655]/10 shadow-[0_0_12px_rgba(255,70,85,0.15)]"
+                                : "border-white/10 bg-white/[0.02] hover:border-white/20"
+                            }`}>
+                              <label className="flex items-start gap-3 cursor-pointer">
+                                <input
+                                  type="checkbox"
+                                  checked={isBundled}
+                                  onChange={() => toggleKtaBundle(i)}
+                                  className="mt-0.5 h-4 w-4 rounded-none border-[#FF4655]/40 bg-[#141A24] text-[#FF4655] cursor-pointer accent-[#FF4655]"
+                                />
+                                <div className="flex-1 min-w-0 text-xs font-mono">
+                                  <div className="flex flex-wrap items-center justify-between gap-1">
+                                    <div className="flex items-center gap-1.5 font-bold text-[#FF4655] uppercase tracking-wide">
+                                      <Sparkles className="w-3.5 h-3.5 text-[#FF4655] shrink-0" />
+                                      <span>Sekalian Buat KTA Baru FESPATI Garut (+ Rp 125.000)</span>
+                                    </div>
+                                    <span className="text-[11px] text-white/50 font-bold">
+                                      {displayName}
+                                    </span>
+                                  </div>
+                                  <p className="text-white/60 text-[11px] mt-0.5 leading-relaxed">
+                                    Daftarkan atlet ini sebagai anggota resmi FESPATI Garut untuk masuk evaluasi nominasi seleksi cabang (SELEKCAB).
+                                  </p>
+                                </div>
+                              </label>
+                            </div>
+                          ) : pBundleType === "RENEWAL" ? (
+                            <div className={`p-3 border transition-all ${
+                              isBundled
+                                ? "border-amber-500 bg-amber-500/10 shadow-[0_0_12px_rgba(245,158,11,0.15)]"
+                                : "border-white/10 bg-white/[0.02] hover:border-white/20"
+                            }`}>
+                              <label className="flex items-start gap-3 cursor-pointer">
+                                <input
+                                  type="checkbox"
+                                  checked={isBundled}
+                                  onChange={() => toggleKtaBundle(i)}
+                                  className="mt-0.5 h-4 w-4 rounded-none border-amber-500/40 bg-[#141A24] text-[#FF4655] cursor-pointer accent-[#FF4655]"
+                                />
+                                <div className="flex-1 min-w-0 text-xs font-mono">
+                                  <div className="flex flex-wrap items-center justify-between gap-1">
+                                    <div className="flex items-center gap-1.5 font-bold text-amber-400 uppercase tracking-wide">
+                                      <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                                      <span>Sekalian Perpanjang KTA FESPATI Garut (+ Rp 80.000)</span>
+                                    </div>
+                                    <span className="text-[11px] text-white/50 font-bold">
+                                      {displayName} ({p.noKta})
+                                    </span>
+                                  </div>
+                                  <p className="text-white/60 text-[11px] mt-0.5 leading-relaxed">
+                                    Masa aktif KTA telah berakhir. Perpanjang sekarang agar atlet ini kembali berhak masuk evaluasi nominasi SELEKCAB.
+                                  </p>
+                                </div>
+                              </label>
+                            </div>
+                          ) : null}
                         </div>
-                        <div className="font-mono font-bold text-white text-sm sm:text-base shrink-0 self-start sm:self-center whitespace-nowrap flex items-center justify-between sm:justify-end w-full sm:w-auto pt-1 sm:pt-0 border-t border-white/5 sm:border-t-0">
-                          <span className="text-xs font-mono text-white/40 sm:hidden">Biaya:</span>
-                          <span className="text-[#ECE8E1]">Rp {cat?.price.toLocaleString("id-ID") || 0}</span>
-                        </div>
-                      </div>
-                    );
-                  });
+                      )}
+                    </div>
+                  );
                 })}
               </div>
-
-              {/* Opsi Bundling KTA FESPATI Garut (Hanya jika event ktaRequirement HYBRID/REQUIRED) */}
-              {isKtaEvent && (
-                <>
-                  {hasActiveKta && !hasExpiredKta ? (
-                    <div className="p-4 border border-emerald-500/30 bg-emerald-500/5 mt-4 flex items-center gap-3">
-                      <Check className="w-5 h-5 text-emerald-400 shrink-0" />
-                      <div className="text-xs font-mono text-white/80">
-                        <div className="font-bold text-emerald-400 uppercase tracking-wide">
-                          KTA FESPATI Garut Terverifikasi Aktif
-                        </div>
-                        <div className="text-white/60 text-[11px] mt-0.5">
-                          Anda terdaftar dan memenuhi kualifikasi nominasi SELEKCAB & Scoring Day. Tidak diperlukan biaya KTA tambahan.
-                        </div>
-                      </div>
-                    </div>
-                  ) : bundleType === "NEW" ? (
-                    <div className="p-4 border border-[#FF4655]/30 bg-[#FF4655]/5 mt-4 space-y-2">
-                      <label className="flex items-start gap-3 cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={bundleKta}
-                          onChange={(e) => setBundleKta(e.target.checked)}
-                          className="mt-1 h-4 w-4 rounded-none border-[#FF4655]/40 bg-[#141A24] text-[#FF4655] cursor-pointer accent-[#FF4655]"
-                        />
-                        <div className="text-xs font-mono text-white/80 leading-relaxed">
-                          <div className="flex items-center gap-2 font-bold text-[#FF4655] uppercase tracking-wide">
-                            <Sparkles className="w-4 h-4 text-[#FF4655]" />
-                            <span>Sekalian Buat KTA Baru FESPATI Garut (+ Rp 125.000)</span>
-                          </div>
-                          <div className="text-white/60 text-[11px] mt-0.5">
-                            Daftar menjadi anggota resmi FESPATI Garut. Nomor KTA baru akan diterbitkan dan Anda berhak masuk evaluasi nominasi seleksi cabang (SELEKCAB).
-                          </div>
-                        </div>
-                      </label>
-                    </div>
-                  ) : bundleType === "RENEWAL" ? (
-                    <div className="p-4 border border-amber-500/30 bg-amber-500/5 mt-4 space-y-2">
-                      <label className="flex items-start gap-3 cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={bundleKta}
-                          onChange={(e) => setBundleKta(e.target.checked)}
-                          className="mt-1 h-4 w-4 rounded-none border-amber-500/40 bg-[#141A24] text-[#FF4655] cursor-pointer accent-[#FF4655]"
-                        />
-                        <div className="text-xs font-mono text-white/80 leading-relaxed">
-                          <div className="flex items-center gap-2 font-bold text-amber-400 uppercase tracking-wide">
-                            <Sparkles className="w-4 h-4 text-amber-400" />
-                            <span>Sekalian Perpanjang KTA FESPATI Garut (+ Rp 80.000)</span>
-                          </div>
-                          <div className="text-white/60 text-[11px] mt-0.5">
-                            Masa aktif KTA Anda telah berakhir. Perpanjang sekarang agar status keanggotaan kembali aktif dan berhak masuk evaluasi nominasi SELEKCAB.
-                          </div>
-                        </div>
-                      </label>
-                    </div>
-                  ) : null}
-                </>
-              )}
 
               {/* Total Tagihan Bar */}
               <div className="p-5 flex flex-wrap justify-between items-center bg-[#FF4655]/10 border border-[#FF4655]/30 gap-2 mt-4">
@@ -474,8 +528,8 @@ export default function CheckoutReviewPage() {
                     // TOTAL TAGIHAN PEMBAYARAN
                   </div>
                   <div className="text-[11px] font-mono text-white/60">
-                    {bundleKta && bundleType
-                      ? `Event: Rp ${order.totalPrice.toLocaleString("id-ID")} + KTA (${bundleType === "NEW" ? "Aktivasi Baru" : "Perpanjangan"}): Rp ${bundleFee.toLocaleString("id-ID")}`
+                    {totalBundleCount > 0
+                      ? `Event: Rp ${order.totalPrice.toLocaleString("id-ID")} + Bundling KTA (${totalBundleCount} Peserta): Rp ${totalKtaFee.toLocaleString("id-ID")}`
                       : "Nominal resmi tagihan transaksi Anda"}
                   </div>
                 </div>
