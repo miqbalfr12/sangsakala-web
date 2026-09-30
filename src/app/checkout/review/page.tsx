@@ -6,6 +6,8 @@ import Link from "next/link";
 import { events } from "@/lib/data";
 import { submitToGoogleSheets } from "@/app/actions/submitOrder";
 import { toast } from "sonner";
+import Script from "next/script";
+import { DOKU_JOKUL_SCRIPT_URL, openDokuCheckout } from "@/lib/doku-popup";
 import { TacticalOutline } from "@/components/tactical/TacticalOutline";
 import { 
   ChevronRight, 
@@ -19,7 +21,9 @@ import {
   Phone, 
   Mail,
   Copy,
-  Check
+  Check,
+  QrCode,
+  Sparkles
 } from "lucide-react";
 
 export default function CheckoutReviewPage() {
@@ -28,6 +32,8 @@ export default function CheckoutReviewPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [agreed, setAgreed] = useState(false);
   const [copiedBank, setCopiedBank] = useState(false);
+  const [bundleKta, setBundleKta] = useState(false);
+  const [paymentMode, setPaymentMode] = useState<"DOKU" | "MANUAL">("DOKU");
 
   useEffect(() => {
     const data = localStorage.getItem("sangsakala_pending_order");
@@ -35,7 +41,13 @@ export default function CheckoutReviewPage() {
       router.push("/events");
       return;
     }
-    setOrder(JSON.parse(data));
+    const parsed = JSON.parse(data);
+    setOrder(parsed);
+
+    // Default payment mode: jika event selekcab -> DOKU Checkout
+    if (parsed.eventId === "scoring-day-selekcab-garut-2026") {
+      setPaymentMode("DOKU");
+    }
   }, [router]);
 
   if (!order) {
@@ -64,6 +76,9 @@ export default function CheckoutReviewPage() {
     setTimeout(() => setCopiedBank(false), 2000);
   };
 
+  const renewalFee = 80000;
+  const finalPrice = order ? order.totalPrice + (bundleKta ? renewalFee : 0) : 0;
+
   const handleSubmit = async () => {
     if (!agreed) return;
     setIsSubmitting(true);
@@ -77,7 +92,7 @@ export default function CheckoutReviewPage() {
           `P-${Math.random().toString(36).substring(2, 8).toUpperCase()}`,
       })) || [];
 
-    // Kirim data ke API Google Sheets via Server Action
+    // Kirim data ke API via Server Action
     const response = await submitToGoogleSheets({
       type: "registration",
       orderId: orderId,
@@ -90,7 +105,7 @@ export default function CheckoutReviewPage() {
       categoryIds: order.categoryIds,
       whatsapp: order.whatsapp,
       participants: updatedParticipants,
-      totalPrice: order.totalPrice,
+      totalPrice: finalPrice,
       eventName: event.title,
       eventSlug: event.slug,
       spreadsheetId: order.spreadsheetId,
@@ -101,6 +116,53 @@ export default function CheckoutReviewPage() {
       toast.error(response.message || "Terjadi kesalahan saat memproses pendaftaran.");
       setIsSubmitting(false);
       return;
+    }
+
+    const apiUrl =
+      process.env.NEXT_PUBLIC_SANGSAKALA_API_URL ||
+      process.env.NEXT_PUBLIC_API_URL ||
+      "https://api.sangsakala.com";
+
+    let dokuPaymentUrl = "";
+    let invoiceNumber = "";
+
+    if (paymentMode === "DOKU") {
+      try {
+        const checkoutEndpoint = bundleKta
+          ? `${apiUrl}/payments/bundle-checkout`
+          : `${apiUrl}/payments/checkout`;
+
+        const checkoutPayload = bundleKta
+          ? {
+              orderId,
+              ktaMemberId: updatedParticipants[0]?.id || updatedParticipants[0]?.noKta || "member-auto",
+              eventAmount: order.totalPrice,
+              callbackUrlResult: window.location.origin + `/checkout/success?order=${orderId}`,
+            }
+          : {
+              orderId,
+              amount: finalPrice,
+              callbackUrlResult: window.location.origin + `/checkout/success?order=${orderId}`,
+            };
+
+        const res = await fetch(checkoutEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(checkoutPayload),
+        });
+
+        const json = await res.json();
+        if (json.success && json.paymentUrl) {
+          dokuPaymentUrl = json.paymentUrl;
+          invoiceNumber = json.invoiceNumber;
+          // Buka popup DOKU modal langsung di atas layar
+          openDokuCheckout(json.paymentUrl);
+        } else {
+          console.warn("DOKU session created with message:", json);
+        }
+      } catch (dokuErr) {
+        console.error("Gagal inisialisasi DOKU Checkout:", dokuErr);
+      }
     }
 
     // Simpan data untuk halaman sukses
@@ -114,6 +176,11 @@ export default function CheckoutReviewPage() {
         contacts: event.contacts,
         eventName: event.title,
         eventSlug: event.slug,
+        totalPrice: finalPrice,
+        paymentMode,
+        dokuPaymentUrl,
+        invoiceNumber,
+        bundleKta,
       })
     );
 
@@ -121,11 +188,14 @@ export default function CheckoutReviewPage() {
     localStorage.removeItem("sangsakala_pending_order");
 
     // Arahkan ke Halaman Sukses
-    router.push("/checkout/success");
+    router.push(`/checkout/success?order=${orderId}${invoiceNumber ? `&invoice=${invoiceNumber}` : ""}`);
   };
 
   return (
     <div className="min-h-screen bg-[#080B10] text-[#ECE8E1] relative overflow-hidden select-none pb-24">
+      {/* Script DOKU Jokul Checkout Modal Popup */}
+      <Script src={DOKU_JOKUL_SCRIPT_URL} strategy="afterInteractive" />
+
       {/* Background Grid & Watermark */}
       <div className="absolute inset-0 tactical-grid opacity-30 pointer-events-none" />
       <div className="absolute right-6 top-20 hidden lg:block text-right pointer-events-none">
@@ -309,56 +379,132 @@ export default function CheckoutReviewPage() {
                 })}
               </div>
 
+              {/* Opsi Bundling Perpanjangan KTA FESPATI Garut */}
+              <div className="p-4 border border-amber-500/30 bg-amber-500/5 mt-4 space-y-2">
+                <label className="flex items-start gap-3 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={bundleKta}
+                    onChange={(e) => setBundleKta(e.target.checked)}
+                    className="mt-1 h-4 w-4 rounded-none border-amber-500/40 bg-[#141A24] text-[#FF4655] cursor-pointer accent-[#FF4655]"
+                  />
+                  <div className="text-xs font-mono text-white/80 leading-relaxed">
+                    <div className="flex items-center gap-2 font-bold text-amber-400 uppercase tracking-wide">
+                      <Sparkles className="w-4 h-4 text-amber-400" />
+                      <span>Sekalian Perpanjang KTA FESPATI Garut (+ Rp 80.000)</span>
+                    </div>
+                    <div className="text-white/60 text-[11px] mt-0.5">
+                      Status keanggotaan Anda akan otomatis diajukan ke Pengurus Pusat FESPATI oleh Pengurus Garut setelah pembayaran selesai.
+                    </div>
+                  </div>
+                </label>
+              </div>
+
               {/* Total Tagihan Bar */}
               <div className="p-5 flex flex-wrap justify-between items-center bg-[#FF4655]/10 border border-[#FF4655]/30 gap-2 mt-4">
                 <div>
                   <div className="font-heading text-xs uppercase tracking-widest text-[#FF4655] font-bold">
-                    // TOTAL TRANSFER WAJIB
+                    // TOTAL TAGIHAN PEMBAYARAN
                   </div>
                   <div className="text-[11px] font-mono text-white/60">
-                    Pastikan nominal transfer sesuai persis hingga digit terakhir
+                    {bundleKta
+                      ? `Event: Rp ${order.totalPrice.toLocaleString("id-ID")} + KTA: Rp 80.000`
+                      : "Nominal resmi tagihan transaksi Anda"}
                   </div>
                 </div>
                 <div className="text-2xl sm:text-3xl font-display font-bold text-[#FF4655] tracking-tight">
-                  Rp {order.totalPrice.toLocaleString("id-ID")}
+                  Rp {finalPrice.toLocaleString("id-ID")}
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Card 3: Rekening Pembayaran */}
-          <div className="relative bg-[#141A24]/90 p-6 border border-white/15 space-y-3">
-            <div className="flex items-center gap-2 text-[#FF4655] text-xs font-mono tracking-widest uppercase">
-              <CreditCard className="w-4 h-4" />
-              // REKENING RESMI PENYELENGGARA
-            </div>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-              <div>
-                <div className="text-xs font-mono text-white/60 uppercase">
-                  BANK TUJUAN
-                </div>
-                <div className="text-xl font-display font-bold text-white uppercase tracking-wider">
-                  {event.bankInfo?.bank}
-                </div>
-                <div className="text-xs font-mono text-white/70 mt-1">
-                  Atas Nama: <strong className="text-white">{event.bankInfo?.accountName}</strong>
-                </div>
+          {/* Card 3: Metode Pembayaran */}
+          <div className="relative bg-[#141A24]/90 p-6 border border-white/15 space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 text-[#FF4655] text-xs font-mono tracking-widest uppercase">
+                <CreditCard className="w-4 h-4" />
+                // METODE PEMBAYARAN RESMI
               </div>
+            </div>
 
-              <div className="flex items-center gap-3 bg-[#0F141E] border border-white/20 px-4 py-3">
-                <span className="font-mono text-xl sm:text-2xl font-bold tracking-widest text-[#FF4655]">
-                  {event.bankInfo?.accountNumber}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => handleCopyAccount(event.bankInfo?.accountNumber || "")}
-                  className="p-2 bg-white/5 hover:bg-white/10 text-white/70 hover:text-white border border-white/10 transition-colors"
-                  title="Salin Nomor Rekening"
-                >
-                  {copiedBank ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-                </button>
-              </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => setPaymentMode("DOKU")}
+                className={`p-4 border text-left transition-all ${
+                  paymentMode === "DOKU"
+                    ? "border-[#FF4655] bg-[#FF4655]/10 shadow-[0_0_15px_rgba(255,70,85,0.2)]"
+                    : "border-white/10 bg-white/[0.02] hover:border-white/20"
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2 font-bold text-white text-xs font-mono uppercase">
+                    <QrCode className="w-4 h-4 text-[#FF4655]" />
+                    <span>DOKU Checkout (Instant)</span>
+                  </div>
+                  {paymentMode === "DOKU" && (
+                    <span className="w-2 h-2 rounded-full bg-[#FF4655] animate-ping" />
+                  )}
+                </div>
+                <div className="text-[11px] font-mono text-white/60 mt-1">
+                  QRIS (GoPay, OVO, Dana) & Virtual Account (BCA, Mandiri, BRI, BNI). Verifikasi otomatis tanpa upload bukti.
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setPaymentMode("MANUAL")}
+                className={`p-4 border text-left transition-all ${
+                  paymentMode === "MANUAL"
+                    ? "border-[#FF4655] bg-[#FF4655]/10 shadow-[0_0_15px_rgba(255,70,85,0.2)]"
+                    : "border-white/10 bg-white/[0.02] hover:border-white/20"
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2 font-bold text-white text-xs font-mono uppercase">
+                    <CreditCard className="w-4 h-4 text-amber-400" />
+                    <span>Transfer Bank Manual</span>
+                  </div>
+                </div>
+                <div className="text-[11px] font-mono text-white/60 mt-1">
+                  Transfer rekening manual ke panitia & wajib upload foto bukti transfer untuk validasi manual.
+                </div>
+              </button>
             </div>
+
+            {/* Info Rekening Jika Memilih MANUAL */}
+            {paymentMode === "MANUAL" && (
+              <div className="mt-4 pt-4 border-t border-white/10 space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <div className="text-xs font-mono text-white/60 uppercase">
+                      BANK TUJUAN
+                    </div>
+                    <div className="text-xl font-display font-bold text-white uppercase tracking-wider">
+                      {event.bankInfo?.bank}
+                    </div>
+                    <div className="text-xs font-mono text-white/70 mt-1">
+                      Atas Nama: <strong className="text-white">{event.bankInfo?.accountName}</strong>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3 bg-[#0F141E] border border-white/20 px-4 py-3">
+                    <span className="font-mono text-xl sm:text-2xl font-bold tracking-widest text-[#FF4655]">
+                      {event.bankInfo?.accountNumber}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyAccount(event.bankInfo?.accountNumber || "")}
+                      className="p-2 bg-white/5 hover:bg-white/10 text-white/70 hover:text-white border border-white/10 transition-colors"
+                      title="Salin Nomor Rekening"
+                    >
+                      {copiedBank ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Persetujuan Terms */}

@@ -235,5 +235,5 @@ export async function submitToGoogleSheets(data: any) {
  }
 
  // Selalu kembalikan sukses jika berhasil melewati tahap Database
- return {success: true};
+ return { success: true, orderId: data.orderId };
 }

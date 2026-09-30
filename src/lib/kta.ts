@@ -136,3 +136,65 @@ export function checkKta(
     badgeColor: "emerald",
   };
 }
+
+/**
+ * Verifikasi KTA langsung via REST API Sangsakala API (PostgreSQL database)
+ * dengan graceful fallback ke local JSON jika offline / terjadi network error.
+ */
+export async function verifyKtaApi(
+  inputKta: string | undefined | null,
+  inputName: string | undefined | null
+): Promise<KtaVerificationResult> {
+  const cleanKta = (inputKta || "").trim();
+  const cleanName = (inputName || "").trim();
+
+  // 1. Cek kasus kosong / dash langsung secara lokal
+  if (!cleanKta || cleanKta === "-" || cleanKta === "--" || cleanKta === "0") {
+    return checkKta(cleanKta, cleanName);
+  }
+
+  const apiUrl =
+    process.env.NEXT_PUBLIC_SANGSAKALA_API_URL ||
+    process.env.NEXT_PUBLIC_API_URL ||
+    "https://api.sangsakala.com";
+
+  try {
+    const res = await fetch(
+      `${apiUrl}/kta/verify/${encodeURIComponent(cleanKta)}?name=${encodeURIComponent(cleanName)}`,
+      {
+        method: "GET",
+        headers: { Accept: "application/json" },
+        cache: "no-store",
+      }
+    );
+
+    if (res.ok) {
+      const data = await res.json();
+      return {
+        code: data.code,
+        isValid: data.isValid,
+        eligibleSelekcab: data.eligibleSelekcab,
+        member: data.member
+          ? {
+              no: 1,
+              nia: data.member.ktaNumber || cleanKta,
+              nama: data.member.name,
+              status: data.member.status === "ACTIVE" ? "AKTIF" : "BERAKHIR",
+              masaBerlaku: data.member.validUntil || "-",
+              klub: data.member.kontingen || "Pengcab Garut",
+              pengcab: "KABUPATEN GARUT",
+            }
+          : null,
+        message: data.message,
+        badgeLabel: data.badgeLabel,
+        badgeColor: data.badgeColor,
+      };
+    }
+  } catch (err) {
+    console.warn("⚠️ [verifyKtaApi] Network call failed, falling back to local database:", err);
+  }
+
+  // Fallback lokal jika API gagal
+  return checkKta(cleanKta, cleanName);
+}
+

@@ -1,15 +1,36 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useState, Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import Script from "next/script";
+import { DOKU_JOKUL_SCRIPT_URL, openDokuCheckout } from "@/lib/doku-popup";
 import { TacticalOutline } from "@/components/tactical/TacticalOutline";
-import { CheckCircle2, Copy, Check, ChevronRight, Home, UploadCloud, MessageCircle } from "lucide-react";
+import { CheckCircle2, Copy, Check, ChevronRight, Home, UploadCloud, MessageCircle, QrCode, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 
 export default function CheckoutSuccessPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#080B10] flex items-center justify-center text-white/50 font-mono text-sm">
+          MEMUAT STATUS INVOICE...
+        </div>
+      }
+    >
+      <CheckoutSuccessContent />
+    </Suspense>
+  );
+}
+
+function CheckoutSuccessContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [order, setOrder] = useState<any>(null);
   const [copiedBank, setCopiedBank] = useState(false);
+  const [dokuStatus, setDokuStatus] = useState<string>("WAITING_PAYMENT");
+  const [checkingStatus, setCheckingStatus] = useState(false);
+
+  const invoiceParam = searchParams.get("invoice");
 
   useEffect(() => {
     const data = localStorage.getItem("sangsakala_success_order");
@@ -17,8 +38,26 @@ export default function CheckoutSuccessPage() {
       router.push("/events");
       return;
     }
-    setOrder(JSON.parse(data));
-  }, [router]);
+    const parsed = JSON.parse(data);
+    setOrder(parsed);
+
+    const activeInvoice = invoiceParam || parsed.invoiceNumber;
+    if (activeInvoice) {
+      const apiUrl =
+        process.env.NEXT_PUBLIC_SANGSAKALA_API_URL ||
+        process.env.NEXT_PUBLIC_API_URL ||
+        "https://api.sangsakala.com";
+
+      fetch(`${apiUrl}/payments/check-doku/${activeInvoice}`)
+        .then((res) => res.json())
+        .then((json) => {
+          if (json.success && json.data) {
+            setDokuStatus(json.data.status);
+          }
+        })
+        .catch(() => {});
+    }
+  }, [router, invoiceParam]);
 
   if (!order) {
     return (
@@ -126,6 +165,9 @@ Berikut saya lampirkan bukti transfernya. Terima kasih!`;
           Langkah terakhir: silakan lakukan transfer dan unggah bukti pembayaran atau konfirmasi via WhatsApp.
         </p>
 
+        {/* Script DOKU Jokul Checkout Modal Popup */}
+        <Script src={DOKU_JOKUL_SCRIPT_URL} strategy="afterInteractive" />
+
         {/* Tactical Payment Amount Card */}
         <div className="relative bg-[#0F141E]/95 clip-chamfer-card p-6 sm:p-8 mb-8 shadow-2xl border border-white/10 text-left">
           <TacticalOutline variant="card" className="text-white/20" zIndex="z-20" />
@@ -135,46 +177,81 @@ Berikut saya lampirkan bukti transfernya. Terima kasih!`;
               <span className="text-xs font-mono text-white/50 uppercase">
                 // ORDER ID: {order.orderId}
               </span>
-              <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5">
-                MENUNGGU TRANSFER
+              <span
+                className={`text-[10px] font-mono px-2 py-0.5 border ${
+                  dokuStatus === "SUCCESS"
+                    ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/30"
+                    : "text-amber-400 bg-amber-500/10 border-amber-500/30"
+                }`}
+              >
+                {dokuStatus === "SUCCESS"
+                  ? "LUNAS // TERVERIFIKASI OTOMATIS"
+                  : order.dokuPaymentUrl
+                  ? "MENUNGGU PEMBAYARAN ONLINE"
+                  : "MENUNGGU TRANSFER"}
               </span>
             </div>
 
             <div>
               <div className="text-xs font-mono text-white/50 mb-1">
-                NOMINAL TRANSFER WAJIB:
+                NOMINAL TAGIHAN RESMI:
               </div>
               <div className="text-3xl sm:text-4xl font-display font-bold text-[#FF4655] tracking-tight">
                 Rp {order.totalPrice.toLocaleString("id-ID")}
               </div>
             </div>
 
-            <div className="pt-3 border-t border-white/10 space-y-2">
-              <div className="text-xs font-mono text-white/50">
-                REKENING TUJUAN TRANSFER:
-              </div>
-              <div className="flex items-center justify-between bg-[#141A24] p-3 border border-white/10">
-                <div>
-                  <div className="font-heading font-bold text-white uppercase text-base">
-                    {order.bankInfo?.bank}
+            {/* DOKU Online Payment Action */}
+            {order.dokuPaymentUrl && dokuStatus !== "SUCCESS" && (
+              <div className="pt-3 border-t border-white/10 space-y-3">
+                <div className="p-3 bg-[#FF4655]/10 border border-[#FF4655]/30 text-xs font-mono text-white/80">
+                  <div className="font-bold text-[#FF4655] uppercase tracking-wide flex items-center gap-1.5 mb-1">
+                    <QrCode className="w-4 h-4" />
+                    <span>Pembayaran Online Terbuka</span>
                   </div>
-                  <div className="font-mono text-xl sm:text-2xl font-bold text-white tracking-widest mt-0.5">
-                    {order.bankInfo?.accountNumber}
-                  </div>
-                  <div className="text-xs font-mono text-white/60 mt-0.5">
-                    a.n {order.bankInfo?.accountName}
-                  </div>
+                  Klik tombol di bawah jika jendela popup pembayaran tertutup secara tidak sengaja.
                 </div>
+
                 <button
                   type="button"
-                  onClick={() => handleCopyAccount(order.bankInfo?.accountNumber || "")}
-                  className="p-2.5 bg-white/5 hover:bg-white/10 text-white/80 hover:text-white border border-white/10 transition-colors"
-                  title="Salin Rekening"
+                  onClick={() => openDokuCheckout(order.dokuPaymentUrl)}
+                  className="w-full py-4 font-heading uppercase tracking-widest text-xs sm:text-sm font-bold text-white bg-[#FF4655] hover:bg-[#FF5E6D] shadow-[0_0_25px_rgba(255,70,85,0.3)] transition-all clip-chamfer-btn flex items-center justify-center gap-2"
                 >
-                  {copiedBank ? <Check className="w-5 h-5 text-emerald-400" /> : <Copy className="w-5 h-5" />}
+                  <QrCode className="w-4 h-4" />
+                  BUKA POPUP PEMBAYARAN DOKU (QRIS / VA)
                 </button>
               </div>
-            </div>
+            )}
+
+            {/* Rekening Transfer Manual jika paymentMode MANUAL */}
+            {(!order.dokuPaymentUrl || order.paymentMode === "MANUAL") && (
+              <div className="pt-3 border-t border-white/10 space-y-2">
+                <div className="text-xs font-mono text-white/50">
+                  REKENING TUJUAN TRANSFER:
+                </div>
+                <div className="flex items-center justify-between bg-[#141A24] p-3 border border-white/10">
+                  <div>
+                    <div className="font-heading font-bold text-white uppercase text-base">
+                      {order.bankInfo?.bank}
+                    </div>
+                    <div className="font-mono text-xl sm:text-2xl font-bold text-white tracking-widest mt-0.5">
+                      {order.bankInfo?.accountNumber}
+                    </div>
+                    <div className="text-xs font-mono text-white/60 mt-0.5">
+                      a.n {order.bankInfo?.accountName}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleCopyAccount(order.bankInfo?.accountNumber || "")}
+                    className="p-2.5 bg-white/5 hover:bg-white/10 text-white/80 hover:text-white border border-white/10 transition-colors"
+                    title="Salin Rekening"
+                  >
+                    {copiedBank ? <Check className="w-5 h-5 text-emerald-400" /> : <Copy className="w-5 h-5" />}
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
 

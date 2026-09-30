@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useMemo } from "react";
-import { checkKta } from "@/lib/kta";
+import React, { useMemo, useState, useEffect } from "react";
+import { checkKta, verifyKtaApi, type KtaVerificationResult } from "@/lib/kta";
 import { ShieldCheck, AlertTriangle, XCircle, CheckCircle2, Info, UserCheck, Trash2 } from "lucide-react";
 import { TacticalOutline } from "@/components/tactical/TacticalOutline";
 
@@ -22,9 +22,29 @@ export function KtaVerificationField({
   onApplyKtaName,
   ktaLabel = "No. KTA FESPATI Garut",
 }: KtaVerificationFieldProps) {
-  const result = useMemo(() => {
+  const [asyncResult, setAsyncResult] = useState<KtaVerificationResult | null>(null);
+
+  const syncResult = useMemo(() => {
     return checkKta(value, participantName);
   }, [value, participantName]);
+
+  useEffect(() => {
+    const cleanKta = (value || "").trim();
+    if (!cleanKta || cleanKta === "-" || cleanKta === "--" || cleanKta === "0") {
+      setAsyncResult(null);
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      verifyKtaApi(cleanKta, participantName).then((res) => {
+        setAsyncResult(res);
+      });
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [value, participantName]);
+
+  const result = asyncResult || syncResult;
 
   return (
     <div className="space-y-3 p-4 sm:p-5 border border-white/15 bg-[#0B0E14] relative clip-chamfer-card">
