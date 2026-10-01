@@ -71,6 +71,59 @@ function CheckoutSuccessContent() {
       .finally(() => setCheckingStatus(false));
   };
 
+  const [openingCheckout, setOpeningCheckout] = useState(false);
+
+  const handleOpenDokuPopup = async () => {
+    if (order?.dokuPaymentUrl && !order?.isDokuExpired) {
+      openDokuCheckout(order.dokuPaymentUrl);
+      return;
+    }
+
+    setOpeningCheckout(true);
+    try {
+      const apiUrl =
+        process.env.NEXT_PUBLIC_SANGSAKALA_API_URL ||
+        process.env.NEXT_PUBLIC_API_URL ||
+        "https://api.sangsakala.com";
+
+      const isBundle = Boolean(order?.hasKtaBundle || order?.ktaBundles?.length > 0 || order?.bundleKta);
+      const endpoint = isBundle ? `${apiUrl}/payments/bundle-checkout` : `${apiUrl}/payments/checkout`;
+
+      const body: any = {
+        orderId: order?.orderId || orderParam,
+        amount: order?.totalPrice ?? order?.totalTagihan ?? order?.total,
+      };
+      if (isBundle && (order?.ktaBundles || order?.bundleItems)) {
+        body.bundleItems = order.ktaBundles || order.bundleItems;
+      }
+
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const json = await res.json();
+
+      if (json.success && json.paymentUrl) {
+        setOrder((prev: any) => ({
+          ...prev,
+          dokuPaymentUrl: json.paymentUrl,
+          dokuInvoiceNumber: json.invoiceNumber,
+          isDokuExpired: false,
+        }));
+        openDokuCheckout(json.paymentUrl);
+      } else {
+        if (order?.dokuPaymentUrl) openDokuCheckout(order.dokuPaymentUrl);
+        else toast.error(json.message || "Gagal memperbarui sesi pembayaran.");
+      }
+    } catch (err: any) {
+      if (order?.dokuPaymentUrl) openDokuCheckout(order.dokuPaymentUrl);
+      else toast.error("Gagal memuat sesi pembayaran: " + err.message);
+    } finally {
+      setOpeningCheckout(false);
+    }
+  };
+
   useEffect(() => {
     const data = localStorage.getItem("sangsakala_success_order");
     let parsed: any = data ? JSON.parse(data) : null;
@@ -290,23 +343,28 @@ Berikut saya lampirkan bukti transfernya. Terima kasih!`;
             </div>
 
             {/* DOKU Online Payment Action */}
-            {order.dokuPaymentUrl && !isOrderSettled && (
+            {(order.dokuPaymentUrl || order.paymentMode === "PAYMENT_GATEWAY" || order.paymentMethod === "PAYMENT_GATEWAY") && !isOrderSettled && (
               <div className="pt-3 border-t border-white/10 space-y-3">
                 <div className="p-3 bg-[#FF4655]/10 border border-[#FF4655]/30 text-xs font-mono text-white/80">
                   <div className="font-bold text-[#FF4655] uppercase tracking-wide flex items-center gap-1.5 mb-1">
                     <QrCode className="w-4 h-4" />
                     <span>Pembayaran Online Terbuka</span>
                   </div>
-                  Klik tombol di bawah jika jendela popup pembayaran tertutup secara tidak sengaja.
+                  Klik tombol di bawah jika jendela popup pembayaran tertutup atau sesi pembayaran telah kedaluwarsa.
                 </div>
 
                 <button
                   type="button"
-                  onClick={() => openDokuCheckout(order.dokuPaymentUrl)}
-                  className="w-full py-4 font-heading uppercase tracking-widest text-xs sm:text-sm font-bold text-white bg-[#FF4655] hover:bg-[#FF5E6D] shadow-[0_0_25px_rgba(255,70,85,0.3)] transition-all clip-chamfer-btn flex items-center justify-center gap-2"
+                  disabled={openingCheckout}
+                  onClick={handleOpenDokuPopup}
+                  className="w-full py-4 font-heading uppercase tracking-widest text-xs sm:text-sm font-bold text-white bg-[#FF4655] hover:bg-[#FF5E6D] shadow-[0_0_25px_rgba(255,70,85,0.3)] transition-all clip-chamfer-btn flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   <QrCode className="w-4 h-4" />
-                  BUKA POPUP PEMBAYARAN DOKU (QRIS / VA)
+                  {openingCheckout
+                    ? "MEMPERBARUI SESI PEMBAYARAN..."
+                    : order.isDokuExpired
+                    ? "PERBARUI & BUKA POPUP PEMBAYARAN (QRIS / VA)"
+                    : "BUKA POPUP PEMBAYARAN DOKU (QRIS / VA)"}
                 </button>
               </div>
             )}
