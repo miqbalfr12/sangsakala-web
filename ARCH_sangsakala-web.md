@@ -260,7 +260,7 @@ sequenceDiagram
     Review-->>User: Render ringkasan: data pendaftar, rincian tagihan, rekening bank
     User->>Review: Centang checkbox S&K → klik "SELESAIKAN PENDAFTARAN"
     Review->>Review: generateUniqueId per peserta (P-XXXXX)
-    Review->>SA: submitToGoogleSheets(orderData) — Server Action
+    Review->>SA: submitRegistration(orderData) — Server Action
 
     SA->>SA: SECURITY: recalculate totalPrice dari server (override client data)
     SA->>WaBot: POST /webhook-kirim { nomor: whatsapp, pesan: waMessage }
@@ -421,7 +421,7 @@ Saat KTA ditemukan tapi nama tidak cocok, komponen menampilkan dua tombol aksi:
 Server Action ini (`"use server"`) berjalan di server Next.js setelah tombol "Selesaikan Pendaftaran" ditekan di halaman `/checkout/review`.
 
 ```
-submitToGoogleSheets(data)
+submitRegistration(data)
     │
     ├─ TAHAP 1: Security Patch
     │   └─ Recalculate totalPrice dari server (lookup kategori × harga dari lib/data.ts)
@@ -661,7 +661,7 @@ flowchart TD
     D --> F[renderCategorySelector\ngender+age filter]
     D -->|onSubmit| G[localStorage.setItem\nsangsakala_pending_order]
     G -->|router.push| H[app/checkout/review/page.tsx\nClient Component]
-    H -->|handleSubmit| I[submitToGoogleSheets\nServer Action]
+    H -->|handleSubmit| I[submitRegistration\nServer Action]
     I --> J[sangsakala-wabot\nWA notification]
     I --> K[sangsakala-api\nPOST /register]
     H --> L[localStorage.setItem\nsangsakala_success_order]

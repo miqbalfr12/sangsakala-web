@@ -9,7 +9,10 @@ const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
 const MAX_REQUESTS = 5; 
 const WINDOW_MS = 60 * 60 * 1000; // 1 Jam
 
-export async function submitToGoogleSheets(data: any) {
+// Catatan: nama fungsi ini sebelumnya "submitToGoogleSheets" — peninggalan era GAS.
+// Isinya 100% menyimpan ke PostgreSQL via sangsakala-api (POST /register), tidak ada
+// panggilan Google apa pun. Nama diganti agar tidak menyesatkan engineer/agent berikutnya.
+export async function submitRegistration(data: any) {
  // 0. Rate Limiting Check
  try {
   const headersList = await headers();
