@@ -300,7 +300,7 @@ export async function submitToGoogleSheets(data: any) {
      const action = item.bundleType === "RENEWAL" ? "Perpanjangan (+ Rp 80.000)" : "Buat Baru (+ Rp 125.000)";
      const cleanKta = item.noKta?.trim();
      const ktaInfo = cleanKta && cleanKta !== "-" && cleanKta.toLowerCase() !== "none" ? `No. KTA: ${cleanKta}` : "(Pengajuan Baru)";
-     ktaMsg += `${idx + 1}. *${item.name}* [${ktaInfo}]\n   > Layanan: ${action}\n`;
+     ktaMsg += `${idx + 1}. *${item.name}* [${ktaInfo}]\n> Layanan: ${action}\n`;
     });
     ktaMsg += `\nTotal Tagihan (Event + KTA): *Rp ${data.totalPrice.toLocaleString("id-ID")}*\n`;
     ktaMsg += `Status: *Menunggu Pembayaran*\n`;
