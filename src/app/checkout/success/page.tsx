@@ -86,15 +86,23 @@ function CheckoutSuccessContent() {
         process.env.NEXT_PUBLIC_API_URL ||
         "https://api.sangsakala.com";
 
-      const isBundle = Boolean(order?.hasKtaBundle || order?.ktaBundles?.length > 0 || order?.bundleKta);
+      const payableAmount = (order?.totalBelumBayar !== undefined && Number(order?.totalBelumBayar) > 0)
+        ? Number(order.totalBelumBayar)
+        : Number(order?.totalPrice ?? order?.totalTagihan ?? order?.total ?? 0);
+
+      const unpaidKtaBundles = (order?.ktaBundles || []).filter(
+        (kb: any) => !kb.isPaid && kb.ktaStatus !== "DALAM_PENGAJUAN" && kb.ktaStatus !== "ACTIVE"
+      );
+      const isBundle = unpaidKtaBundles.length > 0;
       const endpoint = isBundle ? `${apiUrl}/payments/bundle-checkout` : `${apiUrl}/payments/checkout`;
 
       const body: any = {
         orderId: order?.orderId || orderParam,
-        amount: order?.totalPrice ?? order?.totalTagihan ?? order?.total,
+        amount: payableAmount,
       };
-      if (isBundle && (order?.ktaBundles || order?.bundleItems)) {
-        body.bundleItems = order.ktaBundles || order.bundleItems;
+      if (isBundle) {
+        body.bundleItems = unpaidKtaBundles;
+        body.eventAmount = payableAmount - unpaidKtaBundles.reduce((acc: number, k: any) => acc + (k.fee || 0), 0);
       }
 
       const res = await fetch(endpoint, {
