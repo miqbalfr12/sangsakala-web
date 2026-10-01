@@ -294,18 +294,25 @@ export function TacticalEventSection({
                         </p>
                       </div>
 
-                      {/* Action Buttons */}
-                      <div className="pt-2 space-y-2">
+                      {/* Action Buttons with unbroken chamfer outlines */}
+                      <div className="pt-2 space-y-2.5">
+                        <Link
+                          href={`/events/${event.slug}`}
+                          className="group/btn w-full inline-flex items-center justify-center gap-2 py-3 px-4 text-white text-xs font-bold uppercase tracking-wider tactical-btn-chamfer-solid shadow-md shadow-red-950/40 cursor-pointer"
+                        >
+                          <span>Detail Kejuaraan</span>
+                          <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                        </Link>
+
                         {event.scoreUrl ? (
                           <a
                             href={event.scoreUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 text-white text-xs font-bold uppercase tracking-wider tactical-btn-chamfer cursor-pointer shadow-md"
+                            className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-white/80 hover:text-white text-xs font-bold uppercase tracking-wider tactical-btn-chamfer cursor-pointer"
                           >
                             <Trophy className="w-3.5 h-3.5 text-amber-400" />
-                            <span>Lihat Hasil Skor</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
+                            <span>Portal Hasil Skor</span>
                           </a>
                         ) : (
                           <div className="relative py-2.5 px-4 bg-white/5 text-center text-xs font-mono text-white/40 clip-chamfer-btn">

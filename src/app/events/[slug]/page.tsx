@@ -6,8 +6,9 @@ import EventTimeline from "@/components/EventTimeline";
 import SponsorMarquee from "@/components/SponsorMarquee";
 import EventCountdown from "@/components/EventCountdown";
 import EventRegistrationCard from "@/components/EventRegistrationCard";
-import { Calendar, MapPin, ChevronRight, FileText, MessageCircle, Trophy, Zap, ShieldCheck } from "lucide-react";
+import { Calendar, MapPin, ChevronRight, FileText, MessageCircle, Trophy, Zap, ShieldCheck, Award } from "lucide-react";
 import { TacticalOutline } from "@/components/tactical/TacticalOutline";
+import { TacticalEventGallery } from "@/components/tactical/TacticalEventGallery";
 
 export async function generateMetadata({
   params,
@@ -184,6 +185,18 @@ export default async function EventDetailPage({
                   <span>Portal Live Score</span>
                 </a>
               )}
+
+              {event.skPemenangUrl && (
+                <a
+                  href={event.skPemenangUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold font-mono uppercase tracking-wider text-amber-300 tactical-btn-chamfer-amber shadow-md shadow-amber-950/30 transition-colors cursor-pointer"
+                >
+                  <Award className="w-3.5 h-3.5 text-amber-400" />
+                  <span>SK Pemenang Resmi (PDF)</span>
+                </a>
+              )}
             </div>
 
             {/* Event Description in Continuous Chamfer Box */}
@@ -215,6 +228,16 @@ export default async function EventDetailPage({
             <EventRegistrationCard event={event} />
           </div>
         </div>
+
+        {/* Dokumentasi Resmi & Foto Galeri (Bergulir & Lightbox) */}
+        {event.documentationPhotos && event.documentationPhotos.length > 0 && (
+          <div className="mt-16">
+            <TacticalEventGallery
+              photos={event.documentationPhotos}
+              eventTitle={event.title}
+            />
+          </div>
+        )}
 
         {/* Timeline Acara */}
         {/* Timeline Acara (Disembunyikan Sementara) */}

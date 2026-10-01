@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { EventData, getEventPhase, EventPhaseInfo } from "@/lib/data";
-import { ArrowRight, Trophy, Zap, Copy, Check, ShieldCheck, Lock } from "lucide-react";
+import { ArrowRight, Trophy, Zap, Copy, Check, ShieldCheck, Lock, Award } from "lucide-react";
 import { TacticalOutline } from "@/components/tactical/TacticalOutline";
 
 interface EventRegistrationCardProps {
@@ -157,6 +157,18 @@ export default function EventRegistrationCard({ event }: EventRegistrationCardPr
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white" />
                 </span>
                 <span>LIHAT LIVE SCORE & HASIL</span>
+              </a>
+            )}
+
+            {event.skPemenangUrl && (
+              <a
+                href={event.skPemenangUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 text-amber-300 text-xs font-bold font-mono uppercase tracking-wider tactical-btn-chamfer-amber shadow-md shadow-amber-950/30 transition-all cursor-pointer"
+              >
+                <Award className="w-4 h-4 text-amber-400" />
+                <span>Unduh SK Pemenang Resmi (PDF)</span>
               </a>
             )}
           </div>

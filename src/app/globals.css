@@ -353,6 +353,41 @@
   --btn-bg: rgba(6, 78, 59, 0.45);
 }
 
+/* Amber/Gold Outline Button (SK Pemenang, Apresiasi Juara) */
+.tactical-btn-chamfer-amber {
+  position: relative;
+  border: none !important;
+  isolation: isolate;
+  background: transparent !important;
+  --btn-border: rgba(245, 158, 11, 0.6);
+  --btn-bg: rgba(120, 53, 15, 0.25);
+}
+.tactical-btn-chamfer-amber::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--btn-border);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+  z-index: -2;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  pointer-events: none;
+}
+.tactical-btn-chamfer-amber::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: var(--btn-bg);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+  z-index: -1;
+  transition: background-color 0.2s ease;
+  pointer-events: none;
+}
+.tactical-btn-chamfer-amber:hover {
+  --btn-border: #F59E0B;
+  --btn-bg: rgba(180, 83, 9, 0.4);
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.25);
+}
+
 /* 3. Small Chips (Date, Location metadata) */
 .tactical-chip-chamfer {
   position: relative;

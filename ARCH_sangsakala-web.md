@@ -103,10 +103,11 @@ sangsakala-web/
 │   │   │   ├── TacticalEventSection.tsx # Grid event aktif + arsip
 │   │   │   ├── TacticalFeaturesSection.tsx # Section fitur teknologi (video, animasi)
 │   │   │   ├── TacticalFounderSection.tsx  # Sambutan founder
+│   │   │   ├── TacticalEventGallery.tsx    # 📸 Galeri dokumentasi resmi foto bergulir & HUD Lightbox
 │   │   │   ├── TacticalOutline.tsx    # SVG clip-path chamfer outline decorator
 │   │   │   └── ScrambleText.tsx       # Text scramble animation (hacker effect)
 │   │   ├── EventCountdown.tsx         # ⏱️ Countdown timer real-time ke hari H event
-│   │   ├── EventRegistrationCard.tsx  # 📋 Card info & tombol daftar per event (sidebar kanan)
+│   │   ├── EventRegistrationCard.tsx  # 📋 Card info & tombol daftar / SK Pemenang per event (sidebar kanan)
 │   │   ├── EventTimeline.tsx          # 📅 Timeline jadwal acara (currently disabled)
 │   │   ├── EventPhaseBadge.tsx        # 🏷️ Badge status: Buka / Persiapan / Bertanding / Completed
 │   │   ├── SponsorMarquee.tsx         # 🎞️ Marquee sponsor (IHC only)
@@ -173,6 +174,8 @@ interface EventData {
   categories: EventCategory[];       // Daftar kategori + harga
   bankInfo?: { bank, accountName, accountNumber };
   contacts?: { name, phone }[];      // Kontak admin + nomor WA grup panitia
+  skPemenangUrl?: string;            // Link akses Surat Keputusan (SK) Pemenang resmi (PDF)
+  documentationPhotos?: EventDocumentationPhoto[]; // Foto dokumentasi resmi (galeri & lightbox)
 }
 ```
 

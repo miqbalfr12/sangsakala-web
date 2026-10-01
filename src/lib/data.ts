@@ -41,6 +41,14 @@ export interface EventData {
   name: string;
   phone: string;
  }[];
+ skPemenangUrl?: string; // Link akses Surat Keputusan (SK) Pemenang resmi
+ documentationPhotos?: EventDocumentationPhoto[]; // Foto dokumentasi resmi kejuaraan
+}
+
+export interface EventDocumentationPhoto {
+ url: string;
+ title?: string;
+ category?: string;
 }
 
 export type EventPhaseType = "buka" | "persiapan" | "bertanding" | "completed";
@@ -125,12 +133,75 @@ export const events: EventData[] = [
   registrationEndTime: "23:59",
   location: "Stadion Sepakbola Jayaraga, Kabupaten Garut",
   description: `Kejuaraan panahan tradisional bergengsi ini merupakan inisiatif dari Yayasan WALUYA RAHMAT INSANI NUSANTARA yang dalam pelaksanaannya dipercayakan penuh kepada FESPATI Pengcab Garut. Ajang ini bertujuan menjadi wadah silaturahmi yang erat sekaligus arena pembinaan atlet panahan horsebow berprestasi dari usia dini hingga dewasa di seluruh Nusantara. Guna memastikan kompetisi berjalan secara profesional, transparan, dan terstruktur, seluruh manajemen event mulai dari pendaftaran dinamis peserta hingga sistem pencatatan skor ( live scoring ) dikelola secara eksklusif menggunakan Sangsakala.com (Horsebow Competition Management System).`,
-  status: "upcoming",
+  status: "completed",
   scoreUrl: "https://indonesia-horsebow-competition-2026.sangsakala.com/",
   imageUrl: "/images/indonesian-horsebow.webp",
   thbUrl:
    "https://drive.google.com/file/d/1Sx8qwWznwG82bSlKzgEWgCx7yGBPq2dj/view?usp=drive_link",
   wagUrl: "https://chat.whatsapp.com/B6syLNyYb7W5ojCQSq09Jt",
+  skPemenangUrl: "/documents/SK-PEMENANG-INDONESIA-HORSEBOW-COMPETITION-2026.pdf",
+  documentationPhotos: [
+   {
+    url: "/images/events/ihc-2026/ihc-doc-01.jpeg",
+    title: "Podium Juara Kategori Pelajar Putri",
+    category: "Upacara Penganugerahan",
+   },
+   {
+    url: "/images/events/ihc-2026/ihc-doc-02.jpeg",
+    title: "Pemberian Penghargaan Juara Pelajar Putri bersama Official",
+    category: "Upacara Penganugerahan",
+   },
+   {
+    url: "/images/events/ihc-2026/ihc-doc-03.jpeg",
+    title: "Podium Juara Kategori Pelajar Putra",
+    category: "Upacara Penganugerahan",
+   },
+   {
+    url: "/images/events/ihc-2026/ihc-doc-04.jpeg",
+    title: "Penganugerahan Hadiah & Simbolis Juara Pelajar Putra",
+    category: "Upacara Penganugerahan",
+   },
+   {
+    url: "/images/events/ihc-2026/ihc-doc-05.jpeg",
+    title: "Podium Kehormatan Juara Kategori Dewasa",
+    category: "Upacara Penganugerahan",
+   },
+   {
+    url: "/images/events/ihc-2026/ihc-doc-06.jpeg",
+    title: "Penyerahan Uang Pembinaan & Medali Kategori Dewasa",
+    category: "Upacara Penganugerahan",
+   },
+   {
+    url: "/images/events/ihc-2026/ihc-doc-07.jpeg",
+    title: "Penganugerahan Medali Top Score Bantalan",
+    category: "Penghargaan Khusus",
+   },
+   {
+    url: "/images/events/ihc-2026/ihc-doc-08.jpeg",
+    title: "Atlet Muda Berprestasi IHC 2026",
+    category: "Dokumentasi Atlet",
+   },
+   {
+    url: "/images/events/ihc-2026/ihc-doc-09.jpeg",
+    title: "Sesi Foto Bersama Atlet, Pelatih & Kontingen Juara",
+    category: "Dokumentasi Kontingen",
+   },
+   {
+    url: "/images/events/ihc-2026/ihc-doc-10.jpeg",
+    title: "Kebanggaan Atlet Peraih Medali Kejuaraan",
+    category: "Upacara Penganugerahan",
+   },
+   {
+    url: "/images/events/ihc-2026/ihc-doc-11.jpeg",
+    title: "Momen Apresiasi Prestasi & Semangat Sportivitas",
+    category: "Dokumentasi Kontingen",
+   },
+   {
+    url: "/images/events/ihc-2026/ihc-doc-12.jpeg",
+    title: "Foto Bersama Kontingen & Panitia Pelaksana",
+    category: "Dokumentasi Kontingen",
+   },
+  ],
   apresiasiJuara:
    "Medali Eksklusif, Sertifikat Nasional, dan Uang Pembinaan Total Jutaan Rupiah!",
   allowMultipleCategories: true,
