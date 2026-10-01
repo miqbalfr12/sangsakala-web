@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { events } from "@/lib/data";
-import { submitToGoogleSheets } from "@/app/actions/submitOrder";
+import { submitRegistration } from "@/app/actions/submitOrder";
 import { toast } from "sonner";
 import Script from "next/script";
 import { DOKU_JOKUL_SCRIPT_URL, openDokuCheckout } from "@/lib/doku-popup";
@@ -98,7 +98,8 @@ export default function CheckoutReviewPage() {
   participants.forEach((p: any, idx: number) => {
     if (selectedKtaBundles[idx]) {
       const pStatus = p.ktaStatus || "NON_KTA";
-      const fee = pStatus === "BERAKHIR" ? 80000 : 125000;
+      const isRenewal = pStatus === "BERAKHIR" || pStatus === "EXPIRED" || Boolean(p.noKta && p.noKta !== "-" && p.noKta !== "--");
+      const fee = isRenewal ? 80000 : 125000;
       totalKtaFee += fee;
       totalBundleCount += 1;
     }
@@ -115,8 +116,9 @@ export default function CheckoutReviewPage() {
       order.participants?.map((p: any, idx: number) => {
         const isBundled = !!selectedKtaBundles[idx];
         const pStatus = p.ktaStatus || "NON_KTA";
-        const bType = isBundled ? (pStatus === "BERAKHIR" ? "RENEWAL" : "NEW") : null;
-        const bFee = isBundled ? (bType === "RENEWAL" ? 80000 : 125000) : 0;
+        const isRenewal = pStatus === "BERAKHIR" || pStatus === "EXPIRED" || Boolean(p.noKta && p.noKta !== "-" && p.noKta !== "--");
+        const bType = isBundled ? (isRenewal ? "RENEWAL" : "NEW") : null;
+        const bFee = isBundled ? (isRenewal ? 80000 : 125000) : 0;
         return {
           ...p,
           uniqueId:
@@ -129,7 +131,7 @@ export default function CheckoutReviewPage() {
       }) || [];
 
     // Kirim data ke API via Server Action
-    const response = await submitToGoogleSheets({
+    const response = await submitRegistration({
       type: "registration",
       orderId: orderId,
       registrationType: order.registrationType,

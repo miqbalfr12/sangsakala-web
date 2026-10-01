@@ -101,7 +101,11 @@ function CheckoutSuccessContent() {
         amount: payableAmount,
       };
       if (isBundle) {
-        body.bundleItems = unpaidKtaBundles;
+        body.bundleItems = unpaidKtaBundles.map((kb: any) => ({
+          ...kb,
+          noKta: kb.ktaNumber || kb.noKta,
+          bundleFee: kb.fee,
+        }));
         body.eventAmount = payableAmount - unpaidKtaBundles.reduce((acc: number, k: any) => acc + (k.fee || 0), 0);
       }
 
