@@ -91,6 +91,16 @@ export default async function EventDetailPage({
           </div>
         )}
 
+        {/* Dokumentasi Resmi & Foto Galeri (Bergulir & Lightbox) - Tepat di bawah Supported By */}
+        {event.documentationPhotos && event.documentationPhotos.length > 0 && (
+          <div className="mb-12">
+            <TacticalEventGallery
+              photos={event.documentationPhotos}
+              eventTitle={event.title}
+            />
+          </div>
+        )}
+
         {/* Main Grid: Left (Event Details) & Right (Registration Controls) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column (Span 7) */}
@@ -228,16 +238,6 @@ export default async function EventDetailPage({
             <EventRegistrationCard event={event} />
           </div>
         </div>
-
-        {/* Dokumentasi Resmi & Foto Galeri (Bergulir & Lightbox) */}
-        {event.documentationPhotos && event.documentationPhotos.length > 0 && (
-          <div className="mt-16">
-            <TacticalEventGallery
-              photos={event.documentationPhotos}
-              eventTitle={event.title}
-            />
-          </div>
-        )}
 
         {/* Timeline Acara */}
         {/* Timeline Acara (Disembunyikan Sementara) */}
