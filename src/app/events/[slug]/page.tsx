@@ -6,7 +6,7 @@ import EventTimeline from "@/components/EventTimeline";
 import SponsorMarquee from "@/components/SponsorMarquee";
 import EventCountdown from "@/components/EventCountdown";
 import EventRegistrationCard from "@/components/EventRegistrationCard";
-import { Calendar, MapPin, ChevronRight, FileText, MessageCircle, Trophy, Zap, ShieldCheck, Award } from "lucide-react";
+import { Calendar, MapPin, ChevronRight, FileText, MessageCircle, Trophy, Zap, ShieldCheck, Award, FolderArchive } from "lucide-react";
 import { TacticalOutline } from "@/components/tactical/TacticalOutline";
 import { TacticalEventGallery } from "@/components/tactical/TacticalEventGallery";
 
@@ -97,6 +97,7 @@ export default async function EventDetailPage({
             <TacticalEventGallery
               photos={event.documentationPhotos}
               eventTitle={event.title}
+              documentationDriveUrl={event.documentationDriveUrl}
             />
           </div>
         )}
@@ -205,6 +206,18 @@ export default async function EventDetailPage({
                 >
                   <Award className="w-3.5 h-3.5 text-amber-400" />
                   <span>SK Pemenang Resmi (PDF)</span>
+                </a>
+              )}
+
+              {event.documentationDriveUrl && (
+                <a
+                  href={event.documentationDriveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold font-mono uppercase tracking-wider text-cyan-300 tactical-btn-chamfer-cyan shadow-md shadow-cyan-950/30 transition-colors cursor-pointer"
+                >
+                  <FolderArchive className="w-3.5 h-3.5 text-cyan-400" />
+                  <span>Dokumentasi Lengkap (Google Drive)</span>
                 </a>
               )}
             </div>

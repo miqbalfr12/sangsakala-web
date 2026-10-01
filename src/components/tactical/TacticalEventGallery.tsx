@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import { createPortal } from "react-dom";
 import { EventDocumentationPhoto } from "@/lib/data";
 import { TacticalOutline } from "./TacticalOutline";
 import {
@@ -14,23 +15,44 @@ import {
   Camera,
   Layers,
   Sparkles,
+  FolderArchive,
+  ExternalLink,
 } from "lucide-react";
 
 interface TacticalEventGalleryProps {
   photos: EventDocumentationPhoto[];
   eventTitle: string;
+  documentationDriveUrl?: string;
 }
 
 export function TacticalEventGallery({
   photos,
   eventTitle,
+  documentationDriveUrl,
 }: TacticalEventGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const [mounted, setMounted] = useState(false);
   const scrollReelRef = useRef<HTMLDivElement>(null);
   const touchStartRef = useRef<number | null>(null);
   const touchEndRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Lock body scroll when lightbox is open
+  useEffect(() => {
+    if (lightboxOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [lightboxOpen]);
 
   const totalPhotos = photos.length;
   const currentPhoto = photos[activeIndex] || photos[0];
@@ -120,7 +142,8 @@ export function TacticalEventGallery({
   if (!photos || photos.length === 0) return null;
 
   return (
-    <section className="relative w-full bg-[#0B0E14] border border-white/10 p-4 sm:p-6 lg:p-8 clip-chamfer-card select-none overflow-hidden shadow-2xl">
+    <>
+      <section className="relative w-full bg-[#0B0E14] border border-white/10 p-4 sm:p-6 lg:p-8 clip-chamfer-card select-none overflow-hidden shadow-2xl">
       {/* Background Ambience */}
       <div className="absolute inset-0 tactical-grid opacity-25 pointer-events-none" />
       <div className="absolute right-6 top-8 hidden lg:block text-right pointer-events-none">
@@ -151,6 +174,20 @@ export function TacticalEventGallery({
               <Camera className="w-3.5 h-3.5 text-[#FF4655]" />
               <span>{totalPhotos} FOTO TEREKAM</span>
             </div>
+
+            {documentationDriveUrl && (
+              <a
+                href={documentationDriveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Buka Folder Google Drive Resmi (Semua Foto Resolusi Penuh)"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-cyan-950/40 hover:bg-cyan-900/60 border border-cyan-500/30 text-[11px] font-mono font-bold uppercase tracking-wider text-cyan-300 clip-chamfer-btn transition-colors cursor-pointer shadow-[0_0_10px_rgba(6,182,212,0.15)]"
+              >
+                <FolderArchive className="w-3.5 h-3.5 text-cyan-400" />
+                <span>Google Drive Folder</span>
+                <ExternalLink className="w-3 h-3 text-cyan-400/70" />
+              </a>
+            )}
 
             <button
               type="button"
@@ -380,117 +417,121 @@ export function TacticalEventGallery({
           </div>
         </div>
       </div>
-
-      {/* ================= TACTICAL LIGHTBOX MODAL ================= */}
-      {lightboxOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-2xl flex flex-col justify-between p-4 sm:p-6 md:p-8 animate-in fade-in duration-200"
-          onClick={() => setLightboxOpen(false)}
-        >
-          {/* Lightbox Top HUD Bar */}
-          <div
-            className="flex items-center justify-between border-b border-white/10 pb-3 sm:pb-4 z-10 gap-2"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="min-w-0 pr-2">
-              <div className="flex items-center gap-1.5 text-[10px] sm:text-xs font-mono text-[#FF4655] tracking-widest uppercase">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#FF4655] animate-ping" />
-                <span>// HUD_VIEWER // HIGH_RES</span>
-              </div>
-              <h3 className="font-display text-sm sm:text-lg md:text-xl font-bold uppercase text-white truncate max-w-[200px] sm:max-w-md">
-                {currentPhoto.title || `Foto Dokumentasi #${activeIndex + 1}`}
-              </h3>
-            </div>
-
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-              <span className="font-mono text-[10px] sm:text-xs text-white/70 bg-white/5 px-2 sm:px-3 py-1 sm:py-1.5 clip-chamfer-btn">
-                {String(activeIndex + 1).padStart(2, "0")} / {String(totalPhotos).padStart(2, "0")}
-              </span>
-
-              <a
-                href={currentPhoto.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Buka Resolusi Penuh di Tab Baru"
-                className="inline-flex items-center gap-1.5 p-2 sm:px-3 sm:py-1.5 bg-white/10 hover:bg-white/20 text-white text-xs font-mono uppercase tracking-wider clip-chamfer-btn transition-colors cursor-pointer"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Unduh</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={() => setLightboxOpen(false)}
-                title="Tutup (ESC)"
-                className="p-2 sm:p-2 bg-[#FF4655] hover:bg-[#e03444] text-white clip-chamfer-btn transition-colors cursor-pointer"
-              >
-                <X className="w-4 h-4 sm:w-5 sm:h-5" />
-              </button>
-            </div>
-          </div>
-
-          {/* Lightbox Center Image Viewport with Touch Gestures */}
-          <div
-            className="relative flex-1 flex items-center justify-center p-1 sm:p-4 my-2 touch-pan-y"
-            onClick={(e) => e.stopPropagation()}
-            onTouchStart={handleTouchStart}
-            onTouchMove={handleTouchMove}
-            onTouchEnd={handleTouchEnd}
-          >
-            <div className="relative max-w-5xl max-h-[70vh] sm:max-h-[75vh] w-full h-full flex items-center justify-center">
-              <img
-                src={currentPhoto.url}
-                alt={currentPhoto.title || `Foto ${activeIndex + 1}`}
-                className="max-h-[70vh] sm:max-h-[75vh] max-w-full object-contain filter contrast-105 shadow-2xl rounded-sm select-none"
-                draggable={false}
-              />
-
-              {/* Prev / Next Modal Arrows */}
-              <button
-                type="button"
-                onClick={handlePrev}
-                className="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 p-2 sm:p-3 bg-black/80 hover:bg-[#FF4655] text-white clip-chamfer-btn backdrop-blur-md transition-all cursor-pointer z-20 shadow-lg"
-                title="Foto Sebelumnya (Arrow Left)"
-              >
-                <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
-              </button>
-
-              <button
-                type="button"
-                onClick={handleNext}
-                className="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 p-2 sm:p-3 bg-black/80 hover:bg-[#FF4655] text-white clip-chamfer-btn backdrop-blur-md transition-all cursor-pointer z-20 shadow-lg"
-                title="Foto Selanjutnya (Arrow Right)"
-              >
-                <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
-              </button>
-            </div>
-          </div>
-
-          {/* Lightbox Bottom HUD Bar */}
-          <div
-            className="border-t border-white/10 pt-2 sm:pt-3 flex flex-col sm:flex-row sm:items-center justify-between text-[11px] sm:text-xs font-mono text-white/50 z-10 gap-1.5"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center gap-2 truncate">
-              <span className="truncate">{eventTitle}</span>
-              {currentPhoto.category && (
-                <>
-                  <span>•</span>
-                  <span className="text-amber-400 shrink-0">{currentPhoto.category}</span>
-                </>
-              )}
-            </div>
-
-            <div className="flex items-center justify-between sm:justify-end gap-3 text-[10px] sm:text-[11px]">
-              <span className="text-white/40 sm:hidden">Usap layar untuk geser foto</span>
-              <span className="hidden sm:inline">Navigasi: [←] Kiri | [→] Kanan | [ESC] Keluar</span>
-              <span className="text-[#FF4655]">OFFICIAL FESPATI ARCHIVE</span>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
+
+      {/* ================= TACTICAL LIGHTBOX MODAL (PORTALED TO BODY) ================= */}
+      {mounted && lightboxOpen && typeof document !== "undefined"
+        ? createPortal(
+            <div
+              role="dialog"
+              aria-modal="true"
+              className="fixed inset-0 z-[9999] w-screen h-screen bg-black/95 backdrop-blur-2xl flex flex-col justify-between p-4 sm:p-6 md:p-8 animate-in fade-in duration-200 overflow-hidden"
+              onClick={() => setLightboxOpen(false)}
+            >
+              {/* Lightbox Top HUD Bar */}
+              <div
+                className="flex items-center justify-between border-b border-white/10 pb-3 sm:pb-4 z-10 gap-2 max-w-7xl mx-auto w-full"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="min-w-0 pr-2">
+                  <div className="flex items-center gap-1.5 text-[10px] sm:text-xs font-mono text-[#FF4655] tracking-widest uppercase">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF4655] animate-ping" />
+                    <span>// HUD_VIEWER // HIGH_RES</span>
+                  </div>
+                  <h3 className="font-display text-sm sm:text-lg md:text-xl font-bold uppercase text-white truncate max-w-[200px] sm:max-w-md">
+                    {currentPhoto.title || `Foto Dokumentasi #${activeIndex + 1}`}
+                  </h3>
+                </div>
+
+                <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+                  <span className="font-mono text-[10px] sm:text-xs text-white/70 bg-white/5 px-2 sm:px-3 py-1 sm:py-1.5 clip-chamfer-btn">
+                    {String(activeIndex + 1).padStart(2, "0")} / {String(totalPhotos).padStart(2, "0")}
+                  </span>
+
+                  <a
+                    href={currentPhoto.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Buka Resolusi Penuh di Tab Baru"
+                    className="inline-flex items-center gap-1.5 p-2 sm:px-3 sm:py-1.5 bg-white/10 hover:bg-white/20 text-white text-xs font-mono uppercase tracking-wider clip-chamfer-btn transition-colors cursor-pointer"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">Unduh</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => setLightboxOpen(false)}
+                    title="Tutup (ESC)"
+                    className="p-2 sm:p-2 bg-[#FF4655] hover:bg-[#e03444] text-white clip-chamfer-btn transition-colors cursor-pointer"
+                  >
+                    <X className="w-4 h-4 sm:w-5 sm:h-5" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Lightbox Center Image Viewport with Touch Gestures */}
+              <div
+                className="relative flex-1 flex items-center justify-center p-1 sm:p-4 my-2 touch-pan-y"
+                onClick={(e) => e.stopPropagation()}
+                onTouchStart={handleTouchStart}
+                onTouchMove={handleTouchMove}
+                onTouchEnd={handleTouchEnd}
+              >
+                <div className="relative max-w-6xl max-h-[75vh] sm:max-h-[80vh] w-full h-full flex items-center justify-center">
+                  <img
+                    src={currentPhoto.url}
+                    alt={currentPhoto.title || `Foto ${activeIndex + 1}`}
+                    className="max-h-[75vh] sm:max-h-[80vh] max-w-full object-contain filter contrast-105 shadow-2xl rounded-sm select-none"
+                    draggable={false}
+                  />
+
+                  {/* Prev / Next Modal Arrows */}
+                  <button
+                    type="button"
+                    onClick={handlePrev}
+                    className="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 p-2 sm:p-3 bg-black/80 hover:bg-[#FF4655] text-white clip-chamfer-btn backdrop-blur-md transition-all cursor-pointer z-20 shadow-lg"
+                    title="Foto Sebelumnya (Arrow Left)"
+                  >
+                    <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    className="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 p-2 sm:p-3 bg-black/80 hover:bg-[#FF4655] text-white clip-chamfer-btn backdrop-blur-md transition-all cursor-pointer z-20 shadow-lg"
+                    title="Foto Selanjutnya (Arrow Right)"
+                  >
+                    <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Lightbox Bottom HUD Bar */}
+              <div
+                className="border-t border-white/10 pt-2 sm:pt-3 flex flex-col sm:flex-row sm:items-center justify-between text-[11px] sm:text-xs font-mono text-white/50 z-10 gap-1.5 max-w-7xl mx-auto w-full"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex items-center gap-2 truncate">
+                  <span className="truncate">{eventTitle}</span>
+                  {currentPhoto.category && (
+                    <>
+                      <span>•</span>
+                      <span className="text-amber-400 shrink-0">{currentPhoto.category}</span>
+                    </>
+                  )}
+                </div>
+
+                <div className="flex items-center justify-between sm:justify-end gap-3 text-[10px] sm:text-[11px]">
+                  <span className="text-white/40 sm:hidden">Usap layar untuk geser foto</span>
+                  <span className="hidden sm:inline">Navigasi: [←] Kiri | [→] Kanan | [ESC] Keluar</span>
+                  <span className="text-[#FF4655]">OFFICIAL FESPATI ARCHIVE</span>
+                </div>
+              </div>
+            </div>,
+            document.body
+          )
+        : null}
+    </>
   );
 }

@@ -43,6 +43,7 @@ export interface EventData {
  }[];
  skPemenangUrl?: string; // Link akses Surat Keputusan (SK) Pemenang resmi
  documentationPhotos?: EventDocumentationPhoto[]; // Foto dokumentasi resmi kejuaraan
+ documentationDriveUrl?: string; // Link folder Google Drive dokumentasi lengkap
 }
 
 export interface EventDocumentationPhoto {
@@ -140,6 +141,8 @@ export const events: EventData[] = [
    "https://drive.google.com/file/d/1Sx8qwWznwG82bSlKzgEWgCx7yGBPq2dj/view?usp=drive_link",
   wagUrl: "https://chat.whatsapp.com/B6syLNyYb7W5ojCQSq09Jt",
   skPemenangUrl: "/documents/SK-PEMENANG-INDONESIA-HORSEBOW-COMPETITION-2026.pdf",
+  documentationDriveUrl:
+   "https://drive.google.com/drive/folders/1rxgm28Ev1HHxs3VA_lC66xsjjQtkmGq6?usp=sharing",
   documentationPhotos: [
    {
     url: "/images/events/ihc-2026/ihc-doc-01.jpeg",

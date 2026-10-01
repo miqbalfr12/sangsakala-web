@@ -388,6 +388,41 @@
   box-shadow: 0 0 15px rgba(245, 158, 11, 0.25);
 }
 
+/* Cyan/Sky Outline Button (Dokumentasi Google Drive Cloud Archive) */
+.tactical-btn-chamfer-cyan {
+  position: relative;
+  border: none !important;
+  isolation: isolate;
+  background: transparent !important;
+  --btn-border: rgba(6, 182, 212, 0.6);
+  --btn-bg: rgba(22, 78, 99, 0.25);
+}
+.tactical-btn-chamfer-cyan::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--btn-border);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+  z-index: -2;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  pointer-events: none;
+}
+.tactical-btn-chamfer-cyan::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: var(--btn-bg);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+  z-index: -1;
+  transition: background-color 0.2s ease;
+  pointer-events: none;
+}
+.tactical-btn-chamfer-cyan:hover {
+  --btn-border: #06B6D4;
+  --btn-bg: rgba(14, 116, 144, 0.45);
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+}
+
 /* 3. Small Chips (Date, Location metadata) */
 .tactical-chip-chamfer {
   position: relative;
