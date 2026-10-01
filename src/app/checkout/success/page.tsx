@@ -60,14 +60,26 @@ function CheckoutSuccessContent() {
     const data = localStorage.getItem("sangsakala_success_order");
     let parsed: any = data ? JSON.parse(data) : null;
 
+    // Jika URL memiliki orderParam dan data di localStorage milik order ID yang BERBEDA,
+    // jangan gunakan data stale tersebut!
+    if (parsed && orderParam && parsed.orderId && parsed.orderId !== orderParam) {
+      parsed = null;
+    }
+
     const activeLookup = invoiceParam || orderParam || parsed?.invoiceNumber || parsed?.orderId;
 
-    if (!parsed && orderParam) {
+    if (orderParam) {
+      // Jika data localStorage cocok dengan orderParam, pakai sementara sebagai fast render
+      if (parsed && parsed.orderId === orderParam) {
+        setOrder(parsed);
+      }
+
       const apiUrl =
         process.env.NEXT_PUBLIC_SANGSAKALA_API_URL ||
         process.env.NEXT_PUBLIC_API_URL ||
         "https://api.sangsakala.com";
 
+      // Selalu fetch data resmi dari database untuk akurasi nominal, status, dan rincian peserta
       fetch(`${apiUrl}/register/dashboard-data`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -76,13 +88,27 @@ function CheckoutSuccessContent() {
         .then((res) => res.json())
         .then((json) => {
           if (json.success && json.data) {
-            setOrder(json.data);
+            const apiOrder = {
+              ...(parsed || {}),
+              ...json.data,
+              orderId: json.data.orderId || orderParam,
+              totalPrice: json.data.totalPrice ?? json.data.totalTagihan ?? json.data.total ?? 0,
+              registrationType: json.data.registrationType ?? (json.data.participants?.length > 1 ? "Kolektif" : "Individu"),
+            };
+            setOrder(apiOrder);
             if (json.data.statusTagihan === "LUNAS") {
               setDokuStatus("SUCCESS");
             }
+            try {
+              localStorage.setItem("sangsakala_success_order", JSON.stringify(apiOrder));
+            } catch (_) {}
+          } else if (parsed) {
+            setOrder(parsed);
           }
         })
-        .catch(() => {});
+        .catch(() => {
+          if (parsed) setOrder(parsed);
+        });
     } else if (parsed) {
       setOrder(parsed);
     } else {
@@ -122,7 +148,7 @@ function CheckoutSuccessContent() {
 
 *Data Donatur:*
 Nama: ${order.namaDonatur}
-Nominal Donasi: *Rp ${order.totalPrice.toLocaleString("id-ID")}*
+Nominal Donasi: *Rp ${(order.totalPrice ?? order.totalTagihan ?? order.total ?? 0).toLocaleString("id-ID")}*
 Doa/Catatan: ${order.catatan || "-"}
 
 Saya sudah mentransfer ke rekening ${bank?.bank} ${bank?.accountNumber} a.n ${bank?.accountName}.
@@ -142,7 +168,7 @@ Tipe: ${order.registrationType}
 ${order.registrationType === "Individu" ? "Nama Pendaftar" : "Nama Koordinator"}: ${order.koordinatorName}
 Klub: ${order.klub}
 Wilayah: ${order.kabupatenKota}, ${order.provinsi}
-${order.participants?.[0]?.noKta && order.participants[0].noKta !== "-" ? `No. KTA: ${order.participants[0].noKta}\nJalur: *${selekcabLabel}*\n` : ""}Total Tagihan: *Rp ${order.totalPrice.toLocaleString("id-ID")}*
+${order.participants?.[0]?.noKta && order.participants[0].noKta !== "-" ? `No. KTA: ${order.participants[0].noKta}\nJalur: *${selekcabLabel}*\n` : ""}Total Tagihan: *Rp ${(order.totalPrice ?? order.totalTagihan ?? order.total ?? 0).toLocaleString("id-ID")}*
 
 Saya sudah mentransfer ke rekening ${bank?.bank} ${bank?.accountNumber} a.n ${bank?.accountName}.
 Berikut saya lampirkan bukti transfernya. Terima kasih!`;
@@ -169,6 +195,17 @@ Berikut saya lampirkan bukti transfernya. Terima kasih!`;
 
     return `https://wa.me/${waPhone}?text=${encodedText}`;
   };
+
+  const participantCount = order.participants?.length || 0;
+  const isSingle = participantCount === 1 || (participantCount <= 1 && order.registrationType === "Individu");
+  const singleId = order.participants?.[0]?.uniqueId || order.participants?.[0]?.['ID Peserta'];
+  const queryParam = isSingle && singleId
+    ? `peserta=${encodeURIComponent(singleId)}`
+    : `kolektif=${encodeURIComponent(order.orderId || orderParam || "")}`;
+  const domain = order.eventSlug
+    ? `https://${order.eventSlug}.sangsakala.com`
+    : "https://scoring-day-selekcab-garut-2026.sangsakala.com";
+  const dashboardUrl = `${domain}/dashboard?${queryParam}`;
 
   return (
     <div className="min-h-screen bg-[#080B10] text-[#ECE8E1] relative overflow-hidden select-none pb-24">
@@ -233,7 +270,7 @@ Berikut saya lampirkan bukti transfernya. Terima kasih!`;
                 NOMINAL TAGIHAN RESMI:
               </div>
               <div className="text-3xl sm:text-4xl font-display font-bold text-[#FF4655] tracking-tight">
-                Rp {order.totalPrice.toLocaleString("id-ID")}
+                Rp {(order.totalPrice ?? order.totalTagihan ?? order.total ?? 0).toLocaleString("id-ID")}
               </div>
             </div>
 
@@ -305,7 +342,7 @@ Berikut saya lampirkan bukti transfernya. Terima kasih!`;
             </a>
           ) : (
             <a
-              href={`${order.eventSlug ? `https://${order.eventSlug}.sangsakala.com` : 'http://localhost:3000'}/dashboard?${order.registrationType === "Individu" && order.participants?.length > 0 ? 'peserta=' + (order.participants[0].uniqueId || order.participants[0]['ID Peserta']) : 'kolektif=' + (order.orderId || orderParam)}}`}
+              href={dashboardUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full py-4 font-heading uppercase tracking-widest text-xs sm:text-sm font-bold text-white bg-[#FF4655] hover:bg-[#FF5E6D] shadow-[0_0_25px_rgba(255,70,85,0.3)] transition-all clip-chamfer-btn flex items-center justify-center gap-2"
@@ -318,7 +355,7 @@ Berikut saya lampirkan bukti transfernya. Terima kasih!`;
               ) : (
                 <>
                   <ChevronRight className="w-4 h-4" />
-                  BUKA DASHBOARD {order.registrationType === "Kolektif" ? "KONTINGEN" : "PESERTA"}
+                  BUKA DASHBOARD {isSingle ? "PESERTA" : "KONTINGEN"}
                 </>
               )}
             </a>

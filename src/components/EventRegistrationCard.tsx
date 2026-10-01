@@ -204,8 +204,8 @@ export default function EventRegistrationCard({ event }: EventRegistrationCardPr
           </div>
         )}
 
-        {/* Bank Account Information */}
-        {event.bankInfo && (
+        {/* Bank Account Information (Disembunyikan jika metode pembayaran eksklusif PAYMENT_GATEWAY) */}
+        {event.bankInfo && event.paymentMethod !== "PAYMENT_GATEWAY" && (
           <div className="border-t border-white/10 pt-4">
             <span className="text-[10px] font-mono text-white/40 tracking-wider uppercase block mb-2">
               REKENING RESMI PENDAFTARAN
