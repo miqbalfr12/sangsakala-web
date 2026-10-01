@@ -9,7 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Initial production release of Sangsakala Web Gen-2 Portal.
 - Next.js responsive tactical interface with dark mode and cyber-tactical theme.
 - Collective and individual registration workflows for FESPATI tournaments.
-- Integrated Midtrans payment gateway checkout and invoice generation.
-- KTA (Kartu Tanda Anggota) digital membership registration and renewal system.
+- Real-time KTA verification and Selekcab eligibility validation during participant intake.
+- Integrated DOKU and Midtrans payment gateways with automated checkout session renewal.
+- KTA (Kartu Tanda Anggota) digital membership registration and renewal bundling system.
+- Official Indonesia Horsebow Competition (IHC 2026) event page with SK Pemenang and tactical photo gallery.
+- Dynamic tournament countdown timer and real-time quota indicator.
+- Automated WhatsApp notifications for registration intake and payment receipts.
 - Direct PostgreSQL 16 backend communication replacing legacy Google Apps Script forms.
 - Version badge `v2.0.0` integrated into tactical footer.
+
+### Fixed & Refactored
+- Complete elimination of Google Apps Script and Google Sheets dependencies (PostgreSQL 16 SSOT).
+- Connected chamfer notched outlines seamlessly across cards and gallery components.
+- Cleaned TacticalOutline bounds to eliminate accidental scrollbar triggers.
+- Portaled lightbox gallery to body to resolve zoom trapping and enabled touch gestures on mobile.
+- Handled unpaid balance breakdown and per-category subtotal on collective registration dashboard.
+- Redesigned legal terms, privacy, and refund policies to tactical UI with DOKU compliance.
