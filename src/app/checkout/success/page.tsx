@@ -25,14 +25,26 @@ export default function CheckoutSuccessPage() {
 function CheckoutSuccessContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [order, setOrder] = useState<any>(null);
-  const [copiedBank, setCopiedBank] = useState(false);
-  const [dokuStatus, setDokuStatus] = useState<string>("WAITING_PAYMENT");
-  const [checkingStatus, setCheckingStatus] = useState(false);
-
   const invoiceParam = searchParams.get("invoice") || searchParams.get("inv");
   const orderParam = searchParams.get("order");
   const successParam = searchParams.get("success");
+
+  const [order, setOrder] = useState<any>(null);
+  const [copiedBank, setCopiedBank] = useState(false);
+  const [dokuStatus, setDokuStatus] = useState<string>(() => {
+    if (typeof window !== "undefined") {
+      const sp = new URLSearchParams(window.location.search).get("success");
+      if (sp) return "SUCCESS";
+    }
+    return "WAITING_PAYMENT";
+  });
+  const [checkingStatus, setCheckingStatus] = useState(false);
+
+  const isOrderSettled =
+    dokuStatus === "SUCCESS" ||
+    order?.statusTagihan?.toUpperCase() === "LUNAS" ||
+    order?.orderStatus?.toUpperCase() === "LUNAS" ||
+    Boolean(successParam);
 
   const checkPaymentStatus = (activeLookup: string) => {
     if (!activeLookup) return;
@@ -48,6 +60,9 @@ function CheckoutSuccessContent() {
         if (json.success && json.data) {
           setDokuStatus(json.data.status);
           if (json.data.status === "SUCCESS") {
+            setOrder((prev: any) =>
+              prev ? { ...prev, statusTagihan: "LUNAS", orderStatus: "LUNAS" } : prev
+            );
             toast.success("Pembayaran terverifikasi lunas!");
           }
         }
@@ -252,12 +267,12 @@ Berikut saya lampirkan bukti transfernya. Terima kasih!`;
               </span>
               <span
                 className={`text-[10px] font-mono px-2 py-0.5 border ${
-                  dokuStatus === "SUCCESS"
+                  isOrderSettled
                     ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/30"
                     : "text-amber-400 bg-amber-500/10 border-amber-500/30"
                 }`}
               >
-                {dokuStatus === "SUCCESS"
+                {isOrderSettled
                   ? "LUNAS // TERVERIFIKASI OTOMATIS"
                   : order.dokuPaymentUrl
                   ? "MENUNGGU PEMBAYARAN ONLINE"
@@ -275,7 +290,7 @@ Berikut saya lampirkan bukti transfernya. Terima kasih!`;
             </div>
 
             {/* DOKU Online Payment Action */}
-            {order.dokuPaymentUrl && dokuStatus !== "SUCCESS" && (
+            {order.dokuPaymentUrl && !isOrderSettled && (
               <div className="pt-3 border-t border-white/10 space-y-3">
                 <div className="p-3 bg-[#FF4655]/10 border border-[#FF4655]/30 text-xs font-mono text-white/80">
                   <div className="font-bold text-[#FF4655] uppercase tracking-wide flex items-center gap-1.5 mb-1">
@@ -362,7 +377,7 @@ Berikut saya lampirkan bukti transfernya. Terima kasih!`;
           )}
 
           {/* Tombol Re-check status manual jika masih belum lunas */}
-          {dokuStatus !== "SUCCESS" && (
+          {!isOrderSettled && (
             <button
               type="button"
               onClick={() => checkPaymentStatus(invoiceParam || orderParam || order?.invoiceNumber || order?.orderId)}
