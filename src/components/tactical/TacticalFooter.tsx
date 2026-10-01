@@ -128,7 +128,7 @@ export function TacticalFooter() {
           <div className="flex items-center gap-4 text-center md:text-right">
             <span>LOC: GARUT, JAWA BARAT</span>
             <span className="text-white/20">|</span>
-            <span>VER: v2.0.0</span>
+            <span>VER: v2.31.21</span>
           </div>
         </div>
       </div>
