@@ -136,19 +136,6 @@ function CheckoutSuccessContent() {
     }
   }, [router, invoiceParam, orderParam]);
 
-  // Polling otomatis setiap 5 detik selama status belum Lunas (deteksi instan bayar dari simulator/m-Banking)
-  useEffect(() => {
-    if (isOrderSettled || dokuStatus === "SUCCESS") return;
-    const activeLookup = invoiceParam || orderParam || order?.invoiceNumber || order?.orderId;
-    if (!activeLookup) return;
-
-    const timer = setInterval(() => {
-      checkPaymentStatus(activeLookup);
-    }, 5000);
-
-    return () => clearInterval(timer);
-  }, [isOrderSettled, dokuStatus, invoiceParam, orderParam, order?.invoiceNumber, order?.orderId]);
-
   if (!order) {
     return (
       <div className="min-h-screen bg-[#080B10] flex items-center justify-center text-white/50 font-mono text-sm">
