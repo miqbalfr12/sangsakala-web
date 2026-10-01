@@ -174,13 +174,13 @@ export default function EventRegistrationCard({ event }: EventRegistrationCardPr
           </div>
         ) : event.isRegistrationLocked ? (
           <div className="space-y-4 pt-2">
-            <div className="relative bg-amber-500/10 border border-amber-500/30 p-4 clip-chamfer-btn">
+            <div className="relative bg-amber-500/10 p-4 clip-chamfer-btn">
               <TacticalOutline variant="btn" className="text-amber-500/40" />
-              <div className="flex items-center gap-2 text-amber-400 font-bold text-xs font-mono uppercase mb-1">
+              <div className="relative z-10 flex items-center gap-2 text-amber-400 font-bold text-xs font-mono uppercase mb-1">
                 <Lock className="w-3.5 h-3.5" />
                 <span>PENDAFTARAN DIKUNCI SEMENTARA</span>
               </div>
-              <p className="text-xs text-white/70 font-sans leading-relaxed">
+              <p className="relative z-10 text-xs text-white/70 font-sans leading-relaxed">
                 {event.registrationLockMessage || "Pendaftaran ditutup sementara khusus untuk malam ini. Silakan kunjungi kembali besok pagi."}
               </p>
             </div>
@@ -188,10 +188,11 @@ export default function EventRegistrationCard({ event }: EventRegistrationCardPr
             <button
               type="button"
               disabled
-              className="w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 bg-white/5 border border-white/10 text-white/40 text-xs sm:text-sm font-mono font-bold uppercase tracking-widest clip-chamfer-btn cursor-not-allowed select-none"
+              className="relative w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 bg-white/5 text-white/40 text-xs sm:text-sm font-mono font-bold uppercase tracking-widest clip-chamfer-btn cursor-not-allowed select-none"
             >
-              <Lock className="w-4 h-4 text-amber-400/80" />
-              <span>PENDAFTARAN DITUTUP SEMENTARA</span>
+              <TacticalOutline variant="btn" className="text-white/10" />
+              <Lock className="w-4 h-4 text-amber-400/80 relative z-10" />
+              <span className="relative z-10">PENDAFTARAN DITUTUP SEMENTARA</span>
             </button>
           </div>
         ) : (

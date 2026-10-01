@@ -143,71 +143,76 @@ export function TacticalEventGallery({
 
   return (
     <>
-      <section className="relative w-full bg-[#0B0E14] border border-white/10 p-4 sm:p-6 lg:p-8 clip-chamfer-card select-none overflow-hidden shadow-2xl">
-      {/* Background Ambience */}
-      <div className="absolute inset-0 tactical-grid opacity-25 pointer-events-none" />
-      <div className="absolute right-6 top-8 hidden lg:block text-right pointer-events-none">
-        <span className="text-8xl font-display font-bold text-white/[0.02] tracking-widest uppercase block">
-          GALLERY
-        </span>
-      </div>
+      <section className="relative w-full bg-[#0B0E14] p-4 sm:p-6 lg:p-8 clip-chamfer-card select-none overflow-hidden shadow-2xl">
+        <TacticalOutline variant="card" className="text-white/15" />
 
-      <div className="w-full relative z-10 space-y-8">
-        {/* ================= HEADER HUD ================= */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-6">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-mono text-[#FF4655] tracking-widest uppercase mb-2">
-              <span className="w-2 h-2 bg-[#FF4655]" />
-              <span>// 03_TACTICAL_GALLERY // FIELD_ARCHIVE</span>
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight uppercase text-white">
-              DOKUMENTASI RESMI PERTANDINGAN
-            </h2>
-            <p className="mt-2 text-xs sm:text-sm text-white/60 max-w-2xl font-sans leading-relaxed">
-              Arsip visual resmi {eventTitle}. Momen penganugerahan juara, penyerahan medali prestasi, dan potret sportivitas kejuaraan.
-            </p>
-          </div>
-
-          {/* Quick HUD Metrics & Autoplay Toggle */}
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-2 px-3 py-1.5 bg-black/60 border border-white/10 text-[11px] font-mono text-white/70 clip-chamfer-btn">
-              <Camera className="w-3.5 h-3.5 text-[#FF4655]" />
-              <span>{totalPhotos} FOTO TEREKAM</span>
-            </div>
-
-            {documentationDriveUrl && (
-              <a
-                href={documentationDriveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Buka Folder Google Drive Resmi (Semua Foto Resolusi Penuh)"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-cyan-950/40 hover:bg-cyan-900/60 border border-cyan-500/30 text-[11px] font-mono font-bold uppercase tracking-wider text-cyan-300 clip-chamfer-btn transition-colors cursor-pointer shadow-[0_0_10px_rgba(6,182,212,0.15)]"
-              >
-                <FolderArchive className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Google Drive Folder</span>
-                <ExternalLink className="w-3 h-3 text-cyan-400/70" />
-              </a>
-            )}
-
-            <button
-              type="button"
-              onClick={() => setIsAutoPlaying((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/15 text-[11px] font-mono font-bold uppercase tracking-wider text-white clip-chamfer-btn transition-colors cursor-pointer"
-            >
-              {isAutoPlaying ? (
-                <>
-                  <Pause className="w-3 h-3 text-amber-400" />
-                  <span>Jeda Gulir</span>
-                </>
-              ) : (
-                <>
-                  <Play className="w-3 h-3 text-emerald-400" />
-                  <span>Mulai Bergulir</span>
-                </>
-              )}
-            </button>
-          </div>
+        {/* Background Ambience */}
+        <div className="absolute inset-0 tactical-grid opacity-25 pointer-events-none" />
+        <div className="absolute right-6 top-8 hidden lg:block text-right pointer-events-none">
+          <span className="text-8xl font-display font-bold text-white/[0.02] tracking-widest uppercase block">
+            GALLERY
+          </span>
         </div>
+
+        <div className="w-full relative z-10 space-y-8">
+          {/* ================= HEADER HUD ================= */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-6">
+            <div>
+              <div className="flex items-center gap-2 text-xs font-mono text-[#FF4655] tracking-widest uppercase mb-2">
+                <span className="w-2 h-2 bg-[#FF4655]" />
+                <span>// 03_TACTICAL_GALLERY // FIELD_ARCHIVE</span>
+              </div>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight uppercase text-white">
+                DOKUMENTASI RESMI PERTANDINGAN
+              </h2>
+              <p className="mt-2 text-xs sm:text-sm text-white/60 max-w-2xl font-sans leading-relaxed">
+                Arsip visual resmi {eventTitle}. Momen penganugerahan juara, penyerahan medali prestasi, dan potret sportivitas kejuaraan.
+              </p>
+            </div>
+
+            {/* Quick HUD Metrics & Autoplay Toggle */}
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="relative flex items-center gap-2 px-3 py-1.5 bg-black/60 text-[11px] font-mono text-white/70 clip-chamfer-btn">
+                <TacticalOutline variant="btn" className="text-white/15" />
+                <Camera className="w-3.5 h-3.5 text-[#FF4655] relative z-10" />
+                <span className="relative z-10">{totalPhotos} FOTO TEREKAM</span>
+              </div>
+
+              {documentationDriveUrl && (
+                <a
+                  href={documentationDriveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Buka Folder Google Drive Resmi (Semua Foto Resolusi Penuh)"
+                  className="group relative inline-flex items-center gap-1.5 px-3 py-1.5 bg-cyan-950/40 hover:bg-cyan-900/60 text-[11px] font-mono font-bold uppercase tracking-wider text-cyan-300 clip-chamfer-btn transition-colors cursor-pointer shadow-[0_0_10px_rgba(6,182,212,0.15)]"
+                >
+                  <TacticalOutline variant="btn" className="text-cyan-500/30 group-hover:text-cyan-400/60" />
+                  <FolderArchive className="w-3.5 h-3.5 text-cyan-400 relative z-10" />
+                  <span className="relative z-10">Google Drive Folder</span>
+                  <ExternalLink className="w-3 h-3 text-cyan-400/70 relative z-10" />
+                </a>
+              )}
+
+              <button
+                type="button"
+                onClick={() => setIsAutoPlaying((prev) => !prev)}
+                className="group relative inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/5 hover:bg-white/10 text-[11px] font-mono font-bold uppercase tracking-wider text-white clip-chamfer-btn transition-colors cursor-pointer"
+              >
+                <TacticalOutline variant="btn" className="text-white/15 group-hover:text-white/30" />
+                {isAutoPlaying ? (
+                  <>
+                    <Pause className="w-3 h-3 text-amber-400 relative z-10" />
+                    <span className="relative z-10">Jeda Gulir</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-3 h-3 text-emerald-400 relative z-10" />
+                    <span className="relative z-10">Mulai Bergulir</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
 
         {/* ================= MAIN FEATURED VIEWPORT ================= */}
         <div className="relative group/viewport bg-[#121820] clip-chamfer-card overflow-hidden shadow-2xl">
