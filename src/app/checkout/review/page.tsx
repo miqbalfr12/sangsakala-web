@@ -119,6 +119,12 @@ export default function CheckoutReviewPage() {
         const isRenewal = pStatus === "BERAKHIR" || pStatus === "EXPIRED" || Boolean(p.noKta && p.noKta !== "-" && p.noKta !== "--");
         const bType = isBundled ? (isRenewal ? "RENEWAL" : "NEW") : null;
         const bFee = isBundled ? (isRenewal ? 80000 : 125000) : 0;
+        
+        let safeNoKta = p.noKta;
+        if (isBundled && !isRenewal && (!safeNoKta || safeNoKta === "-" || safeNoKta === "--" || safeNoKta === "0")) {
+          safeNoKta = "member-auto";
+        }
+
         return {
           ...p,
           uniqueId:
@@ -127,6 +133,7 @@ export default function CheckoutReviewPage() {
           bundleKta: isBundled,
           bundleType: bType,
           bundleFee: bFee,
+          noKta: safeNoKta,
         };
       }) || [];
 
