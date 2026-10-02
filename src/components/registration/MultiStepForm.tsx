@@ -686,6 +686,9 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
                     className="w-full bg-[#141A24] border border-white/15 focus:border-[#FF4655] focus:ring-1 focus:ring-[#FF4655] text-white px-3.5 py-2.5 text-sm outline-none transition-all placeholder:text-white/30"
                     {...form.register("klub")}
                   />
+                  <p className="text-[10px] text-white/50 md:hidden leading-snug italic mt-0.5">
+                    *List klub muncul di atas keyboard. Klik jika tersedia.
+                  </p>
                   {form.formState.errors.klub && (
                     <p className="text-xs font-mono text-[#FF4655]">
                       {form.formState.errors.klub.message}
@@ -1155,6 +1158,9 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
                       className="w-full bg-[#0F141E] border border-white/15 focus:border-[#FF4655] text-white px-3.5 py-2.5 text-sm outline-none"
                       {...form.register(`participants.${index}.klub`)}
                     />
+                    <p className="text-[10px] text-white/50 md:hidden leading-snug italic mt-0.5">
+                      *List klub muncul di atas keyboard. Klik jika tersedia.
+                    </p>
                   </div>
 
                   <div className="grid sm:grid-cols-2 gap-4">
