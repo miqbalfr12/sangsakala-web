@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm, useFieldArray, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -128,6 +128,19 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
     control: form.control,
     name: "participants",
   });
+
+  const [clubs, setClubs] = useState<any[]>([]);
+
+  useEffect(() => {
+    const fetchClubs = async () => {
+      try {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_SANGSAKALA_API_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.sangsakala.com"}/kta/clubs`);
+        const result = await res.json();
+        if (result.success) setClubs(result.data);
+      } catch (err) {}
+    };
+    fetchClubs();
+  }, []);
 
   const watchAll = form.watch();
 
@@ -508,6 +521,11 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
         onKeyDown={handleKeyDown}
         className="space-y-6 relative z-10"
       >
+        <datalist id="clubs-list">
+          {clubs.map((c: any) => (
+            <option key={c.id} value={c.name} />
+          ))}
+        </datalist>
         {/* STEP 1: PILIH TIPE PENDAFTARAN */}
         {step === 1 && (
           <div className="space-y-6 animate-in fade-in duration-300">
@@ -663,6 +681,7 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
                   </Label>
                   <input
                     id="klub"
+                    list="clubs-list"
                     placeholder="Nama klub / utusan panahan..."
                     className="w-full bg-[#141A24] border border-white/15 focus:border-[#FF4655] focus:ring-1 focus:ring-[#FF4655] text-white px-3.5 py-2.5 text-sm outline-none transition-all placeholder:text-white/30"
                     {...form.register("klub")}
@@ -1131,6 +1150,7 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
                       </span>
                     </div>
                     <input
+                      list="clubs-list"
                       placeholder={`Sama dengan koordinator (${watchAll.klub || "Klub Koordinator"})`}
                       className="w-full bg-[#0F141E] border border-white/15 focus:border-[#FF4655] text-white px-3.5 py-2.5 text-sm outline-none"
                       {...form.register(`participants.${index}.klub`)}
