@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Target, ExternalLink } from "lucide-react";
+import pkg from "../../../../package.json";
 
 export function TacticalFooter() {
   return (
@@ -128,7 +129,7 @@ export function TacticalFooter() {
           <div className="flex items-center gap-4 text-center md:text-right">
             <span>LOC: GARUT, JAWA BARAT</span>
             <span className="text-white/20">|</span>
-            <span>VER: v2.31.21</span>
+            <span>VER: v{pkg.version}</span>
           </div>
         </div>
       </div>
