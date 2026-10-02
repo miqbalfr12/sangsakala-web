@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Script from "next/script";
 import { DOKU_JOKUL_SCRIPT_URL, openDokuCheckout } from "@/lib/doku-popup";
@@ -18,12 +18,17 @@ import {
 import { toast } from "sonner";
 
 export default function KtaRegisterPage() {
+  const [clubs, setClubs] = useState<any[]>([]);
+  const [selectedClubId, setSelectedClubId] = useState<string>("");
+  const [isCustomClub, setIsCustomClub] = useState(false);
+
   const [formData, setFormData] = useState({
     name: "",
     whatsapp: "",
     email: "",
     birthDate: "",
     gender: "L",
+    clubId: "",
     kontingen: "",
     provinsi: "Jawa Barat",
     kabupatenKota: "Garut",
@@ -35,6 +40,34 @@ export default function KtaRegisterPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [paymentSession, setPaymentSession] = useState<any>(null);
 
+  useEffect(() => {
+    const fetchClubs = async () => {
+      try {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "https://api.sangsakala.com"}/kta/clubs`);
+        const result = await res.json();
+        if (result.success) {
+          setClubs(result.data);
+        }
+      } catch (err) {
+        console.error("Gagal memuat daftar klub", err);
+      }
+    };
+    fetchClubs();
+  }, []);
+
+  const handleClubChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const val = e.target.value;
+    setSelectedClubId(val);
+    if (val === "CUSTOM") {
+      setIsCustomClub(true);
+      setFormData({ ...formData, clubId: "", kontingen: "" });
+    } else {
+      setIsCustomClub(false);
+      const selectedClub = clubs.find(c => c.id === val);
+      setFormData({ ...formData, clubId: val, kontingen: selectedClub ? selectedClub.name : "" });
+    }
+  };
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
@@ -44,6 +77,14 @@ export default function KtaRegisterPage() {
     if (!formData.name.trim() || !formData.whatsapp.trim()) {
       toast.error("Nama lengkap dan nomor WhatsApp wajib diisi.");
       return;
+    }
+    
+    if (!isCustomClub && selectedClubId) {
+      const selectedClub = clubs.find(c => c.id === selectedClubId);
+      if (selectedClub && selectedClub.status !== "ACTIVE") {
+        toast.error(`Klub ${selectedClub.name} berstatus TIDAK AKTIF. Harap perpanjang SK terlebih dahulu.`);
+        return;
+      }
     }
 
     setIsSubmitting(true);
@@ -242,14 +283,36 @@ export default function KtaRegisterPage() {
                   <label className="text-xs font-mono text-white/70 block mb-1">
                     Klub / Sasana Panahan:
                   </label>
-                  <input
-                    type="text"
-                    name="kontingen"
-                    value={formData.kontingen}
-                    onChange={handleChange}
-                    placeholder="Contoh: Ngajago Archery Club / D'Raas Stable"
-                    className="w-full bg-[#141A24] border border-white/20 text-white px-3.5 py-2.5 text-sm font-mono outline-none focus:border-[#FF4655]"
-                  />
+                  <select
+                    className="w-full bg-[#141A24] border border-white/20 text-white px-3.5 py-2.5 text-sm font-mono outline-none focus:border-[#FF4655] mb-2"
+                    value={selectedClubId}
+                    onChange={handleClubChange}
+                  >
+                    <option value="">-- Pilih Klub Anda --</option>
+                    {clubs.map(c => (
+                      <option 
+                        key={c.id} 
+                        value={c.id} 
+                        disabled={c.status !== "ACTIVE"}
+                        className={c.status !== "ACTIVE" ? "text-gray-500 bg-gray-900" : ""}
+                      >
+                        {c.name} {c.status !== "ACTIVE" ? "(TIDAK AKTIF - Perlu Perpanjang SK)" : ""}
+                      </option>
+                    ))}
+                    <option value="CUSTOM">[LAINNYA] - Klub Luar Garut / Sekolah / Mandiri</option>
+                  </select>
+
+                  {isCustomClub && (
+                    <input
+                      type="text"
+                      name="kontingen"
+                      value={formData.kontingen}
+                      onChange={handleChange}
+                      placeholder="Ketik nama klub / sekolah Anda..."
+                      className="w-full bg-[#141A24] border border-white/20 text-white px-3.5 py-2.5 text-sm font-mono outline-none focus:border-[#FF4655] border-l-4 border-l-yellow-500"
+                      required={isCustomClub}
+                    />
+                  )}
                 </div>
 
                 <div>
