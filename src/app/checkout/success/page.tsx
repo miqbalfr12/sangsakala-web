@@ -354,6 +354,97 @@ Berikut saya lampirkan bukti transfernya. Terima kasih!`;
               </div>
             </div>
 
+            {/* Rincian Tagihan Resmi (Line Items Detail) */}
+            <div className="pt-3 border-t border-white/10 text-left space-y-2.5">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 flex items-center justify-between">
+                <span>Rincian Pembayaran:</span>
+                <span className="text-[10px] text-white/40">// DETAIL ITEMS</span>
+              </div>
+              <div className="space-y-2 bg-[#0A0E17] border border-white/10 p-3.5 clip-chamfer-btn">
+                {(() => {
+                  const parts = order.participants || [];
+                  const items: { label: string; desc?: string; price: number }[] = [];
+
+                  parts.forEach((p: any) => {
+                    const pName = p.name || p.Name || p["Nama Peserta"] || "Peserta";
+                    if (Array.isArray(p.categoriesDetail) && p.categoriesDetail.length > 0) {
+                      p.categoriesDetail.forEach((cd: any) => {
+                        items.push({
+                          label: `${pName} - ${cd.name}`,
+                          desc: "Kategori Lomba",
+                          price: Number(cd.price) || 0,
+                        });
+                      });
+                    } else if (p.categories && Array.isArray(p.categories)) {
+                      p.categories.forEach((cat: any) => {
+                        items.push({
+                          label: `${pName} - ${cat.name || cat.label || "Kategori"}`,
+                          desc: "Kategori Lomba",
+                          price: Number(cat.price) || 30000,
+                        });
+                      });
+                    } else {
+                      const catName = p.Kategori || p.categoryName || "Kategori Lomba";
+                      items.push({
+                        label: `${pName} - ${catName}`,
+                        desc: "Kategori Lomba",
+                        price: Number(p.price || p.categoryPrice || 30000),
+                      });
+                    }
+
+                    // KTA dari participant jika ada
+                    if (p.bundleKta && (p.bundleFee || p.ktaFee)) {
+                      const fee = Number(p.bundleFee || p.ktaFee || (p.bundleType === "RENEWAL" ? 80000 : 125000));
+                      const label = p.ktaActionLabel || (p.bundleType === "RENEWAL" ? "Perpanjangan KTA FESPATI" : "Pembuatan KTA Baru FESPATI");
+                      items.push({
+                        label: `${pName} - ${label}`,
+                        desc: "Layanan Keanggotaan KTA",
+                        price: fee,
+                      });
+                    }
+                  });
+
+                  // Jika ada order.ktaBundles dan belum masuk di items
+                  if (Array.isArray(order.ktaBundles) && order.ktaBundles.length > 0) {
+                    order.ktaBundles.forEach((kb: any) => {
+                      const exists = items.some((it) => it.label.includes(kb.name) && it.desc?.includes("KTA"));
+                      if (!exists) {
+                        items.push({
+                          label: `${kb.name} - ${kb.actionLabel || (kb.bundleType === "RENEWAL" ? "Perpanjangan KTA FESPATI" : "Pembuatan KTA Baru FESPATI")}`,
+                          desc: "Layanan Keanggotaan KTA",
+                          price: Number(kb.fee || (kb.bundleType === "RENEWAL" ? 80000 : 125000)),
+                        });
+                      }
+                    });
+                  }
+
+                  if (items.length === 0) {
+                    return (
+                      <div className="text-xs font-mono text-slate-400 py-1">
+                        Pendaftaran Event {order.eventName || order.orderId}
+                      </div>
+                    );
+                  }
+
+                  return (
+                    <div className="divide-y divide-white/5 space-y-2">
+                      {items.map((it, idx) => (
+                        <div key={idx} className={`flex items-start justify-between gap-3 text-xs font-mono ${idx > 0 ? "pt-2" : ""}`}>
+                          <div className="min-w-0 pr-2">
+                            <div className="text-slate-200 font-medium truncate">{it.label}</div>
+                            {it.desc && <div className="text-[10px] text-slate-400 mt-0.5">{it.desc}</div>}
+                          </div>
+                          <div className="text-right shrink-0 text-white font-bold">
+                            Rp {it.price.toLocaleString("id-ID")}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  );
+                })()}
+              </div>
+            </div>
+
             {/* DOKU Online Payment Action */}
             {(order.dokuPaymentUrl || order.paymentMode === "PAYMENT_GATEWAY" || order.paymentMethod === "PAYMENT_GATEWAY") && !isOrderSettled && (
               <div className="pt-3 border-t border-white/10 space-y-3">
