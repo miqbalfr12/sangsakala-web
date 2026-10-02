@@ -142,6 +142,46 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
     fetchClubs();
   }, []);
 
+  const isClubOfficial = (clubName: string | undefined | null) => {
+    if (!clubName) return false;
+    const clean = clubName.trim().toLowerCase().replace(/[\s\-_().]/g, "");
+    if (!clean || clean.length < 2 || clean === "test") return false;
+
+    const activeClubs = clubs.length > 0
+      ? clubs.filter((c: any) => c.status === "ACTIVE" || !c.status)
+      : [
+          "AL AQSHA",
+          "BADAHIYAH ARCHERY CLUB",
+          "BBB",
+          "D'RAAS STABLE",
+          "DADANG JAYA ARCHERY",
+          "GARUT HORSEBOW ARCHERY",
+          "JANNISARY ARCHERY CLUB",
+          "JEMPARING GARUT CLUB",
+          "KAHFI ARCHERY",
+          "NGAJAGO ARCHERY CLUB",
+          "OJOL ARCHERY CLUB",
+          "OTW ARCHERY CLUB",
+          "RUMAH ARCHERY GARUT ( RAGA )",
+          "SCOUT ARCHERY COMMUNITY",
+          "SUDIRMAN ARCHERY",
+          "TUAH HORSEBOW ACRHERY",
+          "WALID IBRAHIM SUNNAH SPORT (WISS)"
+        ].map((name) => ({ name }));
+
+    return activeClubs.some((c: any) => {
+      const rawTarget = (c.name || "").trim().toLowerCase();
+      const cleanTarget = rawTarget.replace(/[\s\-_().]/g, "");
+      if (cleanTarget === clean) return true;
+      const matchParen = rawTarget.match(/\((.*?)\)/);
+      if (matchParen && matchParen[1]) {
+        const parenClean = matchParen[1].trim().toLowerCase().replace(/[\s\-_().]/g, "");
+        if (parenClean === clean) return true;
+      }
+      return false;
+    });
+  };
+
   const watchAll = form.watch();
 
   const nextStep = async (e?: React.MouseEvent) => {
@@ -689,6 +729,21 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
                   <p className="text-[10px] text-white/50 md:hidden leading-snug italic mt-0.5">
                     *List klub muncul di atas keyboard. Klik jika tersedia.
                   </p>
+                  {watchAll.klub && watchAll.klub.trim().length >= 2 && (
+                    <div className="mt-1">
+                      {isClubOfficial(watchAll.klub) ? (
+                        <div className="flex items-center gap-1.5 text-[11px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-1">
+                          <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                          <span>Klub Resmi FESPATI Garut (Berhak SELEKCAB & KTA)</span>
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-1.5 text-[11px] font-mono text-white/60 bg-white/5 border border-white/10 px-2 py-1">
+                          <Info className="w-3.5 h-3.5 shrink-0 text-white/40" />
+                          <span>Klub di luar naungan FESPATI Garut (Jalur Scoring Day Only)</span>
+                        </div>
+                      )}
+                    </div>
+                  )}
                   {form.formState.errors.klub && (
                     <p className="text-xs font-mono text-[#FF4655]">
                       {form.formState.errors.klub.message}
@@ -1161,6 +1216,21 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
                     <p className="text-[10px] text-white/50 md:hidden leading-snug italic mt-0.5">
                       *List klub muncul di atas keyboard. Klik jika tersedia.
                     </p>
+                    {(() => {
+                      const effectiveClub = watchAll.participants?.[index]?.klub || watchAll.klub;
+                      if (!effectiveClub || effectiveClub.trim().length < 2) return null;
+                      return isClubOfficial(effectiveClub) ? (
+                        <div className="flex items-center gap-1.5 text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 mt-1">
+                          <CheckCircle2 className="w-3 h-3 shrink-0" />
+                          <span>Klub Resmi FESPATI Garut</span>
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-1.5 text-[10px] font-mono text-white/50 bg-white/5 border border-white/10 px-2 py-0.5 mt-1">
+                          <Info className="w-3 h-3 shrink-0 text-white/40" />
+                          <span>Luar naungan FESPATI Garut (Scoring Day Only)</span>
+                        </div>
+                      );
+                    })()}
                   </div>
 
                   <div className="grid sm:grid-cols-2 gap-4">

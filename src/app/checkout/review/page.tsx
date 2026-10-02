@@ -26,6 +26,26 @@ import {
   Sparkles
 } from "lucide-react";
 
+const DEFAULT_FESPATI_GARUT_CLUBS = [
+  "AL AQSHA",
+  "BADAHIYAH ARCHERY CLUB",
+  "BBB",
+  "D'RAAS STABLE",
+  "DADANG JAYA ARCHERY",
+  "GARUT HORSEBOW ARCHERY",
+  "JANNISARY ARCHERY CLUB",
+  "JEMPARING GARUT CLUB",
+  "KAHFI ARCHERY",
+  "NGAJAGO ARCHERY CLUB",
+  "OJOL ARCHERY CLUB",
+  "OTW ARCHERY CLUB",
+  "RUMAH ARCHERY GARUT ( RAGA )",
+  "SCOUT ARCHERY COMMUNITY",
+  "SUDIRMAN ARCHERY",
+  "TUAH HORSEBOW ACRHERY",
+  "WALID IBRAHIM SUNNAH SPORT (WISS)"
+];
+
 export default function CheckoutReviewPage() {
   const router = useRouter();
   const [order, setOrder] = useState<any>(null);
@@ -34,6 +54,50 @@ export default function CheckoutReviewPage() {
   const [copiedBank, setCopiedBank] = useState(false);
   const [selectedKtaBundles, setSelectedKtaBundles] = useState<Record<number, boolean>>({});
   const [paymentMode, setPaymentMode] = useState<"DOKU" | "MANUAL">("DOKU");
+  const [clubs, setClubs] = useState<any[]>([]);
+
+  useEffect(() => {
+    const fetchClubs = async () => {
+      try {
+        const apiUrl =
+          process.env.NEXT_PUBLIC_SANGSAKALA_API_URL ||
+          process.env.NEXT_PUBLIC_API_URL ||
+          "https://api.sangsakala.com";
+        const res = await fetch(`${apiUrl}/kta/clubs`);
+        const json = await res.json();
+        if (json.success && Array.isArray(json.data)) {
+          setClubs(json.data);
+        }
+      } catch (e) {
+        // Fallback to DEFAULT_FESPATI_GARUT_CLUBS
+      }
+    };
+    fetchClubs();
+  }, []);
+
+  const isOfficialFespatiClub = (clubName: string | undefined | null) => {
+    if (!clubName) return false;
+    const clean = clubName.trim().toLowerCase().replace(/[\s\-_().]/g, "");
+    if (!clean || clean.length < 2 || clean === "test") return false;
+
+    const activeClubs = clubs.length > 0
+      ? clubs.filter((c: any) => c.status === "ACTIVE" || !c.status)
+      : DEFAULT_FESPATI_GARUT_CLUBS.map((name) => ({ name }));
+
+    return activeClubs.some((c: any) => {
+      const rawTarget = (c.name || "").trim().toLowerCase();
+      const cleanTarget = rawTarget.replace(/[\s\-_().]/g, "");
+      if (cleanTarget === clean) return true;
+
+      // Toleransi singkatan/akronim resmi dalam tanda kurung
+      const matchParen = rawTarget.match(/\((.*?)\)/);
+      if (matchParen && matchParen[1]) {
+        const parenClean = matchParen[1].trim().toLowerCase().replace(/[\s\-_().]/g, "");
+        if (parenClean === clean) return true;
+      }
+      return false;
+    });
+  };
 
   const toggleKtaBundle = (idx: number) => {
     setSelectedKtaBundles((prev) => ({
@@ -92,13 +156,17 @@ export default function CheckoutReviewPage() {
   const isKtaEvent = event.requireKta || event.ktaRequirement === "HYBRID" || event.ktaRequirement === "REQUIRED";
   const effectivePaymentMethod = event.paymentMethod || "HYBRID";
 
-  // Hitung total biaya KTA berdasarkan pilihan per peserta
+  // Hitung total biaya KTA berdasarkan pilihan per peserta (Khusus klub resmi FESPATI Garut)
   let totalKtaFee = 0;
   let totalBundleCount = 0;
   participants.forEach((p: any, idx: number) => {
-    if (selectedKtaBundles[idx]) {
-      const pStatus = p.ktaStatus || "NON_KTA";
-      const isRenewal = pStatus === "BERAKHIR" || pStatus === "EXPIRED" || Boolean(p.noKta && p.noKta !== "-" && p.noKta !== "--");
+    const participantClub = p.klub || order.klub || "";
+    const isFespatiClub = isOfficialFespatiClub(participantClub);
+    const pStatus = p.ktaStatus || "NON_KTA";
+    const isRenewal = pStatus === "BERAKHIR" || pStatus === "EXPIRED" || Boolean(p.noKta && p.noKta !== "-" && p.noKta !== "--");
+    const isEligible = isRenewal || isFespatiClub;
+
+    if (selectedKtaBundles[idx] && isEligible) {
       const fee = isRenewal ? 80000 : 125000;
       totalKtaFee += fee;
       totalBundleCount += 1;
@@ -114,9 +182,12 @@ export default function CheckoutReviewPage() {
     const orderId = `ORD-${Date.now()}`;
     const updatedParticipants =
       order.participants?.map((p: any, idx: number) => {
-        const isBundled = !!selectedKtaBundles[idx];
+        const participantClub = p.klub || order.klub || "";
+        const isFespatiClub = isOfficialFespatiClub(participantClub);
         const pStatus = p.ktaStatus || "NON_KTA";
         const isRenewal = pStatus === "BERAKHIR" || pStatus === "EXPIRED" || Boolean(p.noKta && p.noKta !== "-" && p.noKta !== "--");
+        const isEligible = isRenewal || isFespatiClub;
+        const isBundled = !!selectedKtaBundles[idx] && isEligible;
         const bType = isBundled ? (isRenewal ? "RENEWAL" : "NEW") : null;
         const bFee = isBundled ? (isRenewal ? 80000 : 125000) : 0;
         
@@ -330,7 +401,18 @@ export default function CheckoutReviewPage() {
                 </div>
                 <div className="space-y-1">
                   <span className="text-white/40 block">// ASAL KLUB / UTUSAN</span>
-                  <span className="text-white font-bold text-sm">{order.klub}</span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-white font-bold text-sm">{order.klub}</span>
+                    {isOfficialFespatiClub(order.klub) ? (
+                      <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-1.5 py-0.5 font-bold">
+                        NAUNGAN FESPATI GARUT
+                      </span>
+                    ) : (
+                      <span className="text-[10px] font-mono text-white/50 bg-white/5 border border-white/10 px-1.5 py-0.5">
+                        LUAR FESPATI GARUT
+                      </span>
+                    )}
+                  </div>
                 </div>
                 <div className="space-y-1">
                   <span className="text-white/40 block">// WILAYAH DOMISILI</span>
@@ -400,10 +482,12 @@ export default function CheckoutReviewPage() {
                 {order.participants?.map((p: any, i: number) => {
                   const displayName =
                     order.registrationType === "Individu" ? order.koordinatorName : p.name;
+                  const participantClub = p.klub || order.klub || "";
+                  const isFespatiClub = isOfficialFespatiClub(participantClub);
                   const pKtaStatus = p.ktaStatus || "NON_KTA";
                   const pBundleType: "RENEWAL" | "NEW" | null =
-                    pKtaStatus === "BERAKHIR" ? "RENEWAL" : pKtaStatus === "AKTIF" ? null : "NEW";
-                  const isBundled = !!selectedKtaBundles[i];
+                    pKtaStatus === "BERAKHIR" ? "RENEWAL" : (pKtaStatus === "AKTIF" || !isFespatiClub) ? null : "NEW";
+                  const isBundled = !!selectedKtaBundles[i] && (pBundleType !== null);
 
                   return (
                     <div key={i} className="py-4 space-y-3">
@@ -521,6 +605,16 @@ export default function CheckoutReviewPage() {
                                   </p>
                                 </div>
                               </label>
+                            </div>
+                          ) : !isFespatiClub ? (
+                            <div className="p-2.5 border border-white/10 bg-white/[0.02] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono">
+                              <div className="flex items-center gap-2">
+                                <span className="w-2 h-2 rounded-full bg-white/40 shrink-0" />
+                                <span className="text-white/80">Jalur: <strong className="text-white">Scoring Day Only</strong></span>
+                              </div>
+                              <span className="text-[11px] text-white/50 italic">
+                                Klub ({participantClub || "-"}) di luar naungan FESPATI Garut. Layanan KTA khusus klub anggota resmi FESPATI Garut.
+                              </span>
                             </div>
                           ) : null}
                         </div>
