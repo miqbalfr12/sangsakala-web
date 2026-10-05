@@ -1,18 +1,33 @@
 "use client";
 
-import { Target, QrCode, Swords, Play } from "lucide-react";
+import { Target, QrCode, Swords, Play, ExternalLink } from "lucide-react";
 import { TacticalOutline } from "./TacticalOutline";
 import { useInView } from "@/hooks/useInView";
 import { ScrambleText } from "./ScrambleText";
 
 interface TacticalFeaturesSectionProps {
   motionVideoUrl?: string;
+  youtubeVideoId?: string;
 }
 
-export function TacticalFeaturesSection({ motionVideoUrl }: TacticalFeaturesSectionProps) {
+const DEFAULT_YOUTUBE_ID = "Q6MNbRgJeCM";
+
+function parseYoutubeId(url?: string): string | null {
+  if (!url) return null;
+  const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([\w-]{11})/);
+  if (match) return match[1];
+  if (/^[\w-]{11}$/.test(url)) return url;
+  return null;
+}
+
+export function TacticalFeaturesSection({ motionVideoUrl, youtubeVideoId }: TacticalFeaturesSectionProps) {
   const { ref: headerRef, isInView: headerVisible } = useInView();
   const { ref: cardsRef, isInView: cardsVisible } = useInView({ threshold: 0.1 });
   const { ref: videoRef, isInView: videoVisible } = useInView({ threshold: 0.1 });
+
+  const ytIdFromUrl = parseYoutubeId(motionVideoUrl);
+  const ytId = ytIdFromUrl || youtubeVideoId || (!motionVideoUrl ? DEFAULT_YOUTUBE_ID : null);
+  const isDirectVideo = motionVideoUrl && !ytIdFromUrl;
 
   const features = [
     {
@@ -137,19 +152,38 @@ export function TacticalFeaturesSection({ motionVideoUrl }: TacticalFeaturesSect
         >
           <TacticalOutline variant="card" className="text-white/15" zIndex="z-30" />
           {/* Tech HUD Frame Header */}
-          <div className="flex items-center justify-between px-6 py-3 bg-[#0B0E14] border-b border-white/10 text-xs font-mono text-white/60">
+          <div className="flex items-center justify-between px-4 sm:px-6 py-3 bg-[#0B0E14] border-b border-white/10 text-xs font-mono text-white/60 relative z-20">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>LIVE_SCORE_FEED // REALTIME BROADCAST</span>
+              <span>LIVE_SCORE_FEED // SANGSAKALA MOTION SHOWCASE</span>
             </div>
-            <div className="hidden sm:block text-[10px] tracking-widest uppercase">
-              FPS: 60 // SYNC: CLOUD
+            <div className="flex items-center gap-3 sm:gap-4 text-[10px] tracking-widest uppercase">
+              <span className="hidden sm:inline text-white/40">LOOP: ACTIVE // 1080P</span>
+              {ytId && (
+                <a
+                  href={`https://youtu.be/${ytId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[#FF4655] hover:text-[#ff6b77] transition-colors"
+                >
+                  <span>BUKA DI YOUTUBE</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
             </div>
           </div>
 
           {/* Media Player / Video Slot */}
           <div className="relative aspect-video w-full bg-black flex items-center justify-center overflow-hidden">
-            {motionVideoUrl ? (
+            {ytId ? (
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&playsinline=1&controls=1&rel=0&modestbranding=1`}
+                title="Sangsakala Explainer Motion Video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                className="w-full h-full border-0 absolute inset-0"
+              />
+            ) : isDirectVideo ? (
               <video
                 autoPlay
                 loop

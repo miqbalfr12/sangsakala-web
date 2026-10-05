@@ -33,7 +33,7 @@ export default function Home() {
       <TacticalFounderSection />
 
       {/* 4. REALTIME TECHNOLOGY & VIDEO MOTION CONTAINER */}
-      <TacticalFeaturesSection />
+      <TacticalFeaturesSection youtubeVideoId="Q6MNbRgJeCM" />
     </div>
   );
 }
