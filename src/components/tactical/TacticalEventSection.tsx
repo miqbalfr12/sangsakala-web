@@ -42,7 +42,7 @@ export function TacticalEventSection({
           >            <div>
               <div className="flex items-center gap-2 text-xs font-mono text-[#FF4655] tracking-widest uppercase mb-2">
                 <span className="w-2 h-2 bg-[#FF4655]" />
-                <span>// 01_OFFICIAL_COMPETITIONS</span>
+                <span>// 02_OFFICIAL_COMPETITIONS</span>
               </div>
               <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight uppercase text-white">
                 {headerVisible ? (
@@ -192,7 +192,7 @@ export function TacticalEventSection({
               <div>
                 <div className="flex items-center gap-2 text-xs font-mono text-white/40 tracking-widest uppercase mb-2">
                   <Archive className="w-3.5 h-3.5 text-white/40" />
-                  <span>// 02_COMPLETED_ARCHIVES</span>
+                  <span>// 03_COMPLETED_ARCHIVES</span>
                 </div>
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight uppercase text-white/80">
                   {archiveVisible ? (

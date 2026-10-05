@@ -23,17 +23,17 @@ export default function Home() {
         posterUrl="/indonesia-horsebow-competition-2026.png"
       />
 
-      {/* 2. TACTICAL TOURNAMENT AGENDA & COMPLETED ARCHIVES */}
+      {/* 2. REALTIME TECHNOLOGY & VIDEO MOTION CONTAINER (01_TECHNOLOGY_ARCHITECTURE) */}
+      <TacticalFeaturesSection youtubeVideoId="Q6MNbRgJeCM" />
+
+      {/* 3. TACTICAL TOURNAMENT AGENDA & COMPLETED ARCHIVES (02_OFFICIAL_COMPETITIONS) */}
       <TacticalEventSection
         events={upcomingEvents}
         completedEvents={completedEvents}
       />
 
-      {/* 3. SAMBUTAN FOUNDER SECTION (DIBAWAH ARSIP) */}
+      {/* 4. SAMBUTAN FOUNDER SECTION (DIBAWAH ARSIP) */}
       <TacticalFounderSection />
-
-      {/* 4. REALTIME TECHNOLOGY & VIDEO MOTION CONTAINER */}
-      <TacticalFeaturesSection youtubeVideoId="Q6MNbRgJeCM" />
     </div>
   );
 }

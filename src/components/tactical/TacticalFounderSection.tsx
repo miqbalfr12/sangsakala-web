@@ -96,7 +96,7 @@ export function TacticalFounderSection() {
             <div>
               <div className="flex items-center gap-2 text-xs font-mono text-[#FF4655] tracking-widest uppercase mb-3">
                 <span className="w-2 h-2 bg-[#FF4655]" />
-                <span>// 03_KEYNOTE_DISPATCH // SAMBUTAN_FOUNDER</span>
+                <span>// 04_KEYNOTE_DISPATCH // SAMBUTAN_FOUNDER</span>
               </div>
               <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight uppercase text-white leading-[1.05]">
                 {keynoteVisible ? (
