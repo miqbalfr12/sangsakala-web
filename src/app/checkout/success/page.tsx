@@ -75,7 +75,7 @@ function CheckoutSuccessContent() {
 
   const handleOpenDokuPopup = async () => {
     if (order?.dokuPaymentUrl && !order?.isDokuExpired) {
-      window.location.href = order.dokuPaymentUrl;
+      openDokuCheckout(order.dokuPaymentUrl);
       return;
     }
 
@@ -123,20 +123,17 @@ function CheckoutSuccessContent() {
           dokuInvoiceNumber: json.invoiceNumber,
           isDokuExpired: false,
         }));
-        window.location.href = json.paymentUrl;
-        return;
+        openDokuCheckout(json.paymentUrl);
       } else {
         if (order?.dokuPaymentUrl) {
-          window.location.href = order.dokuPaymentUrl;
-          return;
+          openDokuCheckout(order.dokuPaymentUrl);
         } else {
           toast.error(json.message || "Gagal memperbarui sesi pembayaran.");
         }
       }
     } catch (err: any) {
       if (order?.dokuPaymentUrl) {
-        window.location.href = order.dokuPaymentUrl;
-        return;
+        openDokuCheckout(order.dokuPaymentUrl);
       } else {
         toast.error("Gagal memuat sesi pembayaran: " + err.message);
       }

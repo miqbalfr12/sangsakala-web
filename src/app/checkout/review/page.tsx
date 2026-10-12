@@ -290,31 +290,8 @@ export default function CheckoutReviewPage() {
         if (json.success && json.paymentUrl) {
           dokuPaymentUrl = json.paymentUrl;
           invoiceNumber = json.invoiceNumber;
-
-          // Simpan data sebelum dialihkan ke portal pembayaran DOKU
-          localStorage.setItem(
-            "sangsakala_success_order",
-            JSON.stringify({
-              ...order,
-              orderId: orderId,
-              participants: updatedParticipants,
-              bankInfo: event.bankInfo,
-              contacts: event.contacts,
-              eventName: event.title,
-              eventSlug: event.slug,
-              totalPrice: finalPrice,
-              paymentMode,
-              dokuPaymentUrl,
-              invoiceNumber,
-              totalKtaFee,
-              totalBundleCount,
-            })
-          );
-          localStorage.removeItem("sangsakala_pending_order");
-
-          // Langsung alihkan layar ke portal pembayaran resmi DOKU (bebas gangguan iframe/popup di HP)
-          window.location.href = json.paymentUrl;
-          return;
+          // Buka popup DOKU modal langsung di atas layar
+          openDokuCheckout(json.paymentUrl);
         } else {
           console.error("DOKU session creation failed:", json);
           toast.error(json.message || "Gagal membuat sesi pembayaran DOKU.");
@@ -329,7 +306,7 @@ export default function CheckoutReviewPage() {
       }
     }
 
-    // Simpan data untuk halaman sukses (Metode Transfer Manual)
+    // Simpan data untuk halaman sukses
     localStorage.setItem(
       "sangsakala_success_order",
       JSON.stringify({
