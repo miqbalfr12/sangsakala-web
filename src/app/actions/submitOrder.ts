@@ -179,28 +179,29 @@ export async function submitRegistration(data: any) {
    const wabotUrl =
     process.env.URL_WABOT || "http://localhost:3001/webhook-kirim";
 
-   // Kirim ke Peserta
-   // Kita tetap me-wait fetch ini agar terkirim sebelum process berakhir (di serverless environment),
-   // TETAPI tidak menggagalkan response jika fail.
-   const wabotRes = await fetch(wabotUrl, {
-    method: "POST",
-    headers: {
-     "Content-Type": "application/json",
-     "x-api-key": process.env.WABOT_API_KEY || "SANGSAKALA_RAHASIA_123",
-    },
-    body: JSON.stringify({
-     nomor: data.whatsapp,
-     pesan: waMessage,
-    }),
-   });
+   // Kirim ke Peserta (diberi timeout 3.5 detik agar checkout DOKU tidak terblokir jika bot sibuk)
+   try {
+    const wabotRes = await fetch(wabotUrl, {
+     method: "POST",
+     headers: {
+      "Content-Type": "application/json",
+      "x-api-key": process.env.WABOT_API_KEY || "SANGSAKALA_RAHASIA_123",
+     },
+     body: JSON.stringify({
+      nomor: data.whatsapp,
+      pesan: waMessage,
+     }),
+     signal: AbortSignal.timeout(3500),
+    });
 
-   // Cek apakah Wabot menolak nomornya (misal 404 Unregistered)
-   if (!wabotRes.ok) {
-    const errData = await wabotRes.json().catch(() => ({}));
-    console.error("⚠️ Wabot menolak pengiriman ke peserta (Nomor WA tidak valid):", errData);
-    // KITA TIDAK LAGI ME-RETURN ERROR. Biarkan pendaftar lolos karena data sudah aman di database.
-   } else {
-    console.log("✅ WhatsApp bot notification triggered successfully to participant");
+    if (!wabotRes.ok) {
+     const errData = await wabotRes.json().catch(() => ({}));
+     console.error("⚠️ Wabot menolak pengiriman ke peserta (Nomor WA tidak valid):", errData);
+    } else {
+     console.log("✅ WhatsApp bot notification triggered successfully to participant");
+    }
+   } catch (waFetchErr: any) {
+    console.warn("⚠️ [Wabot Timeout/Bypass] Notifikasi WA peserta di-bypass agar pendaftaran & DOKU checkout tetap instan:", waFetchErr.message);
    }
 
    // Kirim notifikasi ke Admin/Panitia Event HANYA untuk pendaftaran resmi
