@@ -116,7 +116,7 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
           noKta: "",
           email: "",
           whatsapp: "",
-          gender: "",
+          gender: "L",
           birthDate: "",
           categoryIds: [],
         },
@@ -244,27 +244,110 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
     }
 
     if (step === 3) {
-      isValid = await form.trigger(["participants"]);
-      if (isValid && eventData.requireKta) {
-        const parts = form.getValues("participants");
-        for (let i = 0; i < parts.length; i++) {
-          const p = parts[i];
+      const parts = form.getValues("participants") || [];
+      let firstErrorSlot: number | null = null;
+      let firstErrorMessage: string | null = null;
+
+      if (!parts.length) {
+        toast.error("Minimal harus ada satu peserta yang didaftarkan.");
+        return;
+      }
+
+      // 1. Cek kelengkapan setiap slot peserta
+      for (let i = 0; i < parts.length; i++) {
+        const p = parts[i];
+        const athleteLabel = p.name ? `"${p.name}"` : `Slot #${i + 1}`;
+
+        if (!p.name || p.name.trim().length < 2) {
+          form.setError(`participants.${i}.name`, {
+            type: "manual",
+            message: "Nama peserta harus diisi (minimal 2 huruf)",
+          });
+          if (firstErrorSlot === null) {
+            firstErrorSlot = i;
+            firstErrorMessage = `Peserta #${i + 1}: Nama peserta wajib diisi.`;
+          }
+        }
+
+        if (!p.birthDate) {
+          form.setError(`participants.${i}.birthDate`, {
+            type: "manual",
+            message: "Tanggal lahir wajib diisi",
+          });
+          if (firstErrorSlot === null) {
+            firstErrorSlot = i;
+            firstErrorMessage = `Peserta #${i + 1} (${athleteLabel}): Tanggal lahir wajib diisi agar kategori pertandingan terbuka.`;
+          }
+        }
+
+        if (!p.gender) {
+          form.setError(`participants.${i}.gender`, {
+            type: "manual",
+            message: "Jenis kelamin wajib dipilih",
+          });
+          if (firstErrorSlot === null) {
+            firstErrorSlot = i;
+            firstErrorMessage = `Peserta #${i + 1} (${athleteLabel}): Jenis kelamin wajib dipilih.`;
+          }
+        }
+
+        if (!p.categoryIds || p.categoryIds.length === 0) {
+          form.setError(`participants.${i}.categoryIds`, {
+            type: "manual",
+            message: "Minimal pilih satu kategori lomba",
+          });
+          if (firstErrorSlot === null) {
+            firstErrorSlot = i;
+            firstErrorMessage = `Peserta #${i + 1} (${athleteLabel}): Wajib memilih minimal satu kategori lomba.`;
+          }
+        }
+
+        // Cek validasi KTA jika event membutuhkan KTA
+        if (eventData.requireKta) {
           const ktaRes = checkKta(p.noKta, p.name);
           if (!ktaRes.isValid) {
             form.setError(`participants.${i}.noKta`, {
               type: "manual",
               message: ktaRes.message,
             });
-            toast.error(`Peserta #${i + 1} (${p.name || "Atlet"}): ${ktaRes.message}`);
-            isValid = false;
+            if (firstErrorSlot === null) {
+              firstErrorSlot = i;
+              firstErrorMessage = `Peserta #${i + 1} (${athleteLabel}): ${ktaRes.message}`;
+            }
           }
         }
       }
+
+      // Validasi schema zod
+      const schemaValid = await form.trigger(["participants"]);
+
+      if (firstErrorSlot !== null || !schemaValid) {
+        isValid = false;
+        if (firstErrorMessage) {
+          toast.error(firstErrorMessage);
+        } else {
+          toast.error("Mohon lengkapi semua data peserta yang bertanda bintang (*).");
+        }
+
+        // Auto-scroll ke slot peserta yang pertama kali error
+        const targetIndex = firstErrorSlot !== null ? firstErrorSlot : 0;
+        setTimeout(() => {
+          const el = document.getElementById(`participant-slot-${targetIndex}`);
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }, 100);
+
+        return;
+      }
+
+      isValid = true;
     }
 
     if (
       isValid &&
-      (step === 3 || (step === 2 && watchAll.registrationType === "Individu"))
+      step === 2 &&
+      watchAll.registrationType === "Individu"
     ) {
       const parts = form.getValues("participants");
       parts.forEach((p, index) => {
@@ -435,6 +518,7 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
               >
                 <input
                   type={eventData.allowMultipleCategories ? "checkbox" : "radio"}
+                  name={`participant_${index}_category`}
                   className="h-4 w-4 text-[#FF4655] accent-[#FF4655]"
                   checked={isSelected || false}
                   onChange={(e) => {
@@ -460,17 +544,24 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
                       }
 
                       if (eventData.allowMultipleCategories) {
-                        form.setValue(`participants.${index}.categoryIds`, [
-                          ...currentIds,
-                          cat.id,
-                        ]);
+                        form.setValue(
+                          `participants.${index}.categoryIds`,
+                          [...currentIds, cat.id],
+                          { shouldValidate: true, shouldDirty: true }
+                        );
                       } else {
-                        form.setValue(`participants.${index}.categoryIds`, [cat.id]);
+                        form.setValue(
+                          `participants.${index}.categoryIds`,
+                          [cat.id],
+                          { shouldValidate: true, shouldDirty: true }
+                        );
                       }
+                      form.clearErrors(`participants.${index}.categoryIds`);
                     } else {
                       form.setValue(
                         `participants.${index}.categoryIds`,
-                        currentIds.filter((id: string) => id !== cat.id)
+                        currentIds.filter((id: string) => id !== cat.id),
+                        { shouldValidate: true, shouldDirty: true }
                       );
                     }
                   }}
@@ -1087,6 +1178,7 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
               {fields.map((field, index) => (
                 <div
                   key={field.id}
+                  id={`participant-slot-${index}`}
                   className="relative p-5 sm:p-6 border border-white/15 bg-[#141A24]/90 space-y-4 shadow-lg"
                 >
                   <div className="flex items-center justify-between border-b border-white/10 pb-3">

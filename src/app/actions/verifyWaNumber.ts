@@ -2,10 +2,10 @@
 import { headers } from "next/headers";
 
 // [SPAM PREVENTION] In-memory Rate Limiter untuk Verifikasi WA
-// Maksimal 5x cek per IP setiap 10 menit
+// Maksimal 30x cek per IP setiap 5 menit
 const waVerifyRateLimitMap = new Map<string, { count: number; resetTime: number }>();
-const VERIFY_MAX_REQUESTS = 5;
-const VERIFY_WINDOW_MS = 10 * 60 * 1000; // 10 Menit
+const VERIFY_MAX_REQUESTS = 30;
+const VERIFY_WINDOW_MS = 5 * 60 * 1000; // 5 Menit
 
 export async function verifyWaNumber(phoneNumber: string): Promise<{ valid: boolean; message: string }> {
   try {
@@ -29,7 +29,7 @@ export async function verifyWaNumber(phoneNumber: string): Promise<{ valid: bool
       if (record.count > VERIFY_MAX_REQUESTS) {
         return { 
           valid: false, 
-          message: "Terlalu banyak permintaan cek nomor. Harap tunggu 10 menit." 
+          message: "Terlalu banyak permintaan cek nomor. Harap tunggu beberapa menit." 
         };
       }
     }
