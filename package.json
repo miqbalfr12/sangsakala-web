@@ -1,6 +1,6 @@
 {
   "name": "sangsakala-web",
-  "version": "2.32.14",
+  "version": "2.32.15",
   "private": true,
   "scripts": {
     "dev": "next dev -p 3003",
