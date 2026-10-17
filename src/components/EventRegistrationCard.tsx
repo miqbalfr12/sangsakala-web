@@ -92,9 +92,19 @@ export default function EventRegistrationCard({ event }: EventRegistrationCardPr
                       <span className="text-xs sm:text-sm font-semibold text-white block">
                         {cat.name}
                       </span>
-                      <div className="flex items-center gap-2 text-[10px] font-mono text-white/40">
+                      <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono text-white/40 mt-0.5">
                         <span>GENDER: {genderLabel}</span>
                         {cat.maxAge && <span>• MAX: {cat.maxAge} TH</span>}
+                        {cat.targetFaceType && (
+                          <span className="text-amber-400/90 font-semibold bg-amber-400/10 px-1 py-0.5 rounded-xs">
+                            🎯 {cat.targetFaceType === "MEGA_MENDUNG" ? "Mega Mendung" : cat.targetFaceType === "RING_5" ? "Ring 5" : cat.targetFaceType === "RING_PUTA" ? "Ring Puta" : cat.targetFaceType === "PUTA" ? "Puta" : "Ring 6"}
+                          </span>
+                        )}
+                        {cat.panahPerRambahan && (
+                          <span className="text-emerald-400/80 bg-emerald-400/10 px-1 py-0.5 rounded-xs">
+                            🏹 {cat.panahPerRambahan} Panah
+                          </span>
+                        )}
                       </div>
                     </div>
                   </div>

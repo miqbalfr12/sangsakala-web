@@ -674,4 +674,17 @@ flowchart TD
 
 ---
 
-*Dokumen ini dihasilkan dari analisis kode sumber aktual `sangsakala-web` (Next.js 16, React 19, App Router, branch: `main`) pada 25 September 2026.*
+## 🎯 10. Metadata Multi-Target Face & Format Rambahan (Pasca-Selekcab Garut 2026)
+
+Mulai versi 2.32.16, `sangsakala-web` mendukung penyajian metadata spesifikasi sasaran dan format pertandingan langsung pada kartu kategori:
+1. **Model Data (`lib/data.ts`)**:
+   - `targetFaceType`: `"RING_6"` | `"RING_5"` | `"MEGA_MENDUNG"` | `"RING_PUTA"` | `"PUTA"`.
+   - `panahPerRambahan`: Jumlah anak panah resmi per rambahan (misal 6 untuk FESPATI standard, 4 untuk Jemparingan).
+2. **Komponen Visual**:
+   - **`EventRegistrationCard.tsx`**: Menampilkan badge sasaran taktikal (contoh: `🎯 Mega Mendung` / `🎯 Ring 6`) dan jumlah panah (`🏹 6 Panah`) pada daftar kategori lomba.
+   - **`MultiStepForm.tsx`**: Menampilkan chip sasaran di samping harga kategori saat calon atlet/kontingen memilih nomor lomba.
+
+---
+
+*Dokumen ini dimutakhirkan secara konsisten dengan arsitektur ekosistem Sangsakala (Next.js 16, React 19, branch: `main`) pada Oktober 2026.*
+

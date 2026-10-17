@@ -6,6 +6,8 @@ export interface EventCategory {
  maxAge?: number; // Maksimal umur saat event, undefined jika tidak ada batasan
  isOfficial?: boolean;
  isDemo?: boolean; // Hanya tampil jika NEXT_PUBLIC_SHOW_DEMO=true
+ targetFaceType?: "RING_6" | "RING_5" | "MEGA_MENDUNG" | "RING_PUTA" | "PUTA";
+ panahPerRambahan?: number;
 }
 
 export interface EventData {
@@ -254,8 +256,8 @@ export const events: EventData[] = [
     gender: "P",
     maxAge: 15,
    },
-   {id: "dewasa-pa", name: "Dewasa Putra", price: 185000, gender: "L"},
-   {id: "dewasa-pi", name: "Dewasa Putri", price: 185000, gender: "P"},
+   {id: "dewasa-pa", name: "Dewasa Putra", price: 185000, gender: "L", targetFaceType: "RING_6", panahPerRambahan: 6},
+   {id: "dewasa-pi", name: "Dewasa Putri", price: 185000, gender: "P", targetFaceType: "RING_6", panahPerRambahan: 6},
    {
     id: "official",
     name: "Official / Pendamping",
@@ -305,18 +307,18 @@ export const events: EventData[] = [
   ktaLabel: "No. KTA FESPATI Garut",
   isRegistrationLocked: false,
   categories: [
-   {id: "u9-pa", name: "Pelajar U-9 Putra", price: 30000, gender: "L", maxAge: 9},
-   {id: "u9-pi", name: "Pelajar U-9 Putri", price: 30000, gender: "P", maxAge: 9},
-   {id: "u12-pa", name: "Pelajar U-12 Putra", price: 30000, gender: "L", maxAge: 12},
-   {id: "u12-pi", name: "Pelajar U-12 Putri", price: 30000, gender: "P", maxAge: 12},
-   {id: "u15-pa", name: "Pelajar U-15 Putra", price: 30000, gender: "L", maxAge: 15},
-   {id: "u15-pi", name: "Pelajar U-15 Putri", price: 30000, gender: "P", maxAge: 15},
-   {id: "u18-pa", name: "Pelajar U-18 Putra", price: 30000, gender: "L", maxAge: 18},
-   {id: "u18-pi", name: "Pelajar U-18 Putri", price: 30000, gender: "P", maxAge: 18},
-   {id: "dewasa-pa", name: "Dewasa Putra", price: 30000, gender: "L"},
-   {id: "dewasa-pi", name: "Dewasa Putri", price: 30000, gender: "P"},
-   {id: "jemparing-pa", name: "Dewasa Jemparing Putra", price: 30000, gender: "L"},
-   {id: "jemparing-pi", name: "Dewasa Jemparing Putri", price: 30000, gender: "P"},
+   {id: "u9-pa", name: "Pelajar U-9 Putra", price: 30000, gender: "L", maxAge: 9, targetFaceType: "RING_6", panahPerRambahan: 6},
+   {id: "u9-pi", name: "Pelajar U-9 Putri", price: 30000, gender: "P", maxAge: 9, targetFaceType: "RING_6", panahPerRambahan: 6},
+   {id: "u12-pa", name: "Pelajar U-12 Putra", price: 30000, gender: "L", maxAge: 12, targetFaceType: "RING_6", panahPerRambahan: 6},
+   {id: "u12-pi", name: "Pelajar U-12 Putri", price: 30000, gender: "P", maxAge: 12, targetFaceType: "RING_6", panahPerRambahan: 6},
+   {id: "u15-pa", name: "Pelajar U-15 Putra", price: 30000, gender: "L", maxAge: 15, targetFaceType: "RING_6", panahPerRambahan: 6},
+   {id: "u15-pi", name: "Pelajar U-15 Putri", price: 30000, gender: "P", maxAge: 15, targetFaceType: "RING_6", panahPerRambahan: 6},
+   {id: "u18-pa", name: "Pelajar U-18 Putra", price: 30000, gender: "L", maxAge: 18, targetFaceType: "RING_6", panahPerRambahan: 6},
+   {id: "u18-pi", name: "Pelajar U-18 Putri", price: 30000, gender: "P", maxAge: 18, targetFaceType: "RING_6", panahPerRambahan: 6},
+   {id: "dewasa-pa", name: "Dewasa Putra", price: 30000, gender: "L", targetFaceType: "RING_6", panahPerRambahan: 6},
+   {id: "dewasa-pi", name: "Dewasa Putri", price: 30000, gender: "P", targetFaceType: "RING_6", panahPerRambahan: 6},
+   {id: "jemparing-pa", name: "Dewasa Jemparing Putra", price: 30000, gender: "L", targetFaceType: "MEGA_MENDUNG", panahPerRambahan: 4},
+   {id: "jemparing-pi", name: "Dewasa Jemparing Putri", price: 30000, gender: "P", targetFaceType: "MEGA_MENDUNG", panahPerRambahan: 4},
   ],
   bankInfo: {
    bank: "MANDIRI",

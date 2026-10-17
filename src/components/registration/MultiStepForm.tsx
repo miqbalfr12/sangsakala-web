@@ -575,8 +575,15 @@ export function MultiStepForm({ eventData }: { eventData: EventData }) {
                       </span>
                     )}
                   </div>
-                  <div className="text-xs font-mono text-[#FF4655] font-bold mt-1">
-                    Rp {cat.price.toLocaleString("id-ID")}
+                  <div className="flex items-center justify-between mt-1">
+                    <div className="text-xs font-mono text-[#FF4655] font-bold">
+                      Rp {cat.price.toLocaleString("id-ID")}
+                    </div>
+                    {cat.targetFaceType && (
+                      <span className="text-[10px] font-mono text-amber-400/90 bg-amber-400/10 px-1.5 py-0.5 rounded-xs font-semibold">
+                        🎯 {cat.targetFaceType === "MEGA_MENDUNG" ? "Mega Mendung" : cat.targetFaceType === "RING_5" ? "Ring 5" : cat.targetFaceType === "RING_PUTA" ? "Ring Puta" : cat.targetFaceType === "PUTA" ? "Puta" : "Ring 6"}
+                      </span>
+                    )}
                   </div>
                 </div>
               </label>
