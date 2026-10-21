@@ -1,7 +1,9 @@
 # 🏹 ARCH: `sangsakala-web` — Dokumen Arsitektur Internal
 
 > **Status**: Aktif (Living Document)  
+> **Versi SemVer**: `v2.32.19`  
 > **Tanggal Dibuat**: 25 September 2026  
+> **Terakhir Diperbarui**: 21 Oktober 2026 (Gen-2 SSOT: DOKU Checkout Popup, Dynamic KTA Member Verification, Pure PostgreSQL Registration)  
 > **Penulis Analisis**: Senior Frontend Developer (AI Agent)  
 > **Scope**: HANYA `sangsakala-web`. Sub-project lain diabaikan penuh.  
 > **Referensi Kode**: Seluruh analisis merujuk kode aktual yang dibaca dari filesystem.  
