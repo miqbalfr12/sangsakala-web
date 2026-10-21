@@ -8,11 +8,28 @@ import { headers } from "next/headers";
 const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
 const MAX_REQUESTS = 5; 
 const WINDOW_MS = 60 * 60 * 1000; // 1 Jam
+const PRUNE_INTERVAL_MS = 10 * 60 * 1000; // 10 Menit interval pruning
+let lastPruneTime = Date.now();
+
+// Fungsi pembersihan otomatis untuk mengeliminasi kebocoran memori (Task S1.9)
+function pruneExpiredRateLimits() {
+  const now = Date.now();
+  if (now - lastPruneTime < PRUNE_INTERVAL_MS && rateLimitMap.size < 1000) return;
+  lastPruneTime = now;
+  for (const [ipKey, record] of rateLimitMap.entries()) {
+    if (now > record.resetTime) {
+      rateLimitMap.delete(ipKey);
+    }
+  }
+}
 
 // Catatan: nama fungsi ini sebelumnya "submitToGoogleSheets" — peninggalan era GAS.
 // Isinya 100% menyimpan ke PostgreSQL via sangsakala-api (POST /register), tidak ada
 // panggilan Google apa pun. Nama diganti agar tidak menyesatkan engineer/agent berikutnya.
 export async function submitRegistration(data: any) {
+  // Prune entri expired sebelum memproses request baru
+  pruneExpiredRateLimits();
+
  // 0. Rate Limiting Check
  try {
   const headersList = await headers();
