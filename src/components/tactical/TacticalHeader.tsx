@@ -9,6 +9,7 @@ export function TacticalHeader() {
 
   const navLinks = [
     { label: "AGENDA TURNAMEN", href: "/events" },
+    { label: "KALKULATOR WAKTU", href: "/kalkulator" },
     { label: "TENTANG SANGSAKALA", href: "/about" },
     { label: "SAMBUTAN RESMI", href: "/sambutan" },
   ];

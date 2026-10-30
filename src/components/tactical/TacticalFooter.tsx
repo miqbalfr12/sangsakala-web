@@ -46,6 +46,11 @@ export function TacticalFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/kalkulator" className="hover:text-white transition-colors text-[#FF4655] font-semibold">
+                  Kalkulator Waktu &amp; Logistik
+                </Link>
+              </li>
+              <li>
                 <Link href="/about" className="hover:text-white transition-colors">
                   Tentang Sangsakala
                 </Link>
