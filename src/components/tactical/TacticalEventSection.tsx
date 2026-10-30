@@ -21,7 +21,7 @@ export function TacticalEventSection({
   const { ref: archiveRef, isInView: archiveVisible } = useInView();
 
   return (
-    <section className="relative w-full bg-[#0B0E14] text-[#ECE8E1] py-24 px-4 sm:px-6 lg:px-8 border-b border-white/10 select-none overflow-hidden">
+    <section className="relative w-full bg-white dark:bg-[#0B0E14] text-slate-800 dark:text-[#ECE8E1] py-24 px-4 sm:px-6 lg:px-8 border-b border-slate-200 dark:border-white/10 select-none overflow-hidden transition-colors duration-200">
       {/* Background Grid & Watermark */}
       <div className="absolute inset-0 tactical-grid opacity-30 pointer-events-none" />
       <div className="absolute right-6 top-12 hidden lg:block text-right pointer-events-none">
@@ -36,7 +36,7 @@ export function TacticalEventSection({
           {/* Header */}
           <div
             ref={headerRef}
-            className={`flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 border-b border-white/10 pb-8 transition-all duration-700 ${
+            className={`flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 border-b border-slate-200 dark:border-white/10 pb-8 transition-all duration-700 ${
               headerVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >            <div>
@@ -44,7 +44,7 @@ export function TacticalEventSection({
                 <span className="w-2 h-2 bg-[#FF4655]" />
                 <span>// 02_OFFICIAL_COMPETITIONS</span>
               </div>
-              <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight uppercase text-white">
+              <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight uppercase text-slate-900 dark:text-white">
                 {headerVisible ? (
                   <ScrambleText text="AGENDA KEJUARAAN RESMI" scrambleInterval={10000} typeSpeed={35} />
                 ) : (

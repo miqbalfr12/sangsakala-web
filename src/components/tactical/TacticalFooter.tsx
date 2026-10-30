@@ -6,10 +6,10 @@ import pkg from "../../../package.json";
 
 export function TacticalFooter() {
   return (
-    <footer className="w-full bg-[#05070A] text-[#ECE8E1] border-t border-white/10 select-none overflow-hidden relative">
+    <footer className="w-full bg-slate-100 dark:bg-[#05070A] text-slate-700 dark:text-[#ECE8E1] border-t border-slate-200 dark:border-white/10 select-none overflow-hidden relative transition-colors duration-200">
       {/* Background Watermark */}
-      <div className="absolute left-1/2 -translate-x-1/2 bottom-0 w-full text-center pointer-events-none opacity-[0.02]">
-        <span className="font-display font-bold text-[18vw] leading-none uppercase tracking-tighter block select-none">
+      <div className="absolute left-1/2 -translate-x-1/2 bottom-0 w-full text-center pointer-events-none opacity-[0.03] dark:opacity-[0.02]">
+        <span className="font-display font-bold text-[18vw] leading-none uppercase tracking-tighter block select-none text-slate-900 dark:text-white">
           SANGSAKALA
         </span>
       </div>
@@ -22,14 +22,14 @@ export function TacticalFooter() {
               <div className="w-8 h-8 bg-[#FF4655] clip-chamfer-btn flex items-center justify-center text-white">
                 <Target className="w-4 h-4 text-white" />
               </div>
-              <span className="font-display text-2xl font-bold tracking-widest text-white uppercase">
+              <span className="font-display text-2xl font-bold tracking-widest text-slate-900 dark:text-white uppercase">
                 SANGSAKALA
               </span>
             </div>
-            <p className="text-xs text-white/50 max-w-sm font-sans leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-white/50 max-w-sm font-sans leading-relaxed">
               Platform ekosistem turnamen panahan & horsebow Indonesia. Menghadirkan akurasi skor real-time, registrasi kolektif, dan sertifikasi digital terverifikasi.
             </p>
-            <div className="text-[10px] font-mono text-white/40 tracking-widest">
+            <div className="text-[10px] font-mono text-slate-500 dark:text-white/40 tracking-widest">
               OFFICIAL SANCTIONED // FESPATI GARUT
             </div>
           </div>
@@ -39,24 +39,24 @@ export function TacticalFooter() {
             <span className="text-xs font-mono font-bold text-[#FF4655] tracking-widest uppercase block">
               // NAVIGASI
             </span>
-            <ul className="space-y-2 text-xs font-sans text-white/70">
+            <ul className="space-y-2 text-xs font-sans text-slate-600 dark:text-white/70">
               <li>
-                <Link href="/events" className="hover:text-white transition-colors">
+                <Link href="/events" className="hover:text-slate-900 dark:hover:text-white transition-colors">
                   Agenda Turnamen
                 </Link>
               </li>
               <li>
-                <Link href="/kalkulator" className="hover:text-white transition-colors text-[#FF4655] font-semibold">
+                <Link href="/kalkulator" className="hover:text-slate-900 dark:hover:text-white transition-colors text-[#FF4655] font-semibold">
                   Kalkulator Waktu &amp; Logistik
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-white transition-colors">
+                <Link href="/about" className="hover:text-slate-900 dark:hover:text-white transition-colors">
                   Tentang Sangsakala
                 </Link>
               </li>
               <li>
-                <Link href="/sambutan" className="hover:text-white transition-colors">
+                <Link href="/sambutan" className="hover:text-slate-900 dark:hover:text-white transition-colors">
                   Sambutan Founder
                 </Link>
               </li>
@@ -65,7 +65,7 @@ export function TacticalFooter() {
                   href="https://scoring-day-selekcab-garut-2026.sangsakala.com/"
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-white inline-flex items-center gap-1.5 text-white/90"
+                  className="hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1.5 text-slate-800 dark:text-white/90"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-[#FF4655] animate-ping" />
                   <span>Portal Live Score Selekcab</span>
@@ -80,7 +80,7 @@ export function TacticalFooter() {
             <span className="text-xs font-mono font-bold text-[#FF4655] tracking-widest uppercase block">
               // TEKNOLOGI
             </span>
-            <ul className="space-y-2 text-xs font-sans text-white/70">
+            <ul className="space-y-2 text-xs font-sans text-slate-600 dark:text-white/70">
               <li className="flex items-center gap-1.5">
                 <span className="w-1 h-1 bg-[#FF4655]" />
                 <span>Real-Time Score Engine</span>
@@ -102,30 +102,30 @@ export function TacticalFooter() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] font-mono text-white/40">
+        <div className="pt-8 border-t border-slate-200 dark:border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] font-mono text-slate-500 dark:text-white/40">
           <div className="text-center md:text-left">
             &copy; {new Date().getFullYear()} SANGSAKALA ARENA. ALL RIGHTS RESERVED.
           </div>
 
           {/* Legal / Policy Links */}
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-white/50">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-slate-600 dark:text-white/50">
             <Link
               href="/terms-and-conditions"
-              className="hover:text-white hover:underline underline-offset-4 transition-colors"
+              className="hover:text-slate-900 dark:hover:text-white hover:underline underline-offset-4 transition-colors"
             >
               Syarat &amp; Ketentuan
             </Link>
-            <span className="text-white/20 select-none">•</span>
+            <span className="text-slate-400 dark:text-white/20 select-none">•</span>
             <Link
               href="/privacy-policy"
-              className="hover:text-white hover:underline underline-offset-4 transition-colors"
+              className="hover:text-slate-900 dark:hover:text-white hover:underline underline-offset-4 transition-colors"
             >
               Kebijakan Privasi
             </Link>
-            <span className="text-white/20 select-none">•</span>
+            <span className="text-slate-400 dark:text-white/20 select-none">•</span>
             <Link
               href="/refund-policy"
-              className="hover:text-white hover:underline underline-offset-4 transition-colors"
+              className="hover:text-slate-900 dark:hover:text-white hover:underline underline-offset-4 transition-colors"
             >
               Kebijakan Refund
             </Link>
@@ -133,7 +133,7 @@ export function TacticalFooter() {
 
           <div className="flex items-center gap-4 text-center md:text-right">
             <span>LOC: GARUT, JAWA BARAT</span>
-            <span className="text-white/20">|</span>
+            <span className="text-slate-300 dark:text-white/20">|</span>
             <span>VER: v{pkg.version}</span>
           </div>
         </div>
@@ -141,3 +141,4 @@ export function TacticalFooter() {
     </footer>
   );
 }
+export default TacticalFooter;

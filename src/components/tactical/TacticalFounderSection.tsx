@@ -12,7 +12,7 @@ export function TacticalFounderSection() {
   const { ref: keynoteRef, isInView: keynoteVisible } = useInView();
 
   return (
-    <section className="relative w-full bg-[#0B0E14] text-[#ECE8E1] py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-b border-white/10 select-none overflow-hidden">
+    <section className="relative w-full bg-white dark:bg-[#0B0E14] text-slate-800 dark:text-[#ECE8E1] py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-b border-slate-200 dark:border-white/10 select-none overflow-hidden transition-colors duration-200">
       {/* Background Ambience & Grid */}
       <div className="absolute inset-0 tactical-grid opacity-25 pointer-events-none" />
       <div className="absolute -top-32 left-1/4 w-[500px] h-[500px] bg-[#FF4655]/10 rounded-full blur-[160px] pointer-events-none" />

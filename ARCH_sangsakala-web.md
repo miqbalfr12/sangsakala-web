@@ -687,6 +687,16 @@ Mulai versi 2.32.16, `sangsakala-web` mendukung penyajian metadata spesifikasi s
    - **`EventRegistrationCard.tsx`**: Menampilkan badge sasaran taktikal (contoh: `🎯 Mega Mendung` / `🎯 Ring 6`) dan jumlah panah (`🏹 6 Panah`) pada daftar kategori lomba.
    - **`MultiStepForm.tsx`**: Menampilkan chip sasaran di samping harga kategori saat calon atlet/kontingen memilih nomor lomba.
 
+## 🌓 11. Sistem Tema Taktikal Adaptif (Light / Dark Mode & Device Default)
+
+Mulai versi 2.34.0, `sangsakala-web` mengaktifkan switch tema adaptif di seluruh halaman utama dan landing page:
+1. **Device Preference Default**: Pengunjung secara otomatis disajikan skema tema perangkat (`system`) melalui `ThemeProvider` (`enableSystem`, `defaultTheme="system"`).
+2. **Komponen ThemeToggle**: Ditempatkan pada `TacticalHeader` (baik versi desktop baris kanan maupun mobile menu bar) dan dapat diakses fleksibel untuk rotasi:
+   - `system` (Otomatis perangkat dengan indikator aktif)
+   - `light` (Mode terang kontras tinggi)
+   - `dark` (Mode gelap khas Tactical Valorant Sangsakala)
+3. **Penyelarasan Warna Adaptif**: Class utilitas taktikal (`.tactical-card-chamfer-tr`, `.tactical-btn-chamfer`, `.tactical-chip-chamfer`, `.tactical-grid`, dan scrollbar) merespons transisi tema secara otomatis via selector `:is(.dark)` dan `:root`.
+
 ---
 
 *Dokumen ini dimutakhirkan secara konsisten dengan arsitektur ekosistem Sangsakala (Next.js 16, React 19, branch: `main`) pada Oktober 2026.*

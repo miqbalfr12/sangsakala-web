@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { Sun, Moon } from "lucide-react";
+import { TacticalOutline } from "@/components/tactical/TacticalOutline";
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
   const { theme, setTheme, resolvedTheme } = useTheme();
@@ -17,28 +18,73 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       <button
         type="button"
         aria-label="Toggle theme"
-        className={`p-2 rounded-xl text-muted-foreground/60 border border-border/50 bg-background/50 hover:bg-muted/50 transition-all ${className}`}
+        className={`group relative inline-flex items-center justify-center p-2 text-xs font-mono clip-chamfer-btn bg-black/5 dark:bg-white/5 border border-slate-300 dark:border-white/10 ${className}`}
       >
-        <span className="w-5 h-5 block opacity-0" />
+        <span className="w-3.5 h-3.5 block opacity-0" />
       </button>
     );
   }
 
   const isDark = resolvedTheme === "dark";
 
+  const handleToggle = () => {
+    if (theme === "system") {
+      setTheme(resolvedTheme === "dark" ? "light" : "dark");
+    } else if (theme === "light") {
+      setTheme("dark");
+    } else {
+      setTheme("system");
+    }
+  };
+
+  const currentLabel =
+    theme === "system"
+      ? `Otomatis Perangkat (${resolvedTheme === "dark" ? "Gelap" : "Terang"})`
+      : isDark
+      ? "Mode Gelap"
+      : "Mode Terang";
+
+  const nextActionLabel =
+    theme === "system"
+      ? resolvedTheme === "dark"
+        ? "Ubah ke Terang"
+        : "Ubah ke Gelap"
+      : theme === "light"
+      ? "Ubah ke Gelap"
+      : "Kembalikan ke Otomatis Perangkat";
+
   return (
     <button
       type="button"
-      onClick={() => setTheme(isDark ? "light" : "dark")}
-      aria-label={`Ubah ke mode ${isDark ? "terang" : "gelap"}`}
-      title={`Mode ${isDark ? "Gelap (Klik untuk Terang)" : "Terang (Klik untuk Gelap)"}`}
-      className={`relative p-2 rounded-xl border border-border/80 bg-background/80 hover:bg-muted/80 text-foreground transition-all duration-200 shadow-xs hover:scale-105 active:scale-95 flex items-center justify-center ${className}`}
+      onClick={handleToggle}
+      aria-label={`${currentLabel}. ${nextActionLabel}`}
+      title={`${currentLabel} (Klik: ${nextActionLabel})`}
+      className={`group relative inline-flex items-center justify-center p-2 text-xs font-mono font-bold uppercase transition-all duration-200 cursor-pointer clip-chamfer-btn bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 hover:text-slate-900 dark:text-white/80 dark:hover:text-white border border-slate-300 dark:border-white/10 active:scale-95 ${className}`}
     >
-      {isDark ? (
-        <Sun className="w-5 h-5 text-amber-400 transition-transform duration-300 rotate-0 hover:rotate-45" />
-      ) : (
-        <Moon className="w-5 h-5 text-slate-700 dark:text-slate-200 transition-transform duration-300 rotate-0 hover:-rotate-12" />
-      )}
+      <TacticalOutline
+        variant="btn"
+        className="text-slate-400 dark:text-white/15 group-hover:text-[#FF4655]/50"
+      />
+      <span className="relative z-10 flex items-center justify-center">
+        {theme === "system" ? (
+          <span className="relative flex items-center justify-center">
+            {isDark ? (
+              <Moon className="w-3.5 h-3.5 text-sky-400 transition-transform duration-300 group-hover:-rotate-12" />
+            ) : (
+              <Sun className="w-3.5 h-3.5 text-amber-500 transition-transform duration-300 group-hover:rotate-45" />
+            )}
+            <span
+              className="absolute -bottom-1 -right-1 w-1.5 h-1.5 rounded-full bg-emerald-500 ring-1 ring-slate-100 dark:ring-[#080B10]"
+              title="Mengikuti pengaturan sistem perangkat"
+            />
+          </span>
+        ) : isDark ? (
+          <Moon className="w-3.5 h-3.5 text-sky-400 transition-transform duration-300 group-hover:-rotate-12" />
+        ) : (
+          <Sun className="w-3.5 h-3.5 text-amber-500 transition-transform duration-300 group-hover:rotate-45" />
+        )}
+      </span>
     </button>
   );
 }
+export default ThemeToggle;

@@ -17,7 +17,7 @@ export default function Home() {
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#080B10]">
+    <div className="flex flex-col min-h-screen bg-[#F8FAFC] dark:bg-[#080B10] text-[#0F172A] dark:text-[#ECE8E1] transition-colors duration-200">
       {/* 1. VALORANT-INSPIRED TACTICAL HERO SECTION */}
       <TacticalHero
         posterUrl="/indonesia-horsebow-competition-2026.png"

@@ -54,7 +54,7 @@ export function TacticalFeaturesSection({ motionVideoUrl, youtubeVideoId }: Tact
   ];
 
   return (
-    <section className="relative w-full bg-[#080B10] text-[#ECE8E1] py-28 px-4 sm:px-6 lg:px-8 border-b border-white/10 select-none overflow-hidden">
+    <section className="relative w-full bg-[#F8FAFC] dark:bg-[#080B10] text-slate-800 dark:text-[#ECE8E1] py-28 px-4 sm:px-6 lg:px-8 border-b border-slate-200 dark:border-white/10 select-none overflow-hidden transition-colors duration-200">
       {/* Background Ambience */}
       <div className="absolute top-1/2 left-0 w-96 h-96 bg-[#FF4655]/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-red-900/10 rounded-full blur-[140px] pointer-events-none" />
@@ -71,7 +71,7 @@ export function TacticalFeaturesSection({ motionVideoUrl, youtubeVideoId }: Tact
             <span className="w-2 h-2 bg-[#FF4655]" />
             <span>// 01_TECHNOLOGY_ARCHITECTURE</span>
           </div>
-          <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight uppercase text-white leading-[0.95] mb-6">
+          <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight uppercase text-slate-900 dark:text-white leading-[0.95] mb-6">
             {headerVisible ? (
               <>
                 <span className="block">
