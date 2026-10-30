@@ -4,6 +4,7 @@ import {TacticalHeader} from "@/components/tactical/TacticalHeader";
 import {TacticalFooter} from "@/components/tactical/TacticalFooter";
 import { Toaster } from 'sonner';
 import { MaintenanceOverlay } from "@/components/MaintenanceOverlay";
+import { ChunkErrorListener } from "@/components/ChunkErrorListener";
 import { ThemeProvider } from "@/components/theme-provider";
 
 export const metadata: Metadata = {
@@ -46,6 +47,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
       <main className="flex-1">{children}</main>
       <TacticalFooter />
       <MaintenanceOverlay />
+      <ChunkErrorListener />
       <Toaster position="top-center" richColors />
      </ThemeProvider>
     </body>
