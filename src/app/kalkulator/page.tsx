@@ -37,6 +37,7 @@ import {
   Boxes,
 } from "lucide-react";
 import { toast } from "sonner";
+import { TacticalOutline } from "@/components/tactical/TacticalOutline";
 
 export default function KalkulatorPage() {
   const [state, setState] = useState<CalculatorState>(getDefaultCalculatorState);
@@ -218,8 +219,9 @@ export default function KalkulatorPage() {
             <div>
               <div className="flex items-center gap-2 text-[11px] font-mono tracking-widest text-white/50 uppercase">
                 <span className="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#F59E0B]" />
-                <span className="px-1.5 py-0.5 bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold text-[10px] clip-chamfer-btn">
-                  ALPHA
+                <span className="relative inline-flex items-center px-2 py-0.5 bg-amber-500/20 text-amber-300 font-bold text-[10px] clip-chamfer-btn">
+                  <TacticalOutline variant="btn" className="text-amber-500/40" />
+                  <span className="relative z-10">ALPHA</span>
                 </span>
                 <span>INORGA FESPATI JABAR 2026 · 7 KATEGORI RESMI · SIMULATOR 1 HARI</span>
               </div>
@@ -233,26 +235,27 @@ export default function KalkulatorPage() {
 
             {/* QUICK ACTIONS & PRESETS */}
             <div className="flex flex-wrap items-center gap-2">
-              <div className="hidden sm:flex items-center gap-1.5 p-1 bg-white/5 border border-white/10 clip-chamfer-btn">
-                <span className="text-[10px] font-mono text-white/40 uppercase px-2">Preset:</span>
+              <div className="relative hidden sm:flex items-center gap-1.5 p-1 bg-white/5 clip-chamfer-btn">
+                <TacticalOutline variant="btn" className="text-white/15" />
+                <span className="text-[10px] font-mono text-white/40 uppercase px-2 relative z-10">Preset:</span>
                 <button
                   type="button"
                   onClick={() => applyPreset("default")}
-                  className="px-2 py-1 text-[11px] font-mono font-bold uppercase hover:text-white text-white/70 hover:bg-white/10 transition-colors"
+                  className="relative z-10 px-2 py-1 text-[11px] font-mono font-bold uppercase hover:text-white text-white/70 hover:bg-white/10 transition-colors"
                 >
                   64 Peserta
                 </button>
                 <button
                   type="button"
                   onClick={() => applyPreset("compact")}
-                  className="px-2 py-1 text-[11px] font-mono font-bold uppercase hover:text-white text-white/70 hover:bg-white/10 transition-colors"
+                  className="relative z-10 px-2 py-1 text-[11px] font-mono font-bold uppercase hover:text-white text-white/70 hover:bg-white/10 transition-colors"
                 >
                   32 Peserta
                 </button>
                 <button
                   type="button"
                   onClick={() => applyPreset("single_lane")}
-                  className="px-2 py-1 text-[11px] font-mono font-bold uppercase hover:text-white text-white/70 hover:bg-white/10 transition-colors"
+                  className="relative z-10 px-2 py-1 text-[11px] font-mono font-bold uppercase hover:text-white text-white/70 hover:bg-white/10 transition-colors"
                 >
                   1 Lapangan
                 </button>
@@ -261,31 +264,34 @@ export default function KalkulatorPage() {
               <button
                 type="button"
                 onClick={handleCopyWhatsApp}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 hover:bg-emerald-900/60 clip-chamfer-btn transition-colors cursor-pointer"
+                className="relative group inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/40 hover:bg-emerald-900/60 clip-chamfer-btn transition-colors cursor-pointer"
                 title="Salin Rundown Format WhatsApp"
               >
-                <Copy className="w-3.5 h-3.5" />
-                <span className="hidden md:inline">Salin WA</span>
+                <TacticalOutline variant="btn" className="text-emerald-500/40 group-hover:text-emerald-400" />
+                <Copy className="w-3.5 h-3.5 relative z-10" />
+                <span className="hidden md:inline relative z-10">Salin WA</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono font-bold uppercase tracking-wider text-white bg-white/5 border border-white/15 hover:bg-white/10 clip-chamfer-btn transition-colors cursor-pointer"
+                className="relative group inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono font-bold uppercase tracking-wider text-white bg-white/5 hover:bg-white/10 clip-chamfer-btn transition-colors cursor-pointer"
                 title="Cetak atau Simpan PDF"
               >
-                <Printer className="w-3.5 h-3.5" />
-                <span className="hidden md:inline">Cetak PDF</span>
+                <TacticalOutline variant="btn" className="text-white/15 group-hover:text-white/40" />
+                <Printer className="w-3.5 h-3.5 relative z-10" />
+                <span className="hidden md:inline relative z-10">Cetak PDF</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleDownloadJSON}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-400 bg-sky-950/40 border border-sky-500/30 hover:bg-sky-900/60 clip-chamfer-btn transition-colors cursor-pointer"
+                className="relative group inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-400 bg-sky-950/40 hover:bg-sky-900/60 clip-chamfer-btn transition-colors cursor-pointer"
                 title="Unduh Konfigurasi Simulator JSON"
               >
-                <Download className="w-3.5 h-3.5" />
-                <span className="hidden md:inline">JSON</span>
+                <TacticalOutline variant="btn" className="text-sky-500/40 group-hover:text-sky-400" />
+                <Download className="w-3.5 h-3.5 relative z-10" />
+                <span className="hidden md:inline relative z-10">JSON</span>
               </button>
             </div>
           </div>
@@ -294,11 +300,13 @@ export default function KalkulatorPage() {
 
       <div className="container mx-auto px-4 lg:px-8 py-6">
         {/* ALPHA STATUS & INTEGRATION NOTICE BANNER */}
-        <div className="mb-6 p-4 bg-amber-950/25 border border-amber-500/40 clip-chamfer-card flex items-start gap-3.5 shadow-[0_0_20px_rgba(245,158,11,0.07)]">
-          <div className="p-2 bg-amber-500/10 border border-amber-500/30 clip-chamfer-btn flex-shrink-0 text-amber-400 mt-0.5">
-            <ShieldAlert className="w-5 h-5" />
+        <div className="relative mb-6 p-4 bg-amber-950/25 clip-chamfer-card flex items-start gap-3.5 shadow-[0_0_20px_rgba(245,158,11,0.07)]">
+          <TacticalOutline variant="card" className="text-amber-500/50" />
+          <div className="relative p-2 bg-amber-500/10 clip-chamfer-btn flex-shrink-0 text-amber-400 mt-0.5">
+            <TacticalOutline variant="btn" className="text-amber-500/30" />
+            <ShieldAlert className="w-5 h-5 relative z-10" />
           </div>
-          <div className="flex-1 text-xs font-mono">
+          <div className="flex-1 text-xs font-mono relative z-10">
             <div className="flex flex-wrap items-center gap-2 mb-1.5">
               <span className="px-2 py-0.5 text-[10px] font-bold uppercase bg-amber-400 text-black clip-chamfer-btn">
                 STATUS: TAHAP ALPHA
@@ -319,85 +327,105 @@ export default function KalkulatorPage() {
           {/* ========================================================================= */}
           <div className="lg:col-span-4 flex flex-col gap-4">
             {/* SCENARIO & ELIMINATION SELECTOR */}
-            <div className="bg-[#121820] border border-white/10 p-4 clip-chamfer-card relative">
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-mono font-bold uppercase text-[#FF4655] tracking-wider flex items-center gap-1.5">
-                  <Layers className="w-4 h-4" /> Skenario Lapangan
-                </span>
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  className="text-[11px] font-mono text-white/50 hover:text-white flex items-center gap-1 transition-colors"
-                >
-                  <RotateCcw className="w-3 h-3" /> Reset
-                </button>
-              </div>
-
-              {/* Skenario B vs C */}
-              <div className="grid grid-cols-2 gap-2 mb-3">
-                <button
-                  type="button"
-                  onClick={() => updateState((p) => ({ ...p, scen: "C" }))}
-                  className={`p-3 text-left border clip-chamfer-btn transition-all cursor-pointer ${
-                    state.scen === "C"
-                      ? "bg-[#FF4655]/15 border-[#FF4655] text-white shadow-[0_0_15px_rgba(255,70,85,0.2)]"
-                      : "bg-white/5 border-white/10 text-white/60 hover:text-white hover:bg-white/10"
-                  }`}
-                >
-                  <div className="text-xs font-bold font-mono uppercase">Skenario C</div>
-                  <div className="text-[10px] text-white/50 mt-1 leading-tight">
-                    2 Zona Paralel (Zona Pelajar 10-15m &amp; Zona Dewasa 30m)
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => updateState((p) => ({ ...p, scen: "B" }))}
-                  className={`p-3 text-left border clip-chamfer-btn transition-all cursor-pointer ${
-                    state.scen === "B"
-                      ? "bg-[#FF4655]/15 border-[#FF4655] text-white shadow-[0_0_15px_rgba(255,70,85,0.2)]"
-                      : "bg-white/5 border-white/10 text-white/60 hover:text-white hover:bg-white/10"
-                  }`}
-                >
-                  <div className="text-xs font-bold font-mono uppercase">Skenario B</div>
-                  <div className="text-[10px] text-white/50 mt-1 leading-tight">
-                    1 Lapangan Sekuensial (U12 ➔ U15 ➔ Horsebow ➔ Jemparingan)
-                  </div>
-                </button>
-              </div>
-
-              {/* Eliminasi Start */}
-              <div className="mt-3 pt-3 border-t border-white/10">
-                <div className="text-[11px] font-mono text-white/60 uppercase mb-1.5 flex justify-between items-center">
-                  <span>Eliminasi Mulai Dari:</span>
-                  <span className="text-[#FF4655] font-bold">{state.elimStart} Besar</span>
+            <div className="relative bg-[#121820] p-4 clip-chamfer-card">
+              <TacticalOutline variant="card" className="text-white/15" />
+              <div className="relative z-10">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-xs font-mono font-bold uppercase text-[#FF4655] tracking-wider flex items-center gap-1.5">
+                    <Layers className="w-4 h-4" /> Skenario Lapangan
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    className="text-[11px] font-mono text-white/50 hover:text-white flex items-center gap-1 transition-colors cursor-pointer"
+                  >
+                    <RotateCcw className="w-3 h-3" /> Reset
+                  </button>
                 </div>
-                <div className="grid grid-cols-3 gap-1.5">
-                  {([16, 32, 64] as const).map((size) => (
-                    <button
-                      key={size}
-                      type="button"
-                      onClick={() => updateState((p) => ({ ...p, elimStart: size }))}
-                      className={`py-1.5 text-center text-xs font-mono font-bold uppercase border clip-chamfer-btn transition-all cursor-pointer ${
-                        state.elimStart === size
-                          ? "bg-[#FF4655] border-[#FF4655] text-white shadow-[0_0_12px_rgba(255,70,85,0.3)]"
-                          : "bg-white/5 border-white/10 text-white/60 hover:text-white"
-                      }`}
-                    >
-                      {size} Besar
-                    </button>
-                  ))}
+
+                {/* Skenario B vs C */}
+                <div className="grid grid-cols-2 gap-2 mb-3">
+                  <button
+                    type="button"
+                    onClick={() => updateState((p) => ({ ...p, scen: "C" }))}
+                    className={`relative p-3 text-left clip-chamfer-btn transition-all cursor-pointer ${
+                      state.scen === "C"
+                        ? "bg-[#FF4655]/15 text-white shadow-[0_0_15px_rgba(255,70,85,0.2)]"
+                        : "bg-white/5 text-white/60 hover:text-white hover:bg-white/10"
+                    }`}
+                  >
+                    <TacticalOutline
+                      variant="btn"
+                      className={state.scen === "C" ? "text-[#FF4655]" : "text-white/15"}
+                    />
+                    <div className="relative z-10">
+                      <div className="text-xs font-bold font-mono uppercase">Skenario C</div>
+                      <div className="text-[10px] text-white/50 mt-1 leading-tight">
+                        2 Zona Paralel (Zona Pelajar 10-15m &amp; Zona Dewasa 30m)
+                      </div>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => updateState((p) => ({ ...p, scen: "B" }))}
+                    className={`relative p-3 text-left clip-chamfer-btn transition-all cursor-pointer ${
+                      state.scen === "B"
+                        ? "bg-[#FF4655]/15 text-white shadow-[0_0_15px_rgba(255,70,85,0.2)]"
+                        : "bg-white/5 text-white/60 hover:text-white hover:bg-white/10"
+                    }`}
+                  >
+                    <TacticalOutline
+                      variant="btn"
+                      className={state.scen === "B" ? "text-[#FF4655]" : "text-white/15"}
+                    />
+                    <div className="relative z-10">
+                      <div className="text-xs font-bold font-mono uppercase">Skenario B</div>
+                      <div className="text-[10px] text-white/50 mt-1 leading-tight">
+                        1 Lapangan Sekuensial (U12 ➔ U15 ➔ Horsebow ➔ Jemparingan)
+                      </div>
+                    </div>
+                  </button>
                 </div>
-                <p className="text-[10px] text-white/40 font-mono mt-1.5 italic">
-                  {state.elimStart === 16 && "16 terbaik langsung masuk babak aduan head-to-head 2 seri."}
-                  {state.elimStart === 32 && "32 besar kualifikasi masuk akumulasi skor (ranking), 16 besar aduan."}
-                  {state.elimStart === 64 && "Semua 64 peserta lanjut babak 64 & 32 besar ranking, lalu aduan 16 besar."}
-                </p>
+
+                {/* Eliminasi Start */}
+                <div className="mt-3 pt-3 border-t border-white/10">
+                  <div className="text-[11px] font-mono text-white/60 uppercase mb-1.5 flex justify-between items-center">
+                    <span>Eliminasi Mulai Dari:</span>
+                    <span className="text-[#FF4655] font-bold">{state.elimStart} Besar</span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {([16, 32, 64] as const).map((size) => (
+                      <button
+                        key={size}
+                        type="button"
+                        onClick={() => updateState((p) => ({ ...p, elimStart: size }))}
+                        className={`relative py-1.5 text-center text-xs font-mono font-bold uppercase clip-chamfer-btn transition-all cursor-pointer ${
+                          state.elimStart === size
+                            ? "bg-[#FF4655] text-white shadow-[0_0_12px_rgba(255,70,85,0.3)]"
+                            : "bg-white/5 text-white/60 hover:text-white"
+                        }`}
+                      >
+                        <TacticalOutline
+                          variant="btn"
+                          className={state.elimStart === size ? "text-[#FF4655]" : "text-white/15"}
+                        />
+                        <span className="relative z-10">{size} Besar</span>
+                      </button>
+                    ))}
+                  </div>
+                  <p className="text-[10px] text-white/40 font-mono mt-1.5 italic">
+                    {state.elimStart === 16 && "16 terbaik langsung masuk babak aduan head-to-head 2 seri."}
+                    {state.elimStart === 32 && "32 besar kualifikasi masuk akumulasi skor (ranking), 16 besar aduan."}
+                    {state.elimStart === 64 && "Semua 64 peserta lanjut babak 64 & 32 besar ranking, lalu aduan 16 besar."}
+                  </p>
+                </div>
               </div>
             </div>
 
             {/* ACCORDION 1: JAM & JEDA */}
-            <div className="bg-[#121820] border border-white/10 clip-chamfer-card overflow-hidden">
+            <div className="relative bg-[#121820] clip-chamfer-card overflow-hidden">
+              <TacticalOutline variant="card" className="text-white/15" />
               <button
                 type="button"
                 onClick={() => toggleSection("time")}
@@ -529,7 +557,8 @@ export default function KalkulatorPage() {
             </div>
 
             {/* ACCORDION 2: LAPANGAN & PETUGAS */}
-            <div className="bg-[#121820] border border-white/10 clip-chamfer-card overflow-hidden">
+            <div className="relative bg-[#121820] clip-chamfer-card overflow-hidden">
+              <TacticalOutline variant="card" className="text-white/15" />
               <button
                 type="button"
                 onClick={() => toggleSection("field")}
@@ -595,7 +624,8 @@ export default function KalkulatorPage() {
             </div>
 
             {/* ACCORDION 3: SIKLUS RAMBAHAN */}
-            <div className="bg-[#121820] border border-white/10 clip-chamfer-card overflow-hidden">
+            <div className="relative bg-[#121820] clip-chamfer-card overflow-hidden">
+              <TacticalOutline variant="card" className="text-white/15" />
               <button
                 type="button"
                 onClick={() => toggleSection("cycle")}
@@ -695,7 +725,8 @@ export default function KalkulatorPage() {
             </div>
 
             {/* ACCORDION 4: KUOTA 7 KATEGORI */}
-            <div className="bg-[#121820] border border-white/10 clip-chamfer-card overflow-hidden">
+            <div className="relative bg-[#121820] clip-chamfer-card overflow-hidden">
+              <TacticalOutline variant="card" className="text-white/15" />
               <button
                 type="button"
                 onClick={() => toggleSection("categories")}
@@ -778,7 +809,8 @@ export default function KalkulatorPage() {
             </div>
 
             {/* ACCORDION 5: LOGISTIK & ANGGARAN */}
-            <div className="bg-[#121820] border border-white/10 clip-chamfer-card overflow-hidden">
+            <div className="relative bg-[#121820] clip-chamfer-card overflow-hidden">
+              <TacticalOutline variant="card" className="text-white/15" />
               <button
                 type="button"
                 onClick={() => toggleSection("logistics")}
@@ -905,68 +937,83 @@ export default function KalkulatorPage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {/* Card 1: Waktu Selesai & Limit */}
               <div
-                className={`p-4 border clip-chamfer-card relative transition-all ${
+                className={`relative p-4 clip-chamfer-card transition-all ${
                   isOverLimit
-                    ? "bg-amber-950/20 border-amber-500/40 text-amber-200"
-                    : "bg-emerald-950/20 border-emerald-500/40 text-emerald-200"
+                    ? "bg-amber-950/20 text-amber-200"
+                    : "bg-emerald-950/20 text-emerald-200"
                 }`}
               >
-                <div className="text-[10px] font-mono uppercase tracking-wider opacity-70">
-                  Selesai UPP / Batas
-                </div>
-                <div className="font-display text-3xl font-bold mt-1 text-white tracking-tight">
-                  {toHHMM(result.end)}
-                </div>
-                <div className="text-[11px] font-mono mt-1 flex items-center gap-1.5">
-                  <span
-                    className={`inline-block w-2 h-2 rounded-full ${
-                      isOverLimit ? "bg-amber-400 animate-pulse" : "bg-emerald-400"
-                    }`}
-                  />
-                  <span>
-                    {isOverLimit
-                      ? `Lewat batas ${Math.round(result.over)} mnt`
-                      : `Muat 1 hari (-${Math.round(-result.over)} mnt)`}
-                  </span>
+                <TacticalOutline
+                  variant="card"
+                  className={isOverLimit ? "text-amber-500/50" : "text-emerald-500/50"}
+                />
+                <div className="relative z-10">
+                  <div className="text-[10px] font-mono uppercase tracking-wider opacity-70">
+                    Selesai UPP / Batas
+                  </div>
+                  <div className="font-display text-3xl font-bold mt-1 text-white tracking-tight">
+                    {toHHMM(result.end)}
+                  </div>
+                  <div className="text-[11px] font-mono mt-1 flex items-center gap-1.5">
+                    <span
+                      className={`inline-block w-2 h-2 rounded-full ${
+                        isOverLimit ? "bg-amber-400 animate-pulse" : "bg-emerald-400"
+                      }`}
+                    />
+                    <span>
+                      {isOverLimit
+                        ? `Lewat batas ${Math.round(result.over)} mnt`
+                        : `Muat 1 hari (-${Math.round(-result.over)} mnt)`}
+                    </span>
+                  </div>
                 </div>
               </div>
 
               {/* Card 2: Durasi Tembak Tuntas */}
-              <div className="bg-[#121820] border border-white/10 p-4 clip-chamfer-card">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-white/50">
-                  Tembak Tuntas
-                </div>
-                <div className="font-display text-3xl font-bold mt-1 text-white tracking-tight">
-                  {toHHMM(result.shootEnd)}
-                </div>
-                <div className="text-[11px] font-mono text-white/50 mt-1">
-                  Durasi {formatDuration(result.shootEnd - toMinutes(state.time.start))}
+              <div className="relative bg-[#121820] p-4 clip-chamfer-card">
+                <TacticalOutline variant="card" className="text-white/15" />
+                <div className="relative z-10">
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-white/50">
+                    Tembak Tuntas
+                  </div>
+                  <div className="font-display text-3xl font-bold mt-1 text-white tracking-tight">
+                    {toHHMM(result.shootEnd)}
+                  </div>
+                  <div className="text-[11px] font-mono text-white/50 mt-1">
+                    Durasi {formatDuration(result.shootEnd - toMinutes(state.time.start))}
+                  </div>
                 </div>
               </div>
 
               {/* Card 3: Bantalan Disiapkan vs Puncak */}
-              <div className="bg-[#121820] border border-white/10 p-4 clip-chamfer-card">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-white/50">
-                  Bantalan Disiapkan
-                </div>
-                <div className="font-display text-3xl font-bold mt-1 text-white tracking-tight">
-                  {result.preparedButt}
-                </div>
-                <div className="text-[11px] font-mono text-white/50 mt-1">
-                  Puncak terpakai: <span className="text-[#FF4655] font-bold">{result.peakButt}</span>
+              <div className="relative bg-[#121820] p-4 clip-chamfer-card">
+                <TacticalOutline variant="card" className="text-white/15" />
+                <div className="relative z-10">
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-white/50">
+                    Bantalan Disiapkan
+                  </div>
+                  <div className="font-display text-3xl font-bold mt-1 text-white tracking-tight">
+                    {result.preparedButt}
+                  </div>
+                  <div className="text-[11px] font-mono text-white/50 mt-1">
+                    Puncak terpakai: <span className="text-[#FF4655] font-bold">{result.peakButt}</span>
+                  </div>
                 </div>
               </div>
 
               {/* Card 4: Kebutuhan Scorer */}
-              <div className="bg-[#121820] border border-white/10 p-4 clip-chamfer-card">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-white/50">
-                  Scorer Minimal
-                </div>
-                <div className="font-display text-3xl font-bold mt-1 text-white tracking-tight">
-                  {result.minScorers} Wasit
-                </div>
-                <div className="text-[11px] font-mono text-white/50 mt-1">
-                  Rasio 1 : {state.field.perScorer} bantalan
+              <div className="relative bg-[#121820] p-4 clip-chamfer-card">
+                <TacticalOutline variant="card" className="text-white/15" />
+                <div className="relative z-10">
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-white/50">
+                    Scorer Minimal
+                  </div>
+                  <div className="font-display text-3xl font-bold mt-1 text-white tracking-tight">
+                    {result.minScorers} Wasit
+                  </div>
+                  <div className="text-[11px] font-mono text-white/50 mt-1">
+                    Rasio 1 : {state.field.perScorer} bantalan
+                  </div>
                 </div>
               </div>
             </div>
@@ -1021,7 +1068,8 @@ export default function KalkulatorPage() {
 
             {/* TAB 1: GANTT CHART TIMELINE */}
             {activeTab === "gantt" && (
-              <div className="bg-[#121820] border border-white/10 p-4 clip-chamfer-card flex flex-col gap-4">
+              <div className="relative bg-[#121820] p-4 clip-chamfer-card flex flex-col gap-4">
+                <TacticalOutline variant="card" className="text-white/15" />
                 <div className="flex items-center justify-between text-xs font-mono">
                   <span className="text-white/60">Garis vertikal amber menandai batas waktu selesai ({state.time.limit})</span>
                   <div className="flex flex-wrap items-center gap-3 text-[11px]">
@@ -1113,7 +1161,8 @@ export default function KalkulatorPage() {
 
             {/* TAB 2: RUNDOWN ACARA */}
             {activeTab === "rundown" && (
-              <div className="bg-[#121820] border border-white/10 clip-chamfer-card overflow-hidden">
+              <div className="relative bg-[#121820] clip-chamfer-card overflow-hidden">
+                <TacticalOutline variant="card" className="text-white/15" />
                 <div className="p-3 bg-white/5 border-b border-white/10 flex items-center justify-between text-xs font-mono">
                   <span className="text-white/70">
                     Total {result.events.length} Agenda · Urut Berdasarkan Jam
@@ -1155,8 +1204,9 @@ export default function KalkulatorPage() {
                               {toHHMM(ev.s)} – {toHHMM(ev.e)}
                             </td>
                             <td className="py-2 px-3">
-                              <span className="px-2 py-0.5 text-[10px] border border-white/10 bg-white/5 clip-chamfer-btn">
-                                {ev.lane}
+                              <span className="relative inline-flex items-center px-2 py-0.5 text-[10px] bg-white/5 clip-chamfer-btn text-white/70 font-mono">
+                                <TacticalOutline variant="btn" className="text-white/15" />
+                                <span className="relative z-10">{ev.lane}</span>
                               </span>
                             </td>
                             <td className="py-2 px-3">
@@ -1184,7 +1234,8 @@ export default function KalkulatorPage() {
 
             {/* TAB 3: HITUNGAN PER KATEGORI */}
             {activeTab === "categories" && (
-              <div className="bg-[#121820] border border-white/10 clip-chamfer-card overflow-hidden">
+              <div className="relative bg-[#121820] clip-chamfer-card overflow-hidden">
+                <TacticalOutline variant="card" className="text-white/15" />
                 <div className="p-3 bg-white/5 border-b border-white/10 text-xs font-mono text-white/70">
                   Rincian Durasi Tembak Murni per Kategori (di luar jeda Ishoma &amp; Ashar)
                 </div>
@@ -1233,79 +1284,97 @@ export default function KalkulatorPage() {
             {activeTab === "logistics" && (
               <div className="flex flex-col gap-4">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                  <div className="bg-[#121820] border border-white/10 p-4 clip-chamfer-card">
-                    <div className="text-[10px] font-mono uppercase text-white/50">Target Face Ring 6 (45cm)</div>
-                    <div className="font-display text-2xl font-bold text-white mt-1">
-                      {result.logisticsSummary.ring6Needed} Lembar
-                    </div>
-                    <div className="text-[11px] font-mono text-white/50 mt-1">
-                      Rp {result.logisticsSummary.ring6Cost.toLocaleString("id-ID")}
-                    </div>
-                  </div>
-
-                  <div className="bg-[#121820] border border-white/10 p-4 clip-chamfer-card">
-                    <div className="text-[10px] font-mono uppercase text-white/50">Target Face Mega Mendung</div>
-                    <div className="font-display text-2xl font-bold text-white mt-1">
-                      {result.logisticsSummary.megaMendungNeeded} Lembar
-                    </div>
-                    <div className="text-[11px] font-mono text-white/50 mt-1">
-                      Rp {result.logisticsSummary.megaMendungCost.toLocaleString("id-ID")}
+                  <div className="relative bg-[#121820] p-4 clip-chamfer-card">
+                    <TacticalOutline variant="card" className="text-white/15" />
+                    <div className="relative z-10">
+                      <div className="text-[10px] font-mono uppercase text-white/50">Target Face Ring 6 (45cm)</div>
+                      <div className="font-display text-2xl font-bold text-white mt-1">
+                        {result.logisticsSummary.ring6Needed} Lembar
+                      </div>
+                      <div className="text-[11px] font-mono text-white/50 mt-1">
+                        Rp {result.logisticsSummary.ring6Cost.toLocaleString("id-ID")}
+                      </div>
                     </div>
                   </div>
 
-                  <div className="bg-[#121820] border border-[#FF4655]/40 p-4 clip-chamfer-card bg-[#FF4655]/5">
-                    <div className="text-[10px] font-mono uppercase text-[#FF4655]">Total Anggaran Operasional</div>
-                    <div className="font-display text-2xl font-bold text-white mt-1">
-                      Rp {result.logisticsSummary.grandTotalEstimatedBudget.toLocaleString("id-ID")}
+                  <div className="relative bg-[#121820] p-4 clip-chamfer-card">
+                    <TacticalOutline variant="card" className="text-white/15" />
+                    <div className="relative z-10">
+                      <div className="text-[10px] font-mono uppercase text-white/50">Target Face Mega Mendung</div>
+                      <div className="font-display text-2xl font-bold text-white mt-1">
+                        {result.logisticsSummary.megaMendungNeeded} Lembar
+                      </div>
+                      <div className="text-[11px] font-mono text-white/50 mt-1">
+                        Rp {result.logisticsSummary.megaMendungCost.toLocaleString("id-ID")}
+                      </div>
                     </div>
-                    <div className="text-[11px] font-mono text-white/50 mt-1">
-                      Target face + Honor wasit + Konsumsi
+                  </div>
+
+                  <div className="relative bg-[#121820] p-4 clip-chamfer-card bg-[#FF4655]/5">
+                    <TacticalOutline variant="card" className="text-[#FF4655]/40" />
+                    <div className="relative z-10">
+                      <div className="text-[10px] font-mono uppercase text-[#FF4655]">Total Anggaran Operasional</div>
+                      <div className="font-display text-2xl font-bold text-white mt-1">
+                        Rp {result.logisticsSummary.grandTotalEstimatedBudget.toLocaleString("id-ID")}
+                      </div>
+                      <div className="text-[11px] font-mono text-white/50 mt-1">
+                        Target face + Honor wasit + Konsumsi
+                      </div>
                     </div>
                   </div>
                 </div>
 
-                <div className="bg-[#121820] border border-white/10 p-4 clip-chamfer-card">
-                  <h3 className="text-xs font-mono font-bold uppercase text-white tracking-wider mb-3">
-                    Rincian Kebutuhan Logistik &amp; SDM Pertandingan
-                  </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
-                    <div className="p-3 bg-white/5 border border-white/10 clip-chamfer-btn flex flex-col gap-1.5">
-                      <div className="text-white/60 font-semibold uppercase text-[11px]">Bantalan &amp; Sasaran:</div>
-                      <div className="flex justify-between">
-                        <span>Bantalan Disiapkan:</span>
-                        <span className="font-bold text-white">{result.preparedButt} buah</span>
+                <div className="relative bg-[#121820] p-4 clip-chamfer-card">
+                  <TacticalOutline variant="card" className="text-white/15" />
+                  <div className="relative z-10">
+                    <h3 className="text-xs font-mono font-bold uppercase text-white tracking-wider mb-3">
+                      Rincian Kebutuhan Logistik &amp; SDM Pertandingan
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
+                      <div className="relative p-3 bg-white/5 clip-chamfer-btn flex flex-col gap-1.5">
+                        <TacticalOutline variant="btn" className="text-white/15" />
+                        <div className="relative z-10 flex flex-col gap-1.5">
+                          <div className="text-white/60 font-semibold uppercase text-[11px]">Bantalan &amp; Sasaran:</div>
+                          <div className="flex justify-between">
+                            <span>Bantalan Disiapkan:</span>
+                            <span className="font-bold text-white">{result.preparedButt} buah</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Puncak Bantalan Aktif:</span>
+                            <span className="font-bold text-[#FF4655]">{result.peakButt} buah</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Target Face Ring 6 (45cm):</span>
+                            <span className="font-bold text-white">{result.logisticsSummary.ring6Needed} lbr</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Target Face Mega Mendung (100cm):</span>
+                            <span className="font-bold text-white">{result.logisticsSummary.megaMendungNeeded} lbr</span>
+                          </div>
+                        </div>
                       </div>
-                      <div className="flex justify-between">
-                        <span>Puncak Bantalan Aktif:</span>
-                        <span className="font-bold text-[#FF4655]">{result.peakButt} buah</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>Target Face Ring 6 (45cm):</span>
-                        <span className="font-bold text-white">{result.logisticsSummary.ring6Needed} lbr</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>Target Face Mega Mendung (100cm):</span>
-                        <span className="font-bold text-white">{result.logisticsSummary.megaMendungNeeded} lbr</span>
-                      </div>
-                    </div>
 
-                    <div className="p-3 bg-white/5 border border-white/10 clip-chamfer-btn flex flex-col gap-1.5">
-                      <div className="text-white/60 font-semibold uppercase text-[11px]">Wasit, Medali &amp; Konsumsi:</div>
-                      <div className="flex justify-between">
-                        <span>Scorer / Wasit Lapangan:</span>
-                        <span className="font-bold text-white">{result.minScorers} orang</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>Honor Scorer/Wasit:</span>
-                        <span className="font-bold text-white">Rp {result.logisticsSummary.totalScorerHonor.toLocaleString("id-ID")}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>Konsumsi (Makan + Snack):</span>
-                        <span className="font-bold text-white">{result.logisticsSummary.totalMeals} porsi (Rp {result.logisticsSummary.totalMealCost.toLocaleString("id-ID")})</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span>Medali Resmi (7 Kategori):</span>
-                        <span className="font-bold text-white">7 Set (Emas, Perak, Perunggu)</span>
+                      <div className="relative p-3 bg-white/5 clip-chamfer-btn flex flex-col gap-1.5">
+                        <TacticalOutline variant="btn" className="text-white/15" />
+                        <div className="relative z-10 flex flex-col gap-1.5">
+                          <div className="text-white/60 font-semibold uppercase text-[11px]">Wasit, Medali &amp; Konsumsi:</div>
+                          <div className="flex justify-between">
+                            <span>Scorer / Wasit Lapangan:</span>
+                            <span className="font-bold text-white">{result.minScorers} orang</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Honor Scorer/Wasit:</span>
+                            <span className="font-bold text-white">Rp {result.logisticsSummary.totalScorerHonor.toLocaleString("id-ID")}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Konsumsi (Makan + Snack):</span>
+                            <span className="font-bold text-white">{result.logisticsSummary.totalMeals} porsi (Rp {result.logisticsSummary.totalMealCost.toLocaleString("id-ID")})</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Medali Resmi (7 Kategori):</span>
+                            <span className="font-bold text-white">7 Set (Emas, Perak, Perunggu)</span>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -1315,35 +1384,42 @@ export default function KalkulatorPage() {
 
             {/* TAB 5: REGULASI THB TERKUNCI */}
             {activeTab === "rules" && (
-              <div className="bg-[#121820] border border-white/10 clip-chamfer-card overflow-hidden">
+              <div className="relative bg-[#121820] clip-chamfer-card overflow-hidden">
+                <TacticalOutline variant="card" className="text-white/15" />
                 <div className="p-3 bg-white/5 border-b border-white/10 text-xs font-mono text-white/70">
                   Parameter Regulasi Resmi Technical Handbook (THB) FORPROV FESPATI Jabar 2026
                 </div>
                 <div className="p-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
-                    <div className="p-3 border border-white/10 bg-white/5 clip-chamfer-btn flex justify-between">
-                      <span className="text-white/60">Skema Bantalan Kualifikasi:</span>
-                      <span className="font-bold text-white">ABC · 3 orang / bantalan</span>
+                    <div className="relative p-3 bg-white/5 clip-chamfer-btn flex justify-between">
+                      <TacticalOutline variant="btn" className="text-white/15" />
+                      <span className="text-white/60 relative z-10">Skema Bantalan Kualifikasi:</span>
+                      <span className="font-bold text-white relative z-10">ABC · 3 orang / bantalan</span>
                     </div>
-                    <div className="p-3 border border-white/10 bg-white/5 clip-chamfer-btn flex justify-between">
-                      <span className="text-white/60">Skema Bantalan Eliminasi:</span>
-                      <span className="font-bold text-white">AB · 2 orang / bantalan</span>
+                    <div className="relative p-3 bg-white/5 clip-chamfer-btn flex justify-between">
+                      <TacticalOutline variant="btn" className="text-white/15" />
+                      <span className="text-white/60 relative z-10">Skema Bantalan Eliminasi:</span>
+                      <span className="font-bold text-white relative z-10">AB · 2 orang / bantalan</span>
                     </div>
-                    <div className="p-3 border border-white/10 bg-white/5 clip-chamfer-btn flex justify-between">
-                      <span className="text-white/60">Babak 64 &amp; 32 Besar:</span>
-                      <span className="font-bold text-white">Akumulasi Skor (Ranking THB 2.1)</span>
+                    <div className="relative p-3 bg-white/5 clip-chamfer-btn flex justify-between">
+                      <TacticalOutline variant="btn" className="text-white/15" />
+                      <span className="text-white/60 relative z-10">Babak 64 &amp; 32 Besar:</span>
+                      <span className="font-bold text-white relative z-10">Akumulasi Skor (Ranking THB 2.1)</span>
                     </div>
-                    <div className="p-3 border border-white/10 bg-white/5 clip-chamfer-btn flex justify-between">
-                      <span className="text-white/60">Babak 16 Besar s.d Semifinal:</span>
-                      <span className="font-bold text-white">Aduan Head-to-Head (2 Seri)</span>
+                    <div className="relative p-3 bg-white/5 clip-chamfer-btn flex justify-between">
+                      <TacticalOutline variant="btn" className="text-white/15" />
+                      <span className="text-white/60 relative z-10">Babak 16 Besar s.d Semifinal:</span>
+                      <span className="font-bold text-white relative z-10">Aduan Head-to-Head (2 Seri)</span>
                     </div>
-                    <div className="p-3 border border-white/10 bg-white/5 clip-chamfer-btn flex justify-between">
-                      <span className="text-white/60">Perebutan Emas &amp; Perunggu:</span>
-                      <span className="font-bold text-white">1 Seri (Final Tembak Penuh)</span>
+                    <div className="relative p-3 bg-white/5 clip-chamfer-btn flex justify-between">
+                      <TacticalOutline variant="btn" className="text-white/15" />
+                      <span className="text-white/60 relative z-10">Perebutan Emas &amp; Perunggu:</span>
+                      <span className="font-bold text-white relative z-10">1 Seri (Final Tembak Penuh)</span>
                     </div>
-                    <div className="p-3 border border-white/10 bg-white/5 clip-chamfer-btn flex justify-between">
-                      <span className="text-white/60">Shoot-off Skor Seri:</span>
-                      <span className="font-bold text-white">1 Panah · 20 Detik</span>
+                    <div className="relative p-3 bg-white/5 clip-chamfer-btn flex justify-between">
+                      <TacticalOutline variant="btn" className="text-white/15" />
+                      <span className="text-white/60 relative z-10">Shoot-off Skor Seri:</span>
+                      <span className="font-bold text-white relative z-10">1 Panah · 20 Detik</span>
                     </div>
                   </div>
                 </div>
