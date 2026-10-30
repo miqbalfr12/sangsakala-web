@@ -1,27 +1,10 @@
 import type {Metadata} from "next";
-import {Inter, Montserrat, Oswald} from "next/font/google";
 import "./globals.css";
 import {TacticalHeader} from "@/components/tactical/TacticalHeader";
 import {TacticalFooter} from "@/components/tactical/TacticalFooter";
 import { Toaster } from 'sonner';
 import { MaintenanceOverlay } from "@/components/MaintenanceOverlay";
 import { ThemeProvider } from "@/components/theme-provider";
-
-const inter = Inter({
- variable: "--font-inter",
- subsets: ["latin"],
-});
-
-const montserrat = Montserrat({
- variable: "--font-montserrat",
- subsets: ["latin"],
-});
-
-const oswald = Oswald({
- variable: "--font-display",
- subsets: ["latin"],
- weight: ["500", "600", "700"],
-});
 
 export const metadata: Metadata = {
  metadataBase: new URL('https://www.sangsakala.com'),
@@ -44,7 +27,15 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
   <html
    lang="id"
    suppressHydrationWarning
-   className={`${inter.variable} ${montserrat.variable} ${oswald.variable} h-full antialiased`}>
+   className="h-full antialiased">
+    <head>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </head>
     <body className="min-h-full flex flex-col font-sans bg-background text-foreground transition-colors duration-200">
      <ThemeProvider
       attribute="class"
