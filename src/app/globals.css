@@ -329,17 +329,6 @@
   --btn-border: #FF4655;
   --btn-bg: rgba(255, 70, 85, 0.25);
 }
-  inset: 1px;
-  background: var(--btn-bg);
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
-  z-index: -1;
-  transition: background-color 0.2s ease;
-  pointer-events: none;
-}
-.tactical-btn-chamfer-red:hover {
-  --btn-border: #FF4655;
-  --btn-bg: rgba(255, 70, 85, 0.25);
-}
 
 /* Solid Red Action Button (Detail & Pendaftaran, Ikuti Turnamen) */
 .tactical-btn-chamfer-solid {
