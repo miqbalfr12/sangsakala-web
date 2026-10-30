@@ -300,7 +300,7 @@ export default function KalkulatorPage() {
 
       <div className="container mx-auto px-4 lg:px-8 py-6">
         {/* ALPHA STATUS & INTEGRATION NOTICE BANNER */}
-        <div className="relative mb-6 p-4 bg-amber-950/25 clip-chamfer-card flex items-start gap-3.5 shadow-[0_0_20px_rgba(245,158,11,0.07)]">
+        <div className="relative mb-6 p-4 bg-amber-50 dark:bg-amber-950/25 border border-amber-200 dark:border-transparent clip-chamfer-card flex items-start gap-3.5 shadow-[0_0_20px_rgba(245,158,11,0.07)]">
           <TacticalOutline variant="card" className="text-amber-500/50" />
           <div className="relative p-2 bg-amber-500/10 clip-chamfer-btn flex-shrink-0 text-amber-400 mt-0.5">
             <TacticalOutline variant="btn" className="text-amber-500/30" />
@@ -311,11 +311,11 @@ export default function KalkulatorPage() {
               <span className="px-2 py-0.5 text-[10px] font-bold uppercase bg-amber-400 text-black clip-chamfer-btn">
                 STATUS: TAHAP ALPHA
               </span>
-              <span className="text-amber-300 font-bold uppercase tracking-wider">
+              <span className="text-amber-800 dark:text-amber-300 font-bold uppercase tracking-wider">
                 Eksperimental · Belum Terintegrasi Langsung ke Sistem Inti Sangsakala
               </span>
             </div>
-            <p className="text-white/75 leading-relaxed text-[11px] sm:text-xs">
+            <p className="text-amber-950/80 dark:text-white/75 leading-relaxed text-[11px] sm:text-xs">
               Kalkulator dan simulator ini adalah purwarupa pra-turnamen independen (berdasarkan ketentuan resmi THB FORPROV FESPATI 2026) untuk membantu panitia mengestimasi waktu rambahan, puncak kapasitas bantalan, jadwal kronologis, dan kebutuhan logistik. <strong>Fitur ini masih dalam tahap Alpha dan belum terhubung secara otomatis ke database pendaftaran atlet, live scoring, maupun Controller Sangsakala.</strong> Hasil simulasi dapat diekspor mandiri (Salin WA / Cetak PDF / JSON) sebagai bahan perencanaan teknis panitia pelaksana.
             </p>
           </div>
@@ -951,7 +951,7 @@ export default function KalkulatorPage() {
                   <div className="text-[10px] font-mono uppercase tracking-wider opacity-70">
                     Selesai UPP / Batas
                   </div>
-                  <div className="font-display text-3xl font-bold mt-1 text-white tracking-tight">
+                  <div className="font-display text-3xl font-bold mt-1 text-slate-900 dark:text-white tracking-tight">
                     {toHHMM(result.end)}
                   </div>
                   <div className="text-[11px] font-mono mt-1 flex items-center gap-1.5">
@@ -976,7 +976,7 @@ export default function KalkulatorPage() {
                   <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-white/50">
                     Tembak Tuntas
                   </div>
-                  <div className="font-display text-3xl font-bold mt-1 text-white tracking-tight">
+                  <div className="font-display text-3xl font-bold mt-1 text-slate-900 dark:text-white tracking-tight">
                     {toHHMM(result.shootEnd)}
                   </div>
                   <div className="text-[11px] font-mono text-slate-500 dark:text-white/50 mt-1">
@@ -992,7 +992,7 @@ export default function KalkulatorPage() {
                   <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-white/50">
                     Bantalan Disiapkan
                   </div>
-                  <div className="font-display text-3xl font-bold mt-1 text-white tracking-tight">
+                  <div className="font-display text-3xl font-bold mt-1 text-slate-900 dark:text-white tracking-tight">
                     {result.preparedButt}
                   </div>
                   <div className="text-[11px] font-mono text-slate-500 dark:text-white/50 mt-1">
@@ -1055,8 +1055,8 @@ export default function KalkulatorPage() {
                     onClick={() => setActiveTab(tab.id as any)}
                     className={`px-3.5 py-2 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 border-b-2 transition-all cursor-pointer whitespace-nowrap ${
                       isActive
-                        ? "border-[#FF4655] text-white bg-white/5"
-                        : "border-transparent text-slate-500 dark:text-white/50 hover:text-white hover:bg-slate-50 dark:hover:bg-white/5"
+                        ? "border-[#FF4655] text-slate-900 dark:text-white bg-slate-100 dark:bg-white/5"
+                        : "border-transparent text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-white/5"
                     }`}
                   >
                     <Icon className={`w-3.5 h-3.5 ${isActive ? "text-[#FF4655]" : "text-slate-400 dark:text-white/40"}`} />

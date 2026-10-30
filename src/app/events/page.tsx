@@ -68,11 +68,11 @@ export default function EventsPage() {
           <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-8">
             <div className="flex items-center gap-3">
               <span className="w-1.5 h-6 bg-[#FF4655]" />
-              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-wide uppercase text-white">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-wide uppercase text-slate-900 dark:text-white">
                 KEJUARAAN AKTIF // REGISTRASI TERBUKA
               </h2>
             </div>
-            <span className="text-xs font-mono text-white/40 hidden sm:inline-block">
+            <span className="text-xs font-mono text-slate-500 dark:text-white/40 hidden sm:inline-block">
               DIURUTKAN BERDASARKAN TANGGAL TERBARU
             </span>
           </div>
@@ -200,12 +200,12 @@ export default function EventsPage() {
           <div>
             <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-8">
               <div className="flex items-center gap-3">
-                <span className="w-1.5 h-6 bg-white/30" />
-                <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-wide uppercase text-white/80">
+                <span className="w-1.5 h-6 bg-slate-300 dark:bg-white/30" />
+                <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-wide uppercase text-slate-800 dark:text-white/80">
                   ARSIP KEJUARAAN SELESAI
                 </h2>
               </div>
-              <span className="text-xs font-mono text-white/40 hidden sm:inline-block">
+              <span className="text-xs font-mono text-slate-500 dark:text-white/40 hidden sm:inline-block">
                 HISTORI SKOR & PEROLEHAN MEDALI
               </span>
             </div>

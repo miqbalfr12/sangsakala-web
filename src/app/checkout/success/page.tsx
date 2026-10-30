@@ -12,7 +12,7 @@ export default function CheckoutSuccessPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#080B10] flex items-center justify-center text-white/50 font-mono text-sm">
+        <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#080B10] flex items-center justify-center text-white/50 font-mono text-sm">
           MEMUAT STATUS INVOICE...
         </div>
       }
@@ -209,7 +209,7 @@ function CheckoutSuccessContent() {
 
   if (!order) {
     return (
-      <div className="min-h-screen bg-[#080B10] flex items-center justify-center text-white/50 font-mono text-sm">
+      <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#080B10] flex items-center justify-center text-white/50 font-mono text-sm">
         <span className="inline-block w-2 h-2 bg-[#FF4655] animate-ping mr-3" />
         MEMUAT STATUS INVOICE...
       </div>
@@ -294,7 +294,7 @@ Berikut saya lampirkan bukti transfernya. Terima kasih!`;
   const dashboardUrl = `${domain}/dashboard?${queryParam}`;
 
   return (
-    <div className="min-h-screen bg-[#080B10] text-[#ECE8E1] relative overflow-hidden select-none pb-24">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#080B10] text-[#0F172A] dark:text-[#ECE8E1] relative overflow-hidden select-none pb-24 transition-colors duration-200">
       {/* Background Grid & Watermark */}
       <div className="absolute inset-0 tactical-grid opacity-30 pointer-events-none" />
       <div className="absolute right-6 top-20 hidden lg:block text-right pointer-events-none">

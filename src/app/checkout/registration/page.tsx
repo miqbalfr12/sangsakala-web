@@ -47,37 +47,37 @@ export default async function RegistrationPage({
   }
 
   return (
-    <div className="min-h-screen bg-[#080B10] text-[#ECE8E1] relative overflow-hidden select-none pb-24">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#080B10] text-[#0F172A] dark:text-[#ECE8E1] relative overflow-hidden select-none pb-24 transition-colors duration-200">
       {/* Background Grid & Watermark */}
       <div className="absolute inset-0 tactical-grid opacity-30 pointer-events-none" />
       <div className="absolute right-6 top-20 hidden lg:block text-right pointer-events-none">
-        <span className="text-9xl font-display font-bold text-white/[0.03] tracking-widest uppercase block">
+        <span className="text-9xl font-display font-bold text-slate-900/[0.03] dark:text-white/[0.03] tracking-widest uppercase block">
           REGISTRATION
         </span>
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-10 max-w-4xl relative z-10">
         {/* Tactical Breadcrumbs */}
-        <div className="flex items-center gap-2 text-xs font-mono text-white/50 mb-8 overflow-x-auto whitespace-nowrap">
+        <div className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-white/50 mb-8 overflow-x-auto whitespace-nowrap">
           <Link href="/" className="hover:text-[#FF4655] transition-colors">
             BERANDA
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-white/30" />
+          <ChevronRight className="w-3.5 h-3.5 text-slate-400 dark:text-white/30" />
           <Link href="/events" className="hover:text-[#FF4655] transition-colors">
             AGENDA KEJUARAAN
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-white/30" />
+          <ChevronRight className="w-3.5 h-3.5 text-slate-400 dark:text-white/30" />
           <Link href={`/events/${event.slug}`} className="hover:text-[#FF4655] transition-colors truncate max-w-[200px] sm:max-w-none">
             {event.title.toUpperCase()}
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-white/30" />
+          <ChevronRight className="w-3.5 h-3.5 text-slate-400 dark:text-white/30" />
           <span className="text-[#FF4655] font-bold uppercase">
             FORM PENDAFTARAN
           </span>
         </div>
 
         {/* Tactical Header Card */}
-        <div className="relative bg-[#0F141E]/95 clip-chamfer-card p-6 sm:p-8 mb-8 shadow-2xl border border-white/10 backdrop-blur-md">
+        <div className="relative bg-white dark:bg-[#0F141E]/95 clip-chamfer-card p-6 sm:p-8 mb-8 shadow-xl border border-slate-200 dark:border-white/10 backdrop-blur-md">
           <TacticalOutline variant="card" className="text-white/20" zIndex="z-20" />
           
           <div className="relative z-10 space-y-4">
@@ -102,7 +102,7 @@ export default async function RegistrationPage({
             </div>
 
             {/* Quick Meta Badges */}
-            <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-white/70 pt-2 border-t border-white/5">
+            <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-slate-600 dark:text-white/70 pt-2 border-t border-white/5">
               <div className="flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-[#FF4655]" />
                 <span>{event.date}</span>

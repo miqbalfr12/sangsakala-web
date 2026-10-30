@@ -180,7 +180,7 @@ export default function EventCountdown({
             <Trophy className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-display uppercase text-sm sm:text-base text-white font-bold tracking-wide">
+            <h3 className="font-display uppercase text-sm sm:text-base text-slate-900 dark:text-white font-bold tracking-wide">
               Event Telah Selesai Diselenggarakan
             </h3>
             <p className="text-xs font-mono text-white/50">
@@ -265,21 +265,21 @@ export default function EventCountdown({
     <div className="flex items-center justify-center gap-2 sm:gap-3">
       {units.map((unit, idx) => (
         <div key={unit.label} className="flex items-center gap-2 sm:gap-3">
-          <div className="relative flex flex-col items-center justify-center bg-[#0B0E14] px-3 py-2.5 sm:px-4 sm:py-3 min-w-[60px] sm:min-w-[72px] clip-chamfer-btn">
+          <div className="relative flex flex-col items-center justify-center bg-slate-100 dark:bg-[#0B0E14] border border-slate-200 dark:border-transparent px-3 py-2.5 sm:px-4 sm:py-3 min-w-[60px] sm:min-w-[72px] clip-chamfer-btn">
             <TacticalOutline variant="btn" className="text-white/15" />
             <span
               className={`text-2xl sm:text-3xl font-display font-bold tracking-tight leading-none ${
-                isAccent ? "text-[#FF4655]" : "text-white"
+                isAccent ? "text-[#FF4655]" : "text-slate-900 dark:text-white"
               }`}
             >
               {unit.value}
             </span>
-            <span className="text-[9px] sm:text-[10px] font-mono font-bold text-white/40 tracking-widest uppercase mt-1">
+            <span className="text-[9px] sm:text-[10px] font-mono font-bold text-slate-500 dark:text-white/40 tracking-widest uppercase mt-1">
               {unit.label}
             </span>
           </div>
           {idx < units.length - 1 && (
-            <span className="text-lg sm:text-xl font-mono text-white/30 self-center pb-3 select-none">
+            <span className="text-lg sm:text-xl font-mono text-slate-400 dark:text-white/30 self-center pb-3 select-none">
               :
             </span>
           )}
@@ -294,7 +294,7 @@ export default function EventCountdown({
 
   return (
     <div
-      className={`bg-[#121820] p-5 sm:p-7 clip-chamfer-card shadow-xl mb-10 relative overflow-hidden ${className}`}
+      className={`bg-white dark:bg-[#121820] border border-slate-200 dark:border-white/10 p-5 sm:p-7 clip-chamfer-card shadow-xl mb-10 relative overflow-hidden ${className}`}
     >
       <TacticalOutline variant="card" className="text-white/15" />
       {/* Decorative accent top border */}
@@ -341,10 +341,10 @@ export default function EventCountdown({
                       Pukul {cleanRegTime} WIB
                     </span>
                   </div>
-                  <h3 className="font-display uppercase text-base sm:text-xl font-bold text-white tracking-wide">
+                  <h3 className="font-display uppercase text-base sm:text-xl font-bold text-slate-900 dark:text-white tracking-wide">
                     Hitung Mundur Pendaftaran Berakhir
                   </h3>
-                  <p className="text-xs font-mono text-white/50 flex items-center gap-1.5 mt-0.5">
+                  <p className="text-xs font-mono text-slate-500 dark:text-white/50 flex items-center gap-1.5 mt-0.5">
                     <Calendar className="w-3.5 h-3.5 text-[#FF4655]" />
                     <span>{formattedRegDate}</span>
                   </p>
@@ -368,17 +368,17 @@ export default function EventCountdown({
           </div>
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-[10px] font-mono font-bold tracking-widest uppercase text-white/60 bg-white/5 border border-white/10 px-2 py-0.5">
+              <span className="text-[10px] font-mono font-bold tracking-widest uppercase text-slate-700 dark:text-white/60 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 px-2 py-0.5">
                 // HARI PELAKSANAAN
               </span>
               <span className="text-xs font-mono text-white/50 hidden sm:inline">
                 Pukul {targetTime} WIB
               </span>
             </div>
-            <h3 className="font-display uppercase text-base sm:text-xl font-bold text-white tracking-wide">
+            <h3 className="font-display uppercase text-base sm:text-xl font-bold text-slate-900 dark:text-white tracking-wide">
               Menuju Hari Pelaksanaan Pertandingan
             </h3>
-            <p className="text-xs font-mono text-white/50 flex items-center gap-1.5 mt-0.5">
+            <p className="text-xs font-mono text-slate-500 dark:text-white/50 flex items-center gap-1.5 mt-0.5">
               <Calendar className="w-3.5 h-3.5 text-white/60" />
               <span>{formattedEventDate}</span>
             </p>

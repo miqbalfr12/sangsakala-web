@@ -128,7 +128,7 @@ export default function CheckoutReviewPage() {
 
   if (!order) {
     return (
-      <div className="min-h-screen bg-[#080B10] flex items-center justify-center text-white/50 font-mono text-sm">
+      <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#080B10] flex items-center justify-center text-white/50 font-mono text-sm">
         <span className="inline-block w-2 h-2 bg-[#FF4655] animate-ping mr-3" />
         MEMUAT RINGKASAN DOSSIER...
       </div>
@@ -139,7 +139,7 @@ export default function CheckoutReviewPage() {
 
   if (!event) {
     return (
-      <div className="min-h-screen bg-[#080B10] flex items-center justify-center text-[#FF4655] font-mono text-sm">
+      <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#080B10] flex items-center justify-center text-[#FF4655] font-mono text-sm">
         EVENT TIDAK DITEMUKAN.
       </div>
     );
@@ -334,7 +334,7 @@ export default function CheckoutReviewPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080B10] text-[#ECE8E1] relative overflow-hidden select-none pb-24">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#080B10] text-[#0F172A] dark:text-[#ECE8E1] relative overflow-hidden select-none pb-24 transition-colors duration-200">
       {/* Script DOKU Jokul Checkout Modal Popup */}
       <Script src={DOKU_JOKUL_SCRIPT_URL} strategy="afterInteractive" />
 

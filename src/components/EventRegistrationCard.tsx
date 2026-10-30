@@ -36,8 +36,8 @@ export default function EventRegistrationCard({ event }: EventRegistrationCardPr
   };
 
   return (
-    <div className="relative bg-[#121820] clip-chamfer-card sticky top-24 shadow-2xl overflow-hidden">
-      <TacticalOutline variant="card" className="text-white/15" />
+    <div className="relative bg-white dark:bg-[#121820] border border-slate-200 dark:border-white/10 clip-chamfer-card sticky top-24 shadow-xl overflow-hidden">
+      <TacticalOutline variant="card" className="text-slate-300 dark:text-white/15" />
       <div className="p-6 sm:p-7 flex flex-col justify-between space-y-6">
         {/* Card Header */}
         <div className="border-b border-white/10 pb-4">
@@ -45,7 +45,7 @@ export default function EventRegistrationCard({ event }: EventRegistrationCardPr
             <span className="text-[10px] font-mono text-[#FF4655] tracking-widest uppercase font-bold">
               // 01_REGISTRATION_CONTROL
             </span>
-            <span className="relative inline-flex items-center gap-1.5 px-2.5 py-1 bg-white/5 text-[10px] font-mono tracking-widest uppercase font-bold text-white clip-chamfer-btn">
+            <span className="relative inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 dark:bg-white/5 text-[10px] font-mono tracking-widest uppercase font-bold text-slate-700 dark:text-white border border-slate-200 dark:border-transparent clip-chamfer-btn">
               <TacticalOutline variant="btn" className="text-white/20" />
               {event.isRegistrationLocked ? (
                 <>
@@ -66,7 +66,7 @@ export default function EventRegistrationCard({ event }: EventRegistrationCardPr
             </span>
           </div>
 
-          <h3 className="font-display uppercase text-2xl font-bold text-white tracking-wide">
+          <h3 className="font-display uppercase text-2xl font-bold text-slate-900 dark:text-white tracking-wide">
             KATEGORI & BIAYA TANDING
           </h3>
         </div>
@@ -81,18 +81,18 @@ export default function EventRegistrationCard({ event }: EventRegistrationCardPr
               return (
                 <div
                   key={cat.id}
-                  className="group/item relative flex justify-between items-center bg-[#0B0E14] p-3 clip-chamfer-btn transition-colors"
+                  className="group/item relative flex justify-between items-center bg-slate-50 dark:bg-[#0B0E14] border border-slate-200/80 dark:border-transparent p-3 clip-chamfer-btn transition-colors"
                 >
-                  <TacticalOutline variant="btn" className="text-white/5 group-hover/item:text-white/25" />
+                  <TacticalOutline variant="btn" className="text-slate-300 dark:text-white/5 group-hover/item:text-slate-400 dark:group-hover/item:text-white/25" />
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-mono text-white/30 w-4">
+                    <span className="text-[10px] font-mono text-slate-400 dark:text-white/30 w-4">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                     <div>
-                      <span className="text-xs sm:text-sm font-semibold text-white block">
+                      <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-white block">
                         {cat.name}
                       </span>
-                      <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono text-white/40 mt-0.5">
+                      <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono text-slate-500 dark:text-white/40 mt-0.5">
                         <span>GENDER: {genderLabel}</span>
                         {cat.maxAge && <span>• MAX: {cat.maxAge} TH</span>}
                         {cat.targetFaceType && (
@@ -127,23 +127,23 @@ export default function EventRegistrationCard({ event }: EventRegistrationCardPr
                   <span className="w-2 h-2 rounded-full bg-[#FF4655] animate-ping" />
                   <span>PERTANDINGAN SEDANG BERLANGSUNG 🏹</span>
                 </div>
-                <p className="text-xs text-white/70 font-sans leading-relaxed">
+                <p className="text-xs text-amber-950/80 dark:text-white/70 font-sans leading-relaxed">
                   Hari ini adalah hari pelaksanaan {event.title}. Pantau perolehan skor langsung setiap bantalan di portal Live Score.
                 </p>
               </div>
             ) : currentPhase.phase === "completed" ? (
-              <div className="relative bg-white/5 p-4 clip-chamfer-btn">
+              <div className="relative bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-transparent p-4 clip-chamfer-btn">
                 <TacticalOutline variant="btn" className="text-white/15" />
-                <div className="flex items-center gap-2 text-white font-bold text-xs font-mono uppercase mb-1">
+                <div className="flex items-center gap-2 text-slate-800 dark:text-white font-bold text-xs font-mono uppercase mb-1">
                   <Trophy className="w-3.5 h-3.5 text-amber-400" />
                   <span>EVENT TELAH SELESAI // ARCHIVED</span>
                 </div>
-                <p className="text-xs text-white/60 font-sans leading-relaxed">
+                <p className="text-xs text-slate-600 dark:text-white/60 font-sans leading-relaxed">
                   Pertandingan telah selesai. Arsip skor akhir dan klasemen medali dapat diakses melalui portal Live Score.
                 </p>
               </div>
             ) : (
-              <div className="relative bg-amber-500/10 p-4 clip-chamfer-btn">
+              <div className="relative bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-transparent p-4 clip-chamfer-btn">
                 <TacticalOutline variant="btn" className="text-amber-500/40" />
                 <div className="flex items-center gap-2 text-amber-400 font-bold text-xs font-mono uppercase mb-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
@@ -207,9 +207,9 @@ export default function EventRegistrationCard({ event }: EventRegistrationCardPr
           </div>
         ) : (
           <div className="space-y-4 pt-2">
-            <div className="relative bg-white/5 p-4 clip-chamfer-btn">
+            <div className="relative bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-transparent p-4 clip-chamfer-btn">
               <TacticalOutline variant="btn" className="text-white/15" />
-              <p className="font-display uppercase text-sm font-bold text-white mb-1">
+              <p className="font-display uppercase text-sm font-bold text-slate-900 dark:text-white mb-1">
                 SIAP BERKOMPETISI?
               </p>
               <p className="text-xs text-white/60 font-sans leading-relaxed">
@@ -230,23 +230,23 @@ export default function EventRegistrationCard({ event }: EventRegistrationCardPr
         {/* Bank Account Information (Disembunyikan jika metode pembayaran eksklusif PAYMENT_GATEWAY) */}
         {event.bankInfo && event.paymentMethod !== "PAYMENT_GATEWAY" && (
           <div className="border-t border-white/10 pt-4">
-            <span className="text-[10px] font-mono text-white/40 tracking-wider uppercase block mb-2">
+            <span className="text-[10px] font-mono text-slate-500 dark:text-white/40 tracking-wider uppercase block mb-2">
               REKENING RESMI PENDAFTARAN
             </span>
-            <div className="relative bg-[#0B0E14] p-3 clip-chamfer-btn flex items-center justify-between">
+            <div className="relative bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-transparent p-3 clip-chamfer-btn flex items-center justify-between">
               <TacticalOutline variant="btn" className="text-white/15" />
               <div>
-                <span className="text-xs font-bold font-mono text-white block">
+                <span className="text-xs font-bold font-mono text-slate-900 dark:text-white block">
                   {event.bankInfo.bank} - {event.bankInfo.accountNumber}
                 </span>
-                <span className="text-[10px] text-white/50 block">
+                <span className="text-[10px] text-slate-500 dark:text-white/50 block">
                   a.n {event.bankInfo.accountName}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => copyBankNumber(event.bankInfo!.accountNumber)}
-                className="relative p-2 text-white/60 hover:text-white bg-white/5 hover:bg-white/10 clip-chamfer-btn transition-colors cursor-pointer"
+                className="relative p-2 text-slate-600 hover:text-slate-900 dark:text-white/60 dark:hover:text-white bg-slate-200/60 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 clip-chamfer-btn transition-colors cursor-pointer"
                 title="Salin Rekening"
               >
                 <TacticalOutline variant="btn" className="text-white/15 hover:text-white/40" />

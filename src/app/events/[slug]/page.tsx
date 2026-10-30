@@ -51,26 +51,26 @@ export default async function EventDetailPage({
   }
 
   return (
-    <div className="min-h-screen bg-[#080B10] text-[#ECE8E1] relative overflow-hidden select-none pb-24">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#080B10] text-[#0F172A] dark:text-[#ECE8E1] relative overflow-hidden select-none pb-24 transition-colors duration-200">
       {/* Background Grid & Watermark */}
       <div className="absolute inset-0 tactical-grid opacity-30 pointer-events-none" />
       <div className="absolute right-6 top-20 hidden lg:block text-right pointer-events-none">
-        <span className="text-9xl font-display font-bold text-white/[0.03] tracking-widest uppercase block">
+        <span className="text-9xl font-display font-bold text-slate-900/[0.03] dark:text-white/[0.03] tracking-widest uppercase block">
           DATABASE
         </span>
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-10 max-w-6xl relative z-10">
         {/* Tactical Breadcrumbs */}
-        <div className="flex items-center gap-2 text-xs font-mono text-white/50 mb-8 overflow-x-auto whitespace-nowrap">
+        <div className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-white/50 mb-8 overflow-x-auto whitespace-nowrap">
           <Link href="/" className="hover:text-[#FF4655] transition-colors">
             BERANDA
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-white/30" />
+          <ChevronRight className="w-3.5 h-3.5 text-slate-400 dark:text-white/30" />
           <Link href="/events" className="hover:text-[#FF4655] transition-colors">
             AGENDA KEJUARAAN
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-white/30" />
+          <ChevronRight className="w-3.5 h-3.5 text-slate-400 dark:text-white/30" />
           <span className="text-[#FF4655] font-bold uppercase truncate max-w-[240px] sm:max-w-none">
             {event.title}
           </span>
@@ -139,18 +139,18 @@ export default async function EventDetailPage({
                 <span className="w-2 h-2 bg-[#FF4655]" />
                 <span>// OFFICIAL_TOURNAMENT_INTEL</span>
               </div>
-              <h1 className="font-display uppercase text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
+              <h1 className="font-display uppercase text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
                 {event.title}
               </h1>
             </div>
 
             {/* Metadata Chips Strip with continuous chamfer outlines */}
             <div className="flex flex-wrap gap-3 text-xs font-mono">
-              <div className="flex items-center gap-2 px-3.5 py-2 tactical-chip-chamfer text-white/80">
+              <div className="flex items-center gap-2 px-3.5 py-2 tactical-chip-chamfer text-slate-700 dark:text-white/80">
                 <Calendar className="w-3.5 h-3.5 text-[#FF4655]" />
                 <span>{event.date}</span>
               </div>
-              <div className="flex items-center gap-2 px-3.5 py-2 tactical-chip-chamfer text-white/80">
+              <div className="flex items-center gap-2 px-3.5 py-2 tactical-chip-chamfer text-slate-700 dark:text-white/80">
                 <MapPin className="w-3.5 h-3.5 text-[#FF4655]" />
                 <span>{event.location}</span>
               </div>
@@ -163,9 +163,9 @@ export default async function EventDetailPage({
                   href={event.thbUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold font-mono uppercase tracking-wider text-white tactical-btn-chamfer transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold font-mono uppercase tracking-wider text-slate-800 dark:text-white tactical-btn-chamfer transition-colors cursor-pointer"
                 >
-                  <FileText className="w-3.5 h-3.5 text-white/70" />
+                  <FileText className="w-3.5 h-3.5 text-slate-600 dark:text-white/70" />
                   <span>Download THB (Juknis)</span>
                 </a>
               )}
@@ -175,7 +175,7 @@ export default async function EventDetailPage({
                   href={event.wagUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold font-mono uppercase tracking-wider text-emerald-300 tactical-btn-chamfer-green transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-300 tactical-btn-chamfer-green transition-colors cursor-pointer"
                 >
                   <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
                   <span>Grup WhatsApp Peserta</span>
@@ -202,7 +202,7 @@ export default async function EventDetailPage({
                   href={event.skPemenangUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold font-mono uppercase tracking-wider text-amber-300 tactical-btn-chamfer-amber shadow-md shadow-amber-950/30 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold font-mono uppercase tracking-wider text-amber-800 dark:text-amber-300 tactical-btn-chamfer-amber shadow-md shadow-amber-950/30 transition-colors cursor-pointer"
                 >
                   <Award className="w-3.5 h-3.5 text-amber-400" />
                   <span>SK Pemenang Resmi (PDF)</span>
@@ -214,7 +214,7 @@ export default async function EventDetailPage({
                   href={event.documentationDriveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold font-mono uppercase tracking-wider text-cyan-300 tactical-btn-chamfer-cyan shadow-md shadow-cyan-950/30 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold font-mono uppercase tracking-wider text-cyan-800 dark:text-cyan-300 tactical-btn-chamfer-cyan shadow-md shadow-cyan-950/30 transition-colors cursor-pointer"
                 >
                   <FolderArchive className="w-3.5 h-3.5 text-cyan-400" />
                   <span>Dokumentasi Lengkap (Google Drive)</span>
@@ -227,7 +227,7 @@ export default async function EventDetailPage({
               <span className="text-[10px] font-mono text-[#FF4655] uppercase tracking-widest block mb-3 font-bold">
                 // DESKRIPSI & REGULASI TURNAMEN
               </span>
-              <p className="text-sm sm:text-base text-white/80 font-sans leading-relaxed text-justify">
+              <p className="text-sm sm:text-base text-slate-700 dark:text-white/80 font-sans leading-relaxed text-justify">
                 {event.description}
               </p>
             </div>
@@ -239,7 +239,7 @@ export default async function EventDetailPage({
                   <Trophy className="w-4 h-4 text-amber-400" />
                   <span className="font-bold">APRESIASI JUARA // MEDALI & PENGHARGAAN</span>
                 </div>
-                <p className="text-sm font-sans text-white/90 leading-relaxed">
+                <p className="text-sm font-sans text-slate-800 dark:text-white/90 leading-relaxed">
                   {event.apresiasiJuara}
                 </p>
               </div>
