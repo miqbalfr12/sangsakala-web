@@ -16,17 +16,17 @@ export default function EventsPage() {
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
   return (
-    <div className="min-h-screen bg-[#080B10] text-[#ECE8E1] relative overflow-hidden select-none pb-24">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#080B10] text-[#0F172A] dark:text-[#ECE8E1] relative overflow-hidden select-none pb-24 transition-colors duration-200">
       {/* Background Grid & Watermark */}
       <div className="absolute inset-0 tactical-grid opacity-30 pointer-events-none" />
       <div className="absolute right-8 top-16 hidden lg:block text-right pointer-events-none">
-        <span className="text-9xl font-display font-bold text-white/[0.03] tracking-widest uppercase block">
+        <span className="text-9xl font-display font-bold text-slate-900/[0.03] dark:text-white/[0.03] tracking-widest uppercase block">
           SCHEDULE
         </span>
       </div>
 
       {/* Hero Header */}
-      <div className="border-b border-white/10 bg-[#0B0E14] relative z-10 pt-16 pb-12 px-4 sm:px-6 lg:px-8">
+      <div className="border-b border-slate-200 dark:border-white/10 bg-white dark:bg-[#0B0E14] relative z-10 pt-16 pb-12 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
         <div className="container mx-auto max-w-7xl">
           <div className="flex items-center gap-2 text-xs font-mono text-[#FF4655] tracking-widest uppercase mb-3">
             <span className="w-2 h-2 bg-[#FF4655]" />
@@ -35,10 +35,10 @@ export default function EventsPage() {
 
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight uppercase text-white">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight uppercase text-slate-900 dark:text-white">
                 AGENDA KEJUARAAN
               </h1>
-              <p className="mt-2 text-sm text-white/60 max-w-2xl font-sans leading-relaxed">
+              <p className="mt-2 text-sm text-slate-600 dark:text-white/60 max-w-2xl font-sans leading-relaxed">
                 Jadwal resmi kejuaraan panahan tradisional horsebow di bawah naungan FESPATI. Temukan kompetisi terdekat, daftarkan diri atau kontingen klub, dan pantau klasemen langsung.
               </p>
             </div>

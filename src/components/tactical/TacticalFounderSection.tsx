@@ -20,7 +20,7 @@ export function TacticalFounderSection() {
 
       {/* Large Watermark Typography */}
       <div className="absolute right-4 top-12 hidden xl:block text-right pointer-events-none opacity-40">
-        <span className="text-[140px] font-display font-extrabold text-white/[0.02] tracking-widest uppercase block leading-none select-none">
+        <span className="text-[140px] font-display font-extrabold text-slate-900/[0.02] dark:text-white/[0.02] tracking-widest uppercase block leading-none select-none">
           DIRECTIVE
         </span>
       </div>
@@ -42,7 +42,7 @@ export function TacticalFounderSection() {
 
                 {/* Top Corner Technical Accent with unbroken chamfer */}
                 <div className="absolute top-3 right-8 font-mono text-[10px] text-white/60 bg-black/70 backdrop-blur-md px-2 py-0.5 clip-chamfer-btn z-30">
-                  <TacticalOutline variant="btn" className="text-white/15" />
+                  <TacticalOutline variant="btn" className="text-slate-300 dark:text-white/15" />
                   DISPATCH_01
                 </div>
 
@@ -98,7 +98,7 @@ export function TacticalFounderSection() {
                 <span className="w-2 h-2 bg-[#FF4655]" />
                 <span>// 04_KEYNOTE_DISPATCH // SAMBUTAN_FOUNDER</span>
               </div>
-              <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight uppercase text-white leading-[1.05]">
+              <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight uppercase text-slate-900 dark:text-white leading-[1.05]">
                 {keynoteVisible ? (
                   <>
                     <span className="block">
@@ -133,9 +133,9 @@ export function TacticalFounderSection() {
             </div>
 
             {/* Speech Excerpt Text */}
-            <div className="space-y-4 text-sm sm:text-base text-white/70 font-sans leading-relaxed text-justify">
+            <div className="space-y-4 text-sm sm:text-base text-slate-700 dark:text-white/70 font-sans leading-relaxed text-justify">
               <p>
-                <strong className="text-white">Sangsakala.com</strong> hadir bukan sekadar untuk membangun sebuah website, melainkan sebuah ikhtiar mewujudkan ekosistem digital terpadu yang memodernisasi tata kelola kompetisi panahan tradisional di Indonesia.
+                <strong className="text-slate-900 dark:text-white">Sangsakala.com</strong> hadir bukan sekadar untuk membangun sebuah website, melainkan sebuah ikhtiar mewujudkan ekosistem digital terpadu yang memodernisasi tata kelola kompetisi panahan tradisional di Indonesia.
               </p>
               <p>
                 Melalui otomasi registrasi kontingen, verifikasi tiket QR digital, bagan aduan eliminasi instan, dan live scoring real-time berlatensi rendah, kami berkomitmen mengangkat marwah olahraga sunnah panahan tradisional (horsebow) menjadi cabang olahraga yang profesional, akuntabel, dan berdaya saing tinggi.
@@ -153,7 +153,7 @@ export function TacticalFounderSection() {
               </Link>
 
               {/* FESPATI Badge with unbroken chamfer outline */}
-              <div className="relative inline-flex items-center gap-2 text-xs font-mono text-white/60 bg-white/5 px-4 py-3 clip-chamfer-btn">
+              <div className="relative inline-flex items-center gap-2 text-xs font-mono text-slate-700 dark:text-white/60 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-transparent px-4 py-3 clip-chamfer-btn">
                 <TacticalOutline variant="btn" className="text-white/15" />
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                 <span>FESPATI STANDARDIZED // RESMI</span>

@@ -25,7 +25,7 @@ export function TacticalEventSection({
       {/* Background Grid & Watermark */}
       <div className="absolute inset-0 tactical-grid opacity-30 pointer-events-none" />
       <div className="absolute right-6 top-12 hidden lg:block text-right pointer-events-none">
-        <span className="text-8xl font-display font-bold text-white/[0.03] tracking-widest uppercase block">
+        <span className="text-8xl font-display font-bold text-slate-900/[0.03] dark:text-white/[0.03] tracking-widest uppercase block">
           TOURNAMENTS
         </span>
       </div>
@@ -53,7 +53,7 @@ export function TacticalEventSection({
               </h2>
             </div>
 
-            <p className="text-sm text-white/60 max-w-md font-sans leading-relaxed">
+            <p className="text-sm text-slate-600 dark:text-white/60 max-w-md font-sans leading-relaxed">
               Pilih kejuaraan aktif untuk registrasi peserta perorangan maupun kontingen kolektif, dan akses sistem live score.
             </p>
           </div>
@@ -186,15 +186,15 @@ export function TacticalEventSection({
         {completedEvents && completedEvents.length > 0 && (
           <div ref={archiveRef}>
             {/* Header */}
-            <div className={`flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 border-b border-white/10 pb-8 transition-all duration-700 ${
+            <div className={`flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 border-b border-slate-200 dark:border-white/10 pb-8 transition-all duration-700 ${
               archiveVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}>
               <div>
-                <div className="flex items-center gap-2 text-xs font-mono text-white/40 tracking-widest uppercase mb-2">
-                  <Archive className="w-3.5 h-3.5 text-white/40" />
+                <div className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-white/40 tracking-widest uppercase mb-2">
+                  <Archive className="w-3.5 h-3.5 text-slate-500 dark:text-white/40" />
                   <span>// 03_COMPLETED_ARCHIVES</span>
                 </div>
-                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight uppercase text-white/80">
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight uppercase text-slate-800 dark:text-white/80">
                   {archiveVisible ? (
                     <ScrambleText text="ARSIP KEJUARAAN SELESAI" scrambleInterval={10000} typeSpeed={35} />
                   ) : (
@@ -203,7 +203,7 @@ export function TacticalEventSection({
                 </h2>
               </div>
 
-              <p className="text-sm text-white/40 max-w-md font-sans leading-relaxed">
+              <p className="text-sm text-slate-600 dark:text-white/40 max-w-md font-sans leading-relaxed">
                 Rekapitulasi event panahan yang telah rampung dilaksanakan beserta portal arsip hasil skor dan perolehan medali.
               </p>
             </div>

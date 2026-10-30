@@ -90,7 +90,7 @@ export function TacticalFeaturesSection({ motionVideoUrl, youtubeVideoId }: Tact
               </>
             )}
           </h2>
-          <p className="text-sm sm:text-base text-white/60 font-sans leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-white/60 font-sans leading-relaxed">
             Menghilangkan kendala rekapitulasi manual di lapangan dengan arsitektur digital menyeluruh, dirancang khusus untuk memenuhi standar kejuaraan panahan tradisional nasional.
           </p>
         </div>
@@ -152,13 +152,13 @@ export function TacticalFeaturesSection({ motionVideoUrl, youtubeVideoId }: Tact
         >
           <TacticalOutline variant="card" className="text-white/15" zIndex="z-30" />
           {/* Tech HUD Frame Header */}
-          <div className="flex items-center justify-between px-4 sm:px-6 py-3 bg-[#0B0E14] border-b border-white/10 text-xs font-mono text-white/60 relative z-20">
+          <div className="flex items-center justify-between px-4 sm:px-6 py-3 bg-slate-100 dark:bg-[#0B0E14] border-b border-slate-200 dark:border-white/10 text-xs font-mono text-slate-600 dark:text-white/60 relative z-20">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <span>LIVE_SCORE_FEED // SANGSAKALA MOTION SHOWCASE</span>
             </div>
             <div className="flex items-center gap-3 sm:gap-4 text-[10px] tracking-widest uppercase">
-              <span className="hidden sm:inline text-white/40">LOOP: ACTIVE // 1080P</span>
+              <span className="hidden sm:inline text-slate-400 dark:text-white/40">LOOP: ACTIVE // 1080P</span>
               {ytId && (
                 <a
                   href={`https://youtu.be/${ytId}`}

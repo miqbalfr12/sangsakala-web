@@ -35,27 +35,27 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#080B10] text-[#ECE8E1] relative overflow-hidden select-none pb-24">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#080B10] text-[#0F172A] dark:text-[#ECE8E1] relative overflow-hidden select-none pb-24 transition-colors duration-200">
       {/* Background Grid & Watermark */}
       <div className="absolute inset-0 tactical-grid opacity-30 pointer-events-none" />
       <div className="absolute right-6 top-16 hidden lg:block text-right pointer-events-none">
-        <span className="text-9xl font-display font-bold text-white/[0.03] tracking-widest uppercase block">
+        <span className="text-9xl font-display font-bold text-slate-900/[0.03] dark:text-white/[0.03] tracking-widest uppercase block">
           DOSSIER
         </span>
       </div>
 
       {/* Hero Header */}
-      <div className="border-b border-white/10 bg-[#0B0E14] relative z-10 pt-16 pb-12 px-4 sm:px-6 lg:px-8">
+      <div className="border-b border-slate-200 dark:border-white/10 bg-white dark:bg-[#0B0E14] relative z-10 pt-16 pb-12 px-4 sm:px-6 lg:px-8 transition-colors duration-200">
         <div className="container mx-auto max-w-6xl">
           <div className="flex items-center gap-2 text-xs font-mono text-[#FF4655] tracking-widest uppercase mb-3">
             <span className="w-2 h-2 bg-[#FF4655]" />
             <span>// 00_DOSSIER // ORGANIZATIONAL_INTEL</span>
           </div>
 
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight uppercase text-white">
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight uppercase text-slate-900 dark:text-white">
             TENTANG SANGSAKALA
           </h1>
-          <p className="mt-2 text-sm text-white/60 max-w-2xl font-sans leading-relaxed">
+          <p className="mt-2 text-sm text-slate-600 dark:text-white/60 max-w-2xl font-sans leading-relaxed">
             Inisiatif transformasi digital ekosistem panahan tradisional horsebow Nusantara, didukung oleh integritas kelembagaan Yayasan Waluya Rahmat Insani Nusantara.
           </p>
         </div>
@@ -140,11 +140,11 @@ export default function AboutPage() {
           <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-8">
             <div className="flex items-center gap-3">
               <span className="w-1.5 h-6 bg-[#FF4655]" />
-              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-wide uppercase text-white">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-wide uppercase text-slate-900 dark:text-white">
                 4 PILAR MISI STRATEGIS
               </h2>
             </div>
-            <span className="text-xs font-mono text-white/40 hidden sm:inline-block">
+            <span className="text-xs font-mono text-slate-500 dark:text-white/40 hidden sm:inline-block">
               FRAMEWORK EKSEKUSI
             </span>
           </div>
@@ -189,11 +189,11 @@ export default function AboutPage() {
           <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-8">
             <div className="flex items-center gap-3">
               <span className="w-1.5 h-6 bg-[#FF4655]" />
-              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-wide uppercase text-white">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-wide uppercase text-slate-900 dark:text-white">
                 KONTAK & MARKAS SEKRETARIAT
               </h2>
             </div>
-            <span className="text-xs font-mono text-white/40 hidden sm:inline-block">
+            <span className="text-xs font-mono text-slate-500 dark:text-white/40 hidden sm:inline-block">
               COMMUNICATION CHANNELS
             </span>
           </div>
