@@ -217,7 +217,10 @@ export default function KalkulatorPage() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 text-[11px] font-mono tracking-widest text-white/50 uppercase">
-                <span className="w-2 h-2 rounded-full bg-[#FF4655] shadow-[0_0_8px_#FF4655]" />
+                <span className="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#F59E0B]" />
+                <span className="px-1.5 py-0.5 bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold text-[10px] clip-chamfer-btn">
+                  ALPHA
+                </span>
                 <span>INORGA FESPATI JABAR 2026 · 7 KATEGORI RESMI · SIMULATOR 1 HARI</span>
               </div>
               <h1 className="font-display text-2xl lg:text-3xl font-bold tracking-wider text-white uppercase mt-0.5">
@@ -290,6 +293,26 @@ export default function KalkulatorPage() {
       </div>
 
       <div className="container mx-auto px-4 lg:px-8 py-6">
+        {/* ALPHA STATUS & INTEGRATION NOTICE BANNER */}
+        <div className="mb-6 p-4 bg-amber-950/25 border border-amber-500/40 clip-chamfer-card flex items-start gap-3.5 shadow-[0_0_20px_rgba(245,158,11,0.07)]">
+          <div className="p-2 bg-amber-500/10 border border-amber-500/30 clip-chamfer-btn flex-shrink-0 text-amber-400 mt-0.5">
+            <ShieldAlert className="w-5 h-5" />
+          </div>
+          <div className="flex-1 text-xs font-mono">
+            <div className="flex flex-wrap items-center gap-2 mb-1.5">
+              <span className="px-2 py-0.5 text-[10px] font-bold uppercase bg-amber-400 text-black clip-chamfer-btn">
+                STATUS: TAHAP ALPHA
+              </span>
+              <span className="text-amber-300 font-bold uppercase tracking-wider">
+                Eksperimental · Belum Terintegrasi Langsung ke Sistem Inti Sangsakala
+              </span>
+            </div>
+            <p className="text-white/75 leading-relaxed text-[11px] sm:text-xs">
+              Kalkulator dan simulator ini adalah purwarupa pra-turnamen independen (berdasarkan ketentuan resmi THB FORPROV FESPATI 2026) untuk membantu panitia mengestimasi waktu rambahan, puncak kapasitas bantalan, jadwal kronologis, dan kebutuhan logistik. <strong>Fitur ini masih dalam tahap Alpha dan belum terhubung secara otomatis ke database pendaftaran atlet, live scoring, maupun Controller Sangsakala.</strong> Hasil simulasi dapat diekspor mandiri (Salin WA / Cetak PDF / JSON) sebagai bahan perencanaan teknis panitia pelaksana.
+            </p>
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* ========================================================================= */}
           {/* LEFT PANEL: CONFIGURATION CONTROLS */}
