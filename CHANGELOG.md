@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.33.1] - 2026-10-30
+### Changed
+- docs(kalkulator): add alpha status and non-integrated notice banner
+
 ## [2.33.0] - 2026-10-30
 ### Changed
 - feat(calculator): fespati archery time and logistics simulator page
