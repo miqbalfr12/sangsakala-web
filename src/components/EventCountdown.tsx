@@ -171,11 +171,11 @@ export default function EventCountdown({
   if (isEventPast) {
     return (
       <div
-        className={`relative bg-[#121820] p-4 sm:p-5 clip-chamfer-card flex items-center justify-between gap-4 flex-wrap mb-10 ${className}`}
+        className={`relative bg-white dark:bg-[#121820] border border-slate-200 dark:border-transparent p-4 sm:p-5 clip-chamfer-card shadow-sm flex items-center justify-between gap-4 flex-wrap mb-10 ${className}`}
       >
-        <TacticalOutline variant="card" className="text-white/15" />
+        <TacticalOutline variant="card" className="text-slate-300 dark:text-white/15" />
         <div className="flex items-center gap-3">
-          <div className="relative w-10 h-10 bg-amber-500/10 flex items-center justify-center text-amber-400 clip-chamfer-btn shrink-0">
+          <div className="relative w-10 h-10 bg-amber-500/10 flex items-center justify-center text-amber-500 dark:text-amber-400 clip-chamfer-btn shrink-0">
             <TacticalOutline variant="btn" className="text-amber-500/30" />
             <Trophy className="w-5 h-5" />
           </div>
@@ -183,14 +183,14 @@ export default function EventCountdown({
             <h3 className="font-display uppercase text-sm sm:text-base text-slate-900 dark:text-white font-bold tracking-wide">
               Event Telah Selesai Diselenggarakan
             </h3>
-            <p className="text-xs font-mono text-white/50">
+            <p className="text-xs font-mono text-slate-500 dark:text-white/50">
               Pelaksanaan pada {formattedEventDate}
             </p>
           </div>
         </div>
-        <div className="relative inline-flex items-center gap-1.5 text-xs font-mono font-bold text-white bg-white/10 px-3.5 py-1.5 clip-chamfer-btn">
-          <TacticalOutline variant="btn" className="text-white/20" />
-          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> SELESAI // ARCHIVED
+        <div className="relative inline-flex items-center gap-1.5 text-xs font-mono font-bold text-slate-800 dark:text-white bg-slate-100 dark:bg-white/10 border border-slate-300 dark:border-transparent px-3.5 py-1.5 clip-chamfer-btn">
+          <TacticalOutline variant="btn" className="text-slate-300 dark:text-white/20" />
+          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" /> SELESAI // ARCHIVED
         </div>
       </div>
     );

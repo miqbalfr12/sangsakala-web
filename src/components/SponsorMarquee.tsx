@@ -30,8 +30,8 @@ export default function SponsorMarquee() {
  return (
   <div className="w-full py-8 mb-6">
    <div className="text-center mb-6">
-    <h3 className="text-sm font-bold text-gray-400 uppercase tracking-widest">
-     Supported By
+    <h3 className="text-sm font-bold text-slate-500 dark:text-gray-400 uppercase tracking-widest font-mono text-xs">
+     // SUPPORTED BY
     </h3>
    </div>
 

@@ -86,7 +86,7 @@ export default async function EventDetailPage({
 
         {/* Sponsor Marquee Strip if event is IHC */}
         {event.slug === "indonesia-horsebow-competition-2026" && (
-          <div className="mb-10 bg-[#0B0E14] border-y border-white/10 py-3">
+          <div className="mb-10 bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-white/10 clip-chamfer-card py-3 shadow-sm">
             <SponsorMarquee />
           </div>
         )}

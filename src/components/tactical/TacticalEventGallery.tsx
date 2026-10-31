@@ -143,36 +143,36 @@ export function TacticalEventGallery({
 
   return (
     <>
-      <section className="relative w-full bg-[#0B0E14] p-4 sm:p-6 lg:p-8 clip-chamfer-card select-none overflow-hidden shadow-2xl">
-        <TacticalOutline variant="card" className="text-white/15" />
+      <section className="relative w-full bg-white dark:bg-[#0B0E14] border border-slate-200 dark:border-transparent p-4 sm:p-6 lg:p-8 clip-chamfer-card select-none overflow-hidden shadow-md dark:shadow-2xl transition-colors">
+        <TacticalOutline variant="card" className="text-slate-300 dark:text-white/15" />
 
         {/* Background Ambience */}
         <div className="absolute inset-0 tactical-grid opacity-25 pointer-events-none" />
         <div className="absolute right-6 top-8 hidden lg:block text-right pointer-events-none">
-          <span className="text-8xl font-display font-bold text-white/[0.02] tracking-widest uppercase block">
+          <span className="text-8xl font-display font-bold text-slate-900/[0.03] dark:text-white/[0.02] tracking-widest uppercase block">
             GALLERY
           </span>
         </div>
 
         <div className="w-full relative z-10 space-y-8">
           {/* ================= HEADER HUD ================= */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-200 dark:border-white/10 pb-6">
             <div>
               <div className="flex items-center gap-2 text-xs font-mono text-[#FF4655] tracking-widest uppercase mb-2">
                 <span className="w-2 h-2 bg-[#FF4655]" />
                 <span>// 03_TACTICAL_GALLERY // FIELD_ARCHIVE</span>
               </div>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight uppercase text-white">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight uppercase text-slate-900 dark:text-white">
                 DOKUMENTASI RESMI PERTANDINGAN
               </h2>
-              <p className="mt-2 text-xs sm:text-sm text-white/60 max-w-2xl font-sans leading-relaxed">
+              <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-white/60 max-w-2xl font-sans leading-relaxed">
                 Arsip visual resmi {eventTitle}. Momen penganugerahan juara, penyerahan medali prestasi, dan potret sportivitas kejuaraan.
               </p>
             </div>
 
             {/* Quick HUD Metrics & Autoplay Toggle */}
             <div className="flex flex-wrap items-center gap-3">
-              <div className="relative flex items-center gap-2 px-3 py-1.5 bg-black/60 text-[11px] font-mono text-white/70 clip-chamfer-btn">
+              <div className="relative flex items-center gap-2 px-3 py-1.5 bg-slate-100 dark:bg-black/60 text-[11px] font-mono text-slate-700 dark:text-white/70 border border-slate-200 dark:border-transparent clip-chamfer-btn">
                 <TacticalOutline variant="btn" className="text-white/15" />
                 <Camera className="w-3.5 h-3.5 text-[#FF4655] relative z-10" />
                 <span className="relative z-10">{totalPhotos} FOTO TEREKAM</span>
@@ -196,7 +196,7 @@ export function TacticalEventGallery({
               <button
                 type="button"
                 onClick={() => setIsAutoPlaying((prev) => !prev)}
-                className="group relative inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/5 hover:bg-white/10 text-[11px] font-mono font-bold uppercase tracking-wider text-white clip-chamfer-btn transition-colors cursor-pointer"
+                className="group relative inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-[11px] font-mono font-bold uppercase tracking-wider text-slate-800 dark:text-white border border-slate-200 dark:border-transparent clip-chamfer-btn transition-colors cursor-pointer"
               >
                 <TacticalOutline variant="btn" className="text-white/15 group-hover:text-white/30" />
                 {isAutoPlaying ? (
@@ -343,7 +343,7 @@ export function TacticalEventGallery({
         {/* ================= BERGULIR FILMSTRIP REEL ================= */}
         <div className="relative pt-2">
           {/* Reel Header & Navigation Arrows */}
-          <div className="flex items-center justify-between mb-3 text-xs font-mono text-white/50">
+          <div className="flex items-center justify-between mb-3 text-xs font-mono text-slate-500 dark:text-white/50">
             <div className="flex items-center gap-2">
               <Layers className="w-3.5 h-3.5 text-[#FF4655]" />
               <span className="uppercase tracking-wider">
@@ -355,7 +355,7 @@ export function TacticalEventGallery({
               <button
                 type="button"
                 onClick={() => scrollReel("left")}
-                className="p-1.5 bg-white/5 hover:bg-white/10 text-white/70 hover:text-white clip-chamfer-btn transition-colors cursor-pointer"
+                className="p-1.5 bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-transparent clip-chamfer-btn transition-colors cursor-pointer"
                 title="Gulir Kiri"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -363,7 +363,7 @@ export function TacticalEventGallery({
               <button
                 type="button"
                 onClick={() => scrollReel("right")}
-                className="p-1.5 bg-white/5 hover:bg-white/10 text-white/70 hover:text-white clip-chamfer-btn transition-colors cursor-pointer"
+                className="p-1.5 bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-transparent clip-chamfer-btn transition-colors cursor-pointer"
                 title="Gulir Kanan"
               >
                 <ChevronRight className="w-4 h-4" />
