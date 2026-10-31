@@ -27,69 +27,72 @@ export function TacticalFounderSection() {
 
       <div className="container mx-auto max-w-7xl relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* ================= LEFT COLUMN: COMPACT TACTICAL DOSSIER CARD ================= */}
-          <div ref={cardRef} className={`lg:col-span-5 flex flex-col items-center transition-all duration-700 ${
-            cardVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"
-          }`}>
-            <div className="relative w-full max-w-[350px] sm:max-w-[375px]">
-              {/* Tactical Chamfer Card Backdrop */}
-              <div className="relative bg-white dark:bg-[#121820] border border-slate-200/80 dark:border-transparent clip-chamfer-card overflow-hidden shadow-md dark:shadow-2xl">
-                <TacticalOutline variant="card" className="text-slate-300 dark:text-white/20" zIndex="z-30" />
+          {/* ================= LEFT COLUMN: COMPACT TACTICAL DOSSIER CARD (TEMPORARILY HIDDEN) ================= */}
+          {/* Foto Founder di-hide sementara sesuai arahan hingga foto baru siap */}
+          {false && (
+            <div ref={cardRef} className={`lg:col-span-5 flex flex-col items-center transition-all duration-700 ${
+              cardVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"
+            }`}>
+              <div className="relative w-full max-w-[350px] sm:max-w-[375px]">
+                {/* Tactical Chamfer Card Backdrop */}
+                <div className="relative bg-white dark:bg-[#121820] border border-slate-200/80 dark:border-transparent clip-chamfer-card overflow-hidden shadow-md dark:shadow-2xl">
+                  <TacticalOutline variant="card" className="text-slate-300 dark:text-white/20" zIndex="z-30" />
 
-                {/* Subtle Radial Glow Behind Portrait */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-100 via-transparent to-transparent dark:from-[#080B10] z-10 pointer-events-none" />
-                <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 bg-[#FF4655]/15 rounded-full blur-[70px] pointer-events-none" />
+                  {/* Subtle Radial Glow Behind Portrait */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-100 via-transparent to-transparent dark:from-[#080B10] z-10 pointer-events-none" />
+                  <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 bg-[#FF4655]/15 rounded-full blur-[70px] pointer-events-none" />
 
-                {/* Top Corner Technical Accent with unbroken chamfer */}
-                <div className="absolute top-3 right-8 font-mono text-[10px] text-slate-600 dark:text-white/60 bg-slate-100 dark:bg-black/70 backdrop-blur-md px-2 py-0.5 clip-chamfer-btn z-30 border border-slate-200/80 dark:border-transparent">
-                  <TacticalOutline variant="btn" className="text-slate-300 dark:text-white/15" />
-                  DISPATCH_01
-                </div>
+                  {/* Top Corner Technical Accent with unbroken chamfer */}
+                  <div className="absolute top-3 right-8 font-mono text-[10px] text-slate-600 dark:text-white/60 bg-slate-100 dark:bg-black/70 backdrop-blur-md px-2 py-0.5 clip-chamfer-btn z-30 border border-slate-200/80 dark:border-transparent">
+                    <TacticalOutline variant="btn" className="text-slate-300 dark:text-white/15" />
+                    DISPATCH_01
+                  </div>
 
-                {/* Top-Left Status Marker with unbroken chamfer */}
-                <div className="absolute top-3 left-3 z-30">
-                  <span className="relative inline-flex items-center gap-1.5 px-2 py-0.5 bg-black/85 backdrop-blur-md text-[9px] font-mono tracking-widest uppercase font-bold text-white clip-chamfer-btn">
-                    <TacticalOutline variant="btn" className="text-white/20" />
-                    <span className="w-1.5 h-1.5 bg-[#FF4655] animate-ping" />
-                    <span>FOUNDER INITIATIVE</span>
-                  </span>
-                </div>
-
-                {/* Portrait Cutout Image: Centered with comfortable headroom */}
-                <div className="relative pt-14 px-4 flex justify-center items-end h-[440px] sm:h-[470px] overflow-hidden">
-                  <Image
-                    src="/images/founder.png"
-                    alt="Alif Firmansyah - Founder Sangsakala.com"
-                    width={814}
-                    height={1054}
-                    className="relative z-20 max-h-[390px] sm:max-h-[420px] w-auto object-contain object-bottom filter contrast-105 drop-shadow-[0_20px_40px_rgba(0,0,0,0.85)]"
-                    priority
-                  />
-                </div>
-
-                {/* Bottom HUD Identity Strip */}
-                <div className="relative z-30 p-4 sm:p-5 bg-white/95 dark:bg-[#080B10]/95 backdrop-blur-md border-t border-slate-200 dark:border-white/10 flex flex-col space-y-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-display uppercase text-lg sm:text-xl font-bold tracking-wide text-slate-900 dark:text-white">
-                      ALIF FIRMANSYAH
-                    </span>
-                    <span className="text-[9px] font-mono text-[#FF4655] bg-[#FF4655]/10 border border-[#FF4655]/30 px-1.5 py-0.5 font-bold shrink-0">
-                      LEAD ARCHITECT
+                  {/* Top-Left Status Marker with unbroken chamfer */}
+                  <div className="absolute top-3 left-3 z-30">
+                    <span className="relative inline-flex items-center gap-1.5 px-2 py-0.5 bg-black/85 backdrop-blur-md text-[9px] font-mono tracking-widest uppercase font-bold text-white clip-chamfer-btn">
+                      <TacticalOutline variant="btn" className="text-white/20" />
+                      <span className="w-1.5 h-1.5 bg-[#FF4655] animate-ping" />
+                      <span>FOUNDER INITIATIVE</span>
                     </span>
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-white/70 font-sans">
-                    Founder & Initiator Sangsakala.com
-                  </p>
-                  <p className="text-[10px] font-mono text-slate-500 dark:text-white/40 tracking-tight">
-                    Ketua Pembina Yayasan Waluya Rahmat Insani Nusantara
-                  </p>
+
+                  {/* Portrait Cutout Image: Centered with comfortable headroom */}
+                  <div className="relative pt-14 px-4 flex justify-center items-end h-[440px] sm:h-[470px] overflow-hidden">
+                    <Image
+                      src="/images/founder.png"
+                      alt="Alif Firmansyah - Founder Sangsakala.com"
+                      width={814}
+                      height={1054}
+                      className="relative z-20 max-h-[390px] sm:max-h-[420px] w-auto object-contain object-bottom filter contrast-105 drop-shadow-[0_20px_40px_rgba(0,0,0,0.85)]"
+                      priority
+                    />
+                  </div>
+
+                  {/* Bottom HUD Identity Strip */}
+                  <div className="relative z-30 p-4 sm:p-5 bg-white/95 dark:bg-[#080B10]/95 backdrop-blur-md border-t border-slate-200 dark:border-white/10 flex flex-col space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-display uppercase text-lg sm:text-xl font-bold tracking-wide text-slate-900 dark:text-white">
+                        ALIF FIRMANSYAH
+                      </span>
+                      <span className="text-[9px] font-mono text-[#FF4655] bg-[#FF4655]/10 border border-[#FF4655]/30 px-1.5 py-0.5 font-bold shrink-0">
+                        LEAD ARCHITECT
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-600 dark:text-white/70 font-sans">
+                      Founder & Initiator Sangsakala.com
+                    </p>
+                    <p className="text-[10px] font-mono text-slate-500 dark:text-white/40 tracking-tight">
+                      Ketua Pembina Yayasan Waluya Rahmat Insani Nusantara
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          )}
 
           {/* ================= RIGHT COLUMN: KEYNOTE SPEECH INTEL ================= */}
-          <div ref={keynoteRef} className={`lg:col-span-7 space-y-8 transition-all duration-700 delay-200 ${
+          <div ref={keynoteRef} className={`lg:col-span-12 max-w-4xl mx-auto space-y-8 transition-all duration-700 delay-200 ${
             keynoteVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"
           }`}>
             {/* Header Directive Label */}

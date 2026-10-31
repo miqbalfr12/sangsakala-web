@@ -41,43 +41,46 @@ export default function SambutanPage() {
 
       {/* Main Container */}
       <div className="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-12 relative z-10 space-y-12">
-        {/* ================= 1. BANNER / PHOTO IN TACTICAL FRAME ================= */}
-        <div className="relative bg-white dark:bg-[#121820] border border-slate-200/80 dark:border-transparent p-2 sm:p-3 clip-chamfer-card shadow-md dark:shadow-2xl">
-          <TacticalOutline variant="card" className="text-slate-300 dark:text-white/20" />
-          {/* Top Corner Technical Accent */}
-          <div className="absolute top-3 right-8 font-mono text-[10px] text-slate-600 dark:text-white/50 bg-slate-100 dark:bg-black/70 backdrop-blur-md px-2 py-0.5 clip-chamfer-btn z-20 border border-slate-200/80 dark:border-transparent">
-            <TacticalOutline variant="btn" className="text-slate-300 dark:text-white/15" />
-            01
-          </div>
+        {/* ================= 1. BANNER / PHOTO IN TACTICAL FRAME (TEMPORARILY HIDDEN) ================= */}
+        {/* Foto Banner Sambutan di-hide sementara sesuai arahan hingga foto baru siap */}
+        {false && (
+          <div className="relative bg-white dark:bg-[#121820] border border-slate-200/80 dark:border-transparent p-2 sm:p-3 clip-chamfer-card shadow-md dark:shadow-2xl">
+            <TacticalOutline variant="card" className="text-slate-300 dark:text-white/20" />
+            {/* Top Corner Technical Accent */}
+            <div className="absolute top-3 right-8 font-mono text-[10px] text-slate-600 dark:text-white/50 bg-slate-100 dark:bg-black/70 backdrop-blur-md px-2 py-0.5 clip-chamfer-btn z-20 border border-slate-200/80 dark:border-transparent">
+              <TacticalOutline variant="btn" className="text-slate-300 dark:text-white/15" />
+              01
+            </div>
 
-          <div className="relative overflow-hidden clip-chamfer aspect-[3/4] md:aspect-[21/9] bg-black">
-            <Image
-              src="/images/sambutan.jpeg"
-              alt="Sambutan Founder Sangsakala (Mobile)"
-              fill
-              className="object-cover md:hidden"
-              priority
-            />
-            <Image
-              src="/images/hero-section-sambutan.jpeg"
-              alt="Sambutan Founder Sangsakala (Desktop)"
-              fill
-              className="object-cover hidden md:block"
-              priority
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
+            <div className="relative overflow-hidden clip-chamfer aspect-[3/4] md:aspect-[21/9] bg-black">
+              <Image
+                src="/images/sambutan.jpeg"
+                alt="Sambutan Founder Sangsakala (Mobile)"
+                fill
+                className="object-cover md:hidden"
+                priority
+              />
+              <Image
+                src="/images/hero-section-sambutan.jpeg"
+                alt="Sambutan Founder Sangsakala (Desktop)"
+                fill
+                className="object-cover hidden md:block"
+                priority
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
 
-            {/* Photo HUD Overlay */}
-            <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[10px] font-mono text-white/70">
-              <span className="bg-black/60 backdrop-blur-md px-2 py-0.5 border border-white/10">
-                DISPATCH_ID // FOUNDER_ALIF_FIRMANSYAH
-              </span>
-              <span className="hidden sm:inline-block bg-black/60 backdrop-blur-md px-2 py-0.5 border border-white/10 text-[#FF4655]">
-                SANGSAKALA_INITIATIVE
-              </span>
+              {/* Photo HUD Overlay */}
+              <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[10px] font-mono text-white/70">
+                <span className="bg-black/60 backdrop-blur-md px-2 py-0.5 border border-white/10">
+                  DISPATCH_ID // FOUNDER_ALIF_FIRMANSYAH
+                </span>
+                <span className="hidden sm:inline-block bg-black/60 backdrop-blur-md px-2 py-0.5 border border-white/10 text-[#FF4655]">
+                  SANGSAKALA_INITIATIVE
+                </span>
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
         {/* ================= 2. SPEECH ARTICLE ================= */}
         <article className="relative bg-white dark:bg-[#121820]/80 border border-slate-200/80 dark:border-transparent backdrop-blur-md p-6 sm:p-12 clip-chamfer-card space-y-8 font-sans leading-relaxed text-slate-700 dark:text-white/80 shadow-md dark:shadow-xl">
