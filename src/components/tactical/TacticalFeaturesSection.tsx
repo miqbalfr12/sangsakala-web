@@ -107,34 +107,34 @@ export function TacticalFeaturesSection({ motionVideoUrl, youtubeVideoId }: Tact
             return (
               <div
                 key={feat.code}
-                className="group relative bg-[#121820] clip-chamfer-card p-8 flex flex-col justify-between cursor-default transition-all duration-300 shadow-xl"
+                className="group relative bg-white dark:bg-[#121820] border border-slate-200/80 dark:border-transparent clip-chamfer-card p-8 flex flex-col justify-between cursor-default transition-all duration-300 shadow-md hover:shadow-xl dark:shadow-xl"
               >
-                <TacticalOutline variant="card" className="text-white/15 group-hover:text-[#FF4655]" />
+                <TacticalOutline variant="card" className="text-slate-300 dark:text-white/15 group-hover:text-[#FF4655]" />
                 <div>
                   {/* Top Bar inside Card */}
-                  <div className="flex items-center justify-between mb-8 border-b border-white/10 pb-4">
+                  <div className="flex items-center justify-between mb-8 border-b border-slate-200 dark:border-white/10 pb-4">
                     <span className="font-mono text-xs text-[#FF4655] tracking-widest font-bold">
                       {feat.code}
                     </span>
-                    <span className="font-mono text-[10px] text-white/40 tracking-wider">
+                    <span className="font-mono text-[10px] text-slate-500 dark:text-white/40 tracking-wider">
                       {feat.tag}
                     </span>
                   </div>
 
-                  <div className="w-12 h-12 bg-white/5 group-hover:bg-[#FF4655]/20 text-[#FF4655] rounded-lg flex items-center justify-center mb-6 transition-colors">
+                  <div className="w-12 h-12 bg-slate-100 dark:bg-white/5 group-hover:bg-[#FF4655]/10 dark:group-hover:bg-[#FF4655]/20 text-[#FF4655] rounded-lg flex items-center justify-center mb-6 transition-colors">
                     <Icon className="w-6 h-6" />
                   </div>
 
-                  <h3 className="font-display uppercase text-2xl font-bold text-white mb-3 tracking-wide group-hover:text-[#FF4655] transition-colors">
+                  <h3 className="font-display uppercase text-2xl font-bold text-slate-900 dark:text-white mb-3 tracking-wide group-hover:text-[#FF4655] transition-colors">
                     {feat.title}
                   </h3>
 
-                  <p className="text-xs text-white/60 font-sans leading-relaxed mb-6">
+                  <p className="text-xs text-slate-600 dark:text-white/60 font-sans leading-relaxed mb-6">
                     {feat.desc}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-white/5 flex items-center gap-2 text-[11px] font-mono text-white/40 group-hover:text-white transition-colors">
+                <div className="pt-4 border-t border-slate-200/80 dark:border-white/5 flex items-center gap-2 text-[11px] font-mono text-slate-500 dark:text-white/40 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
                   <span className="w-1.5 h-1.5 bg-[#FF4655]" />
                   <span>PANAHAN TRADISIONAL // FESPATI</span>
                 </div>
@@ -146,11 +146,11 @@ export function TacticalFeaturesSection({ motionVideoUrl, youtubeVideoId }: Tact
         {/* MOTION VIDEO / REALTIME SHOWCASE CONTAINER */}
         <div
           ref={videoRef}
-          className={`relative w-full bg-[#121820] clip-chamfer-card overflow-hidden shadow-2xl transition-all duration-700 delay-300 ${
+          className={`relative w-full bg-white dark:bg-[#121820] border border-slate-200 dark:border-transparent clip-chamfer-card overflow-hidden shadow-2xl transition-all duration-700 delay-300 ${
             videoVisible ? "opacity-100 scale-100" : "opacity-0 scale-[0.98]"
           }`}
         >
-          <TacticalOutline variant="card" className="text-white/15" zIndex="z-30" />
+          <TacticalOutline variant="card" className="text-slate-300 dark:text-white/15" zIndex="z-30" />
           {/* Tech HUD Frame Header */}
           <div className="flex items-center justify-between px-4 sm:px-6 py-3 bg-slate-100 dark:bg-[#0B0E14] border-b border-slate-200 dark:border-white/10 text-xs font-mono text-slate-600 dark:text-white/60 relative z-20">
             <div className="flex items-center gap-2">

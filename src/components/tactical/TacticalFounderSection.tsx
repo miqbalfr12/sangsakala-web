@@ -33,15 +33,15 @@ export function TacticalFounderSection() {
           }`}>
             <div className="relative w-full max-w-[350px] sm:max-w-[375px]">
               {/* Tactical Chamfer Card Backdrop */}
-              <div className="relative bg-[#121820] clip-chamfer-card overflow-hidden shadow-2xl">
-                <TacticalOutline variant="card" className="text-white/20" zIndex="z-30" />
+              <div className="relative bg-white dark:bg-[#121820] border border-slate-200/80 dark:border-transparent clip-chamfer-card overflow-hidden shadow-md dark:shadow-2xl">
+                <TacticalOutline variant="card" className="text-slate-300 dark:text-white/20" zIndex="z-30" />
 
                 {/* Subtle Radial Glow Behind Portrait */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#080B10] via-transparent to-transparent z-10 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-100 via-transparent to-transparent dark:from-[#080B10] z-10 pointer-events-none" />
                 <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 bg-[#FF4655]/15 rounded-full blur-[70px] pointer-events-none" />
 
                 {/* Top Corner Technical Accent with unbroken chamfer */}
-                <div className="absolute top-3 right-8 font-mono text-[10px] text-white/60 bg-black/70 backdrop-blur-md px-2 py-0.5 clip-chamfer-btn z-30">
+                <div className="absolute top-3 right-8 font-mono text-[10px] text-slate-600 dark:text-white/60 bg-slate-100 dark:bg-black/70 backdrop-blur-md px-2 py-0.5 clip-chamfer-btn z-30 border border-slate-200/80 dark:border-transparent">
                   <TacticalOutline variant="btn" className="text-slate-300 dark:text-white/15" />
                   DISPATCH_01
                 </div>
@@ -68,19 +68,19 @@ export function TacticalFounderSection() {
                 </div>
 
                 {/* Bottom HUD Identity Strip */}
-                <div className="relative z-30 p-4 sm:p-5 bg-[#080B10]/95 backdrop-blur-md border-t border-white/10 flex flex-col space-y-1">
+                <div className="relative z-30 p-4 sm:p-5 bg-white/95 dark:bg-[#080B10]/95 backdrop-blur-md border-t border-slate-200 dark:border-white/10 flex flex-col space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-display uppercase text-lg sm:text-xl font-bold tracking-wide text-white">
+                    <span className="font-display uppercase text-lg sm:text-xl font-bold tracking-wide text-slate-900 dark:text-white">
                       ALIF FIRMANSYAH
                     </span>
                     <span className="text-[9px] font-mono text-[#FF4655] bg-[#FF4655]/10 border border-[#FF4655]/30 px-1.5 py-0.5 font-bold shrink-0">
                       LEAD ARCHITECT
                     </span>
                   </div>
-                  <p className="text-xs text-white/70 font-sans">
+                  <p className="text-xs text-slate-600 dark:text-white/70 font-sans">
                     Founder & Initiator Sangsakala.com
                   </p>
-                  <p className="text-[10px] font-mono text-white/40 tracking-tight">
+                  <p className="text-[10px] font-mono text-slate-500 dark:text-white/40 tracking-tight">
                     Ketua Pembina Yayasan Waluya Rahmat Insani Nusantara
                   </p>
                 </div>
@@ -120,10 +120,10 @@ export function TacticalFounderSection() {
             </div>
 
             {/* Iconic Quote Callout with Unbroken Chamfer Outline */}
-            <div className="relative bg-[#080B10] p-6 sm:p-7 clip-chamfer shadow-[0_0_30px_rgba(255,70,85,0.08)]">
-              <TacticalOutline variant="chamfer" className="text-[#FF4655]/50" />
+            <div className="relative bg-slate-50 dark:bg-[#080B10] border border-slate-200/80 dark:border-transparent p-6 sm:p-7 clip-chamfer shadow-sm dark:shadow-[0_0_30px_rgba(255,70,85,0.08)]">
+              <TacticalOutline variant="chamfer" className="text-slate-300 dark:text-[#FF4655]/50" />
               <Quote className="w-7 h-7 text-[#FF4655]/40 mb-3" />
-              <blockquote className="font-display text-xl sm:text-2xl text-white font-bold uppercase tracking-wider leading-snug">
+              <blockquote className="font-display text-xl sm:text-2xl text-slate-900 dark:text-white font-bold uppercase tracking-wider leading-snug">
                 "KAMI TIDAK HADIR UNTUK MENGIKUTI PERKEMBANGAN ZAMAN. KAMI HADIR UNTUK MEMIMPIN PERUBAHAN."
               </blockquote>
               <div className="mt-3 flex items-center gap-2 text-xs font-mono text-[#FF4655]">

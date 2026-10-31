@@ -237,7 +237,7 @@ export default function KalkulatorPage() {
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative hidden sm:flex items-center gap-1.5 p-1 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-transparent clip-chamfer-btn">
                 <TacticalOutline variant="btn" className="text-slate-300 dark:text-white/15" />
-                <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 dark:text-white/40 uppercase px-2 relative z-10">Preset:</span>
+                <span className="text-[10px] font-mono text-slate-500 dark:text-white/40 uppercase px-2 relative z-10">Preset:</span>
                 <button
                   type="button"
                   onClick={() => applyPreset("default")}
@@ -264,10 +264,10 @@ export default function KalkulatorPage() {
               <button
                 type="button"
                 onClick={handleCopyWhatsApp}
-                className="relative group inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/40 hover:bg-emerald-900/60 clip-chamfer-btn transition-colors cursor-pointer"
+                className="relative group inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 hover:text-emerald-800 bg-emerald-100/80 hover:bg-emerald-200/90 border border-emerald-300/80 dark:border-transparent dark:text-emerald-400 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/60 clip-chamfer-btn transition-colors cursor-pointer"
                 title="Salin Rundown Format WhatsApp"
               >
-                <TacticalOutline variant="btn" className="text-emerald-500/40 group-hover:text-emerald-400" />
+                <TacticalOutline variant="btn" className="text-emerald-600/40 dark:text-emerald-500/40 group-hover:text-emerald-600 dark:group-hover:text-emerald-400" />
                 <Copy className="w-3.5 h-3.5 relative z-10" />
                 <span className="hidden md:inline relative z-10">Salin WA</span>
               </button>
@@ -278,7 +278,7 @@ export default function KalkulatorPage() {
                 className="relative group inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-700 hover:text-slate-900 dark:text-white bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-200 dark:border-transparent clip-chamfer-btn transition-colors cursor-pointer"
                 title="Cetak atau Simpan PDF"
               >
-                <TacticalOutline variant="btn" className="text-white/15 group-hover:text-slate-400 dark:text-white/40" />
+                <TacticalOutline variant="btn" className="text-slate-300 dark:text-white/15 group-hover:text-slate-400 dark:group-hover:text-white/40" />
                 <Printer className="w-3.5 h-3.5 relative z-10" />
                 <span className="hidden md:inline relative z-10">Cetak PDF</span>
               </button>
@@ -286,10 +286,10 @@ export default function KalkulatorPage() {
               <button
                 type="button"
                 onClick={handleDownloadJSON}
-                className="relative group inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-400 bg-sky-950/40 hover:bg-sky-900/60 clip-chamfer-btn transition-colors cursor-pointer"
+                className="relative group inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-700 hover:text-sky-800 bg-sky-100/80 hover:bg-sky-200/90 border border-sky-300/80 dark:border-transparent dark:text-sky-400 dark:bg-sky-950/40 dark:hover:bg-sky-900/60 clip-chamfer-btn transition-colors cursor-pointer"
                 title="Unduh Konfigurasi Simulator JSON"
               >
-                <TacticalOutline variant="btn" className="text-sky-500/40 group-hover:text-sky-400" />
+                <TacticalOutline variant="btn" className="text-sky-600/40 dark:text-sky-500/40 group-hover:text-sky-600 dark:group-hover:text-sky-400" />
                 <Download className="w-3.5 h-3.5 relative z-10" />
                 <span className="hidden md:inline relative z-10">JSON</span>
               </button>
@@ -350,13 +350,13 @@ export default function KalkulatorPage() {
                     onClick={() => updateState((p) => ({ ...p, scen: "C" }))}
                     className={`relative p-3 text-left clip-chamfer-btn transition-all cursor-pointer ${
                       state.scen === "C"
-                        ? "bg-[#FF4655]/15 text-white shadow-[0_0_15px_rgba(255,70,85,0.2)]"
+                        ? "bg-red-50 dark:bg-[#FF4655]/15 text-slate-900 dark:text-white border border-[#FF4655]/60 shadow-[0_0_15px_rgba(255,70,85,0.15)]"
                         : "bg-slate-100 dark:bg-white/5 text-slate-600 hover:text-slate-900 dark:text-white/60 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10"
                     }`}
                   >
                     <TacticalOutline
                       variant="btn"
-                      className={state.scen === "C" ? "text-[#FF4655]" : "text-white/15"}
+                      className={state.scen === "C" ? "text-[#FF4655]" : "text-slate-300 dark:text-white/15"}
                     />
                     <div className="relative z-10">
                       <div className="text-xs font-bold font-mono uppercase">Skenario C</div>
@@ -371,13 +371,13 @@ export default function KalkulatorPage() {
                     onClick={() => updateState((p) => ({ ...p, scen: "B" }))}
                     className={`relative p-3 text-left clip-chamfer-btn transition-all cursor-pointer ${
                       state.scen === "B"
-                        ? "bg-[#FF4655]/15 text-white shadow-[0_0_15px_rgba(255,70,85,0.2)]"
+                        ? "bg-red-50 dark:bg-[#FF4655]/15 text-slate-900 dark:text-white border border-[#FF4655]/60 shadow-[0_0_15px_rgba(255,70,85,0.15)]"
                         : "bg-slate-100 dark:bg-white/5 text-slate-600 hover:text-slate-900 dark:text-white/60 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10"
                     }`}
                   >
                     <TacticalOutline
                       variant="btn"
-                      className={state.scen === "B" ? "text-[#FF4655]" : "text-white/15"}
+                      className={state.scen === "B" ? "text-[#FF4655]" : "text-slate-300 dark:text-white/15"}
                     />
                     <div className="relative z-10">
                       <div className="text-xs font-bold font-mono uppercase">Skenario B</div>
@@ -390,7 +390,7 @@ export default function KalkulatorPage() {
 
                 {/* Eliminasi Start */}
                 <div className="mt-3 pt-3 border-t border-slate-200 dark:border-white/10">
-                  <div className="text-[11px] font-mono text-white/60 uppercase mb-1.5 flex justify-between items-center">
+                  <div className="text-[11px] font-mono text-slate-600 dark:text-white/60 uppercase mb-1.5 flex justify-between items-center">
                     <span>Eliminasi Mulai Dari:</span>
                     <span className="text-[#FF4655] font-bold">{state.elimStart} Besar</span>
                   </div>
@@ -408,7 +408,7 @@ export default function KalkulatorPage() {
                       >
                         <TacticalOutline
                           variant="btn"
-                          className={state.elimStart === size ? "text-[#FF4655]" : "text-white/15"}
+                          className={state.elimStart === size ? "text-[#FF4655]" : "text-slate-300 dark:text-white/15"}
                         />
                         <span className="relative z-10">{size} Besar</span>
                       </button>
@@ -442,7 +442,7 @@ export default function KalkulatorPage() {
                 <div className="p-4 pt-1 border-t border-slate-200 dark:border-white/5 flex flex-col gap-2.5 text-xs font-mono">
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="text-white/60 text-[11px] block mb-1">Pendaftaran &amp; Check</label>
+                      <label className="text-slate-600 dark:text-white/60 text-[11px] block mb-1">Pendaftaran &amp; Check</label>
                       <input
                         type="time"
                         value={state.time.reg}
@@ -451,7 +451,7 @@ export default function KalkulatorPage() {
                       />
                     </div>
                     <div>
-                      <label className="text-white/60 text-[11px] block mb-1">Pembukaan Acara</label>
+                      <label className="text-slate-600 dark:text-white/60 text-[11px] block mb-1">Pembukaan Acara</label>
                       <input
                         type="time"
                         value={state.time.open}
@@ -463,7 +463,7 @@ export default function KalkulatorPage() {
 
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="text-white/60 text-[11px] block mb-1">Mulai Tembak (Kual)</label>
+                      <label className="text-slate-600 dark:text-white/60 text-[11px] block mb-1">Mulai Tembak (Kual)</label>
                       <input
                         type="time"
                         value={state.time.start}
@@ -472,7 +472,7 @@ export default function KalkulatorPage() {
                       />
                     </div>
                     <div>
-                      <label className="text-white/60 text-[11px] block mb-1">Batas Selesai Event</label>
+                      <label className="text-slate-600 dark:text-white/60 text-[11px] block mb-1">Batas Selesai Event</label>
                       <input
                         type="time"
                         value={state.time.limit}
@@ -484,7 +484,7 @@ export default function KalkulatorPage() {
 
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="text-white/60 text-[11px] block mb-1">Waktu ISHOMA (Dzuhur)</label>
+                      <label className="text-slate-600 dark:text-white/60 text-[11px] block mb-1">Waktu ISHOMA (Dzuhur)</label>
                       <input
                         type="time"
                         value={state.time.ishoma}
@@ -493,7 +493,7 @@ export default function KalkulatorPage() {
                       />
                     </div>
                     <div>
-                      <label className="text-white/60 text-[11px] block mb-1">Durasi ISHOMA (menit)</label>
+                      <label className="text-slate-600 dark:text-white/60 text-[11px] block mb-1">Durasi ISHOMA (menit)</label>
                       <input
                         type="number"
                         min="15"
@@ -507,7 +507,7 @@ export default function KalkulatorPage() {
 
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="text-white/60 text-[11px] block mb-1">Masuk Waktu Ashar</label>
+                      <label className="text-slate-600 dark:text-white/60 text-[11px] block mb-1">Masuk Waktu Ashar</label>
                       <input
                         type="time"
                         value={state.time.ashar}
@@ -516,7 +516,7 @@ export default function KalkulatorPage() {
                       />
                     </div>
                     <div>
-                      <label className="text-white/60 text-[11px] block mb-1">Jeda Ashar (menit)</label>
+                      <label className="text-slate-600 dark:text-white/60 text-[11px] block mb-1">Jeda Ashar (menit)</label>
                       <input
                         type="number"
                         min="5"
@@ -530,7 +530,7 @@ export default function KalkulatorPage() {
 
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="text-white/60 text-[11px] block mb-1">Toleransi Geser (mnt)</label>
+                      <label className="text-slate-600 dark:text-white/60 text-[11px] block mb-1">Toleransi Geser (mnt)</label>
                       <input
                         type="number"
                         min="0"
@@ -541,7 +541,7 @@ export default function KalkulatorPage() {
                       />
                     </div>
                     <div>
-                      <label className="text-white/60 text-[11px] block mb-1">Durasi UPP Medali (mnt)</label>
+                      <label className="text-slate-600 dark:text-white/60 text-[11px] block mb-1">Durasi UPP Medali (mnt)</label>
                       <input
                         type="number"
                         min="15"
@@ -574,9 +574,9 @@ export default function KalkulatorPage() {
               {openSections.field && (
                 <div className="p-4 pt-1 border-t border-slate-200 dark:border-white/5 flex flex-col gap-2.5 text-xs font-mono">
                   <div>
-                    <div className="flex justify-between text-white/60 text-[11px] mb-1">
+                    <div className="flex justify-between text-slate-600 dark:text-white/60 text-[11px] mb-1">
                       <span>Bantalan per Lapangan / Zona:</span>
-                      <span className="text-white font-bold">{state.field.butt} Bantalan</span>
+                      <span className="text-slate-900 dark:text-white font-bold">{state.field.butt} Bantalan</span>
                     </div>
                     <input
                       type="range"
@@ -591,7 +591,7 @@ export default function KalkulatorPage() {
 
                   <div className="grid grid-cols-2 gap-2 mt-1">
                     <div>
-                      <label className="text-white/60 text-[11px] block mb-1">Rasio Wasit / Scorer</label>
+                      <label className="text-slate-600 dark:text-white/60 text-[11px] block mb-1">Rasio Wasit / Scorer</label>
                       <div className="flex items-center gap-1.5">
                         <span className="text-slate-500 dark:text-white/50 text-[11px]">1 scorer :</span>
                         <input
@@ -607,7 +607,7 @@ export default function KalkulatorPage() {
                     </div>
 
                     <div>
-                      <label className="text-white/60 text-[11px] block mb-1">Kecepatan Jalan (m/dtk)</label>
+                      <label className="text-slate-600 dark:text-white/60 text-[11px] block mb-1">Kecepatan Jalan (m/dtk)</label>
                       <input
                         type="number"
                         step="0.1"
@@ -641,7 +641,7 @@ export default function KalkulatorPage() {
               {openSections.cycle && (
                 <div className="p-4 pt-1 border-t border-slate-200 dark:border-white/5 grid grid-cols-2 gap-2 text-xs font-mono">
                   <div>
-                    <label className="text-white/60 text-[10px] block mb-0.5">Line-in + Aba (dtk)</label>
+                    <label className="text-slate-600 dark:text-white/60 text-[10px] block mb-0.5">Line-in + Aba (dtk)</label>
                     <input
                       type="number"
                       min="10"
@@ -651,7 +651,7 @@ export default function KalkulatorPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-white/60 text-[10px] block mb-0.5">Jeda Antar Seri (dtk)</label>
+                    <label className="text-slate-600 dark:text-white/60 text-[10px] block mb-0.5">Jeda Antar Seri (dtk)</label>
                     <input
                       type="number"
                       min="15"
@@ -661,7 +661,7 @@ export default function KalkulatorPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-white/60 text-[10px] block mb-0.5">Briefing Kualifikasi (mnt)</label>
+                    <label className="text-slate-600 dark:text-white/60 text-[10px] block mb-0.5">Briefing Kualifikasi (mnt)</label>
                     <input
                       type="number"
                       min="5"
@@ -671,7 +671,7 @@ export default function KalkulatorPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-white/60 text-[10px] block mb-0.5">Rekap Skor Kual (mnt)</label>
+                    <label className="text-slate-600 dark:text-white/60 text-[10px] block mb-0.5">Rekap Skor Kual (mnt)</label>
                     <input
                       type="number"
                       min="10"
@@ -681,7 +681,7 @@ export default function KalkulatorPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-white/60 text-[10px] block mb-0.5">Transisi Eliminasi (mnt)</label>
+                    <label className="text-slate-600 dark:text-white/60 text-[10px] block mb-0.5">Transisi Eliminasi (mnt)</label>
                     <input
                       type="number"
                       min="3"
@@ -691,7 +691,7 @@ export default function KalkulatorPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-white/60 text-[10px] block mb-0.5">Buffer Shoot-off (mnt)</label>
+                    <label className="text-slate-600 dark:text-white/60 text-[10px] block mb-0.5">Buffer Shoot-off (mnt)</label>
                     <input
                       type="number"
                       min="1"
@@ -701,7 +701,7 @@ export default function KalkulatorPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-white/60 text-[10px] block mb-0.5">Pindah Garis (mnt)</label>
+                    <label className="text-slate-600 dark:text-white/60 text-[10px] block mb-0.5">Pindah Garis (mnt)</label>
                     <input
                       type="number"
                       min="5"
@@ -711,7 +711,7 @@ export default function KalkulatorPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-white/60 text-[10px] block mb-0.5">Ganti Face Mega (mnt)</label>
+                    <label className="text-slate-600 dark:text-white/60 text-[10px] block mb-0.5">Ganti Face Mega (mnt)</label>
                     <input
                       type="number"
                       min="5"
@@ -743,19 +743,19 @@ export default function KalkulatorPage() {
                 <div className="p-3 pt-1 border-t border-slate-200 dark:border-white/5 overflow-x-auto">
                   <table className="w-full text-[11px] font-mono border-collapse">
                     <thead>
-                      <tr className="text-slate-500 dark:text-white/50 border-b border-slate-200 dark:border-white/10">
+                      <tr className="text-slate-600 dark:text-white/50 border-b border-slate-200 dark:border-white/10">
                         <th className="text-left py-1.5">Kategori</th>
                         <th className="text-right py-1.5">Peserta</th>
                         <th className="text-right py-1.5" title="Skoring per orang (detik)">Skor(s)</th>
                         <th className="text-right py-1.5" title="Cabut panah per orang (detik)">Cabut(s)</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/5">
+                    <tbody className="divide-y divide-slate-100 dark:divide-white/5">
                       {OFFICIAL_CATEGORIES.map((c) => {
                         const cur = state.cats[c.id];
                         return (
                           <tr key={c.id}>
-                            <td className="py-1 text-white/80 pr-2">{c.name}</td>
+                            <td className="py-1 text-slate-800 dark:text-white/80 pr-2">{c.name}</td>
                             <td className="py-1 text-right">
                               <input
                                 type="number"
@@ -817,7 +817,7 @@ export default function KalkulatorPage() {
                 className="w-full p-3.5 flex items-center justify-between text-left text-xs font-mono font-bold uppercase text-slate-800 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-50 dark:hover:bg-white/5 transition-colors cursor-pointer"
               >
                 <span className="flex items-center gap-2">
-                  <DollarSign className="w-4 h-4 text-yellow-400" />
+                  <DollarSign className="w-4 h-4 text-yellow-500 dark:text-yellow-400" />
                   <span>Parameter Logistik &amp; Honor Panitia</span>
                 </span>
                 {openSections.logistics ? <ChevronDown className="w-4 h-4 text-slate-500 dark:text-white/50" /> : <ChevronRight className="w-4 h-4 text-slate-500 dark:text-white/50" />}
@@ -827,7 +827,7 @@ export default function KalkulatorPage() {
                 <div className="p-4 pt-1 border-t border-slate-200 dark:border-white/5 flex flex-col gap-2.5 text-xs font-mono">
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="text-white/60 text-[10px] block mb-0.5">Cadangan Target Face (%)</label>
+                      <label className="text-slate-600 dark:text-white/60 text-[10px] block mb-0.5">Cadangan Target Face (%)</label>
                       <input
                         type="number"
                         min="10"
@@ -843,7 +843,7 @@ export default function KalkulatorPage() {
                       />
                     </div>
                     <div>
-                      <label className="text-white/60 text-[10px] block mb-0.5">Honor Scorer/Hari (Rp)</label>
+                      <label className="text-slate-600 dark:text-white/60 text-[10px] block mb-0.5">Honor Scorer/Hari (Rp)</label>
                       <input
                         type="number"
                         step="25000"
@@ -861,7 +861,7 @@ export default function KalkulatorPage() {
 
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="text-white/60 text-[10px] block mb-0.5">Harga Face Ring 6 (Rp)</label>
+                      <label className="text-slate-600 dark:text-white/60 text-[10px] block mb-0.5">Harga Face Ring 6 (Rp)</label>
                       <input
                         type="number"
                         step="1000"
@@ -876,7 +876,7 @@ export default function KalkulatorPage() {
                       />
                     </div>
                     <div>
-                      <label className="text-white/60 text-[10px] block mb-0.5">Harga Mega Mendung (Rp)</label>
+                      <label className="text-slate-600 dark:text-white/60 text-[10px] block mb-0.5">Harga Mega Mendung (Rp)</label>
                       <input
                         type="number"
                         step="1000"
@@ -894,7 +894,7 @@ export default function KalkulatorPage() {
 
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="text-white/60 text-[10px] block mb-0.5">Konsumsi/Porsi (Rp)</label>
+                      <label className="text-slate-600 dark:text-white/60 text-[10px] block mb-0.5">Konsumsi/Porsi (Rp)</label>
                       <input
                         type="number"
                         step="5000"
@@ -909,7 +909,7 @@ export default function KalkulatorPage() {
                       />
                     </div>
                     <div>
-                      <label className="text-white/60 text-[10px] block mb-0.5">Panitia Non-Scorer (org)</label>
+                      <label className="text-slate-600 dark:text-white/60 text-[10px] block mb-0.5">Panitia Non-Scorer (org)</label>
                       <input
                         type="number"
                         min="5"
@@ -937,10 +937,10 @@ export default function KalkulatorPage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {/* Card 1: Waktu Selesai & Limit */}
               <div
-                className={`relative p-4 clip-chamfer-card transition-all ${
+                className={`relative p-4 clip-chamfer-card transition-all border ${
                   isOverLimit
-                    ? "bg-amber-950/20 text-amber-200"
-                    : "bg-emerald-950/20 text-emerald-200"
+                    ? "bg-amber-500/10 border-amber-300 dark:border-amber-500/30 text-amber-900 dark:text-amber-200"
+                    : "bg-emerald-500/10 border-emerald-300 dark:border-emerald-500/30 text-emerald-900 dark:text-emerald-200"
                 }`}
               >
                 <TacticalOutline
@@ -948,19 +948,19 @@ export default function KalkulatorPage() {
                   className={isOverLimit ? "text-amber-500/50" : "text-emerald-500/50"}
                 />
                 <div className="relative z-10">
-                  <div className="text-[10px] font-mono uppercase tracking-wider opacity-70">
+                  <div className={`text-[10px] font-mono uppercase tracking-wider font-semibold ${isOverLimit ? "text-amber-800 dark:text-amber-300/80" : "text-emerald-800 dark:text-emerald-300/80"}`}>
                     Selesai UPP / Batas
                   </div>
                   <div className="font-display text-3xl font-bold mt-1 text-slate-900 dark:text-white tracking-tight">
                     {toHHMM(result.end)}
                   </div>
-                  <div className="text-[11px] font-mono mt-1 flex items-center gap-1.5">
+                  <div className="text-[11px] font-mono mt-1 flex items-center gap-1.5 font-bold">
                     <span
                       className={`inline-block w-2 h-2 rounded-full ${
-                        isOverLimit ? "bg-amber-400 animate-pulse" : "bg-emerald-400"
+                        isOverLimit ? "bg-amber-500 dark:bg-amber-400 animate-pulse" : "bg-emerald-600 dark:bg-emerald-400"
                       }`}
                     />
-                    <span>
+                    <span className={isOverLimit ? "text-amber-900 dark:text-amber-300" : "text-emerald-900 dark:text-emerald-300"}>
                       {isOverLimit
                         ? `Lewat batas ${Math.round(result.over)} mnt`
                         : `Muat 1 hari (-${Math.round(-result.over)} mnt)`}
@@ -970,7 +970,7 @@ export default function KalkulatorPage() {
               </div>
 
               {/* Card 2: Durasi Tembak Tuntas */}
-              <div className="relative bg-white dark:bg-[#121820] border border-slate-200 dark:border-slate-200 dark:border-white/10 p-4 clip-chamfer-card shadow-sm">
+              <div className="relative bg-white dark:bg-[#121820] border border-slate-200 dark:border-white/10 p-4 clip-chamfer-card shadow-sm">
                 <TacticalOutline variant="card" className="text-slate-300 dark:text-white/15" />
                 <div className="relative z-10">
                   <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-white/50">
@@ -986,7 +986,7 @@ export default function KalkulatorPage() {
               </div>
 
               {/* Card 3: Bantalan Disiapkan vs Puncak */}
-              <div className="relative bg-white dark:bg-[#121820] border border-slate-200 dark:border-slate-200 dark:border-white/10 p-4 clip-chamfer-card shadow-sm">
+              <div className="relative bg-white dark:bg-[#121820] border border-slate-200 dark:border-white/10 p-4 clip-chamfer-card shadow-sm">
                 <TacticalOutline variant="card" className="text-slate-300 dark:text-white/15" />
                 <div className="relative z-10">
                   <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-white/50">
@@ -1002,13 +1002,13 @@ export default function KalkulatorPage() {
               </div>
 
               {/* Card 4: Kebutuhan Scorer */}
-              <div className="relative bg-white dark:bg-[#121820] border border-slate-200 dark:border-slate-200 dark:border-white/10 p-4 clip-chamfer-card shadow-sm">
+              <div className="relative bg-white dark:bg-[#121820] border border-slate-200 dark:border-white/10 p-4 clip-chamfer-card shadow-sm">
                 <TacticalOutline variant="card" className="text-slate-300 dark:text-white/15" />
                 <div className="relative z-10">
                   <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-white/50">
                     Scorer Minimal
                   </div>
-                  <div className="font-display text-3xl font-bold mt-1 text-white tracking-tight">
+                  <div className="font-display text-3xl font-bold mt-1 text-slate-900 dark:text-white tracking-tight">
                     {result.minScorers} Wasit
                   </div>
                   <div className="text-[11px] font-mono text-slate-500 dark:text-white/50 mt-1">
@@ -1024,14 +1024,14 @@ export default function KalkulatorPage() {
                 {result.notes.map((n, i) => (
                   <div
                     key={i}
-                    className={`px-3.5 py-2.5 text-xs font-mono border-l-3 clip-chamfer-btn flex items-start gap-2.5 ${
+                    className={`px-3.5 py-2.5 text-xs font-mono border-l-4 clip-chamfer-btn flex items-start gap-2.5 ${
                       n.warn
-                        ? "bg-amber-950/30 border-amber-500 text-amber-200"
-                        : "bg-blue-950/30 border-blue-500 text-blue-200"
+                        ? "bg-amber-50 dark:bg-amber-950/30 border-amber-500 text-amber-950 dark:text-amber-200"
+                        : "bg-sky-50 dark:bg-blue-950/40 border-sky-500 text-sky-950 dark:text-blue-200"
                     }`}
                   >
                     <Info className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                    <span>{n.t}</span>
+                    <span className="font-medium">{n.t}</span>
                   </div>
                 ))}
               </div>
@@ -1068,14 +1068,14 @@ export default function KalkulatorPage() {
 
             {/* TAB 1: GANTT CHART TIMELINE */}
             {activeTab === "gantt" && (
-              <div className="relative bg-white dark:bg-[#121820] border border-slate-200 dark:border-slate-200 dark:border-white/10 p-4 clip-chamfer-card shadow-sm flex flex-col gap-4">
+              <div className="relative bg-white dark:bg-[#121820] border border-slate-200 dark:border-white/10 p-4 clip-chamfer-card shadow-sm flex flex-col gap-4">
                 <TacticalOutline variant="card" className="text-slate-300 dark:text-white/15" />
                 <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="text-white/60">Garis vertikal amber menandai batas waktu selesai ({state.time.limit})</span>
-                  <div className="flex flex-wrap items-center gap-3 text-[11px]">
+                  <span className="text-slate-600 dark:text-white/60">Garis vertikal amber menandai batas waktu selesai ({state.time.limit})</span>
+                  <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-700 dark:text-white/80">
                     <span className="flex items-center gap-1.5"><i className="w-3 h-2 bg-[#FF4655] inline-block" /> Kualifikasi</span>
                     <span className="flex items-center gap-1.5"><i className="w-3 h-2 bg-[#9E2E3A] inline-block" /> Eliminasi</span>
-                    <span className="flex items-center gap-1.5"><i className="w-3 h-2 bg-white inline-block" /> Final / UPP</span>
+                    <span className="flex items-center gap-1.5"><i className="w-3 h-2 bg-slate-900 dark:bg-white inline-block" /> Final / UPP</span>
                     <span className="flex items-center gap-1.5"><i className="w-3 h-2 bg-amber-400 inline-block" /> Shalat</span>
                   </div>
                 </div>
@@ -1087,7 +1087,7 @@ export default function KalkulatorPage() {
                       {hoursTicks.map((h) => (
                         <span
                           key={h}
-                          className="absolute top-0 text-[10px] text-slate-400 dark:text-white/40 -translate-x-1/2"
+                          className="absolute top-0 text-[10px] text-slate-500 dark:text-white/40 -translate-x-1/2"
                           style={{ left: `${getPercentX(h)}%` }}
                         >
                           {toHHMM(h)}
@@ -1100,15 +1100,15 @@ export default function KalkulatorPage() {
                       const evs = result.events.filter((e) => e.lane === l.name);
                       return (
                         <div key={lIdx} className="flex items-stretch border-b border-slate-200 dark:border-white/5 py-1">
-                          <div className="w-36 flex-shrink-0 text-[11px] font-bold text-white/70 py-2 pr-2 truncate">
+                          <div className="w-36 flex-shrink-0 text-[11px] font-bold text-slate-800 dark:text-white/70 py-2 pr-2 truncate">
                             {l.name}
                           </div>
-                          <div className="flex-1 relative h-11 bg-white/[0.02]">
+                          <div className="flex-1 relative h-11 bg-slate-50/50 dark:bg-white/[0.02]">
                             {/* Grid Lines */}
                             {hoursTicks.map((h) => (
                               <span
                                 key={h}
-                                className="absolute top-0 bottom-0 w-px bg-white/5"
+                                className="absolute top-0 bottom-0 w-px bg-slate-200 dark:bg-white/5"
                                 style={{ left: `${getPercentX(h)}%` }}
                               />
                             ))}
@@ -1125,12 +1125,12 @@ export default function KalkulatorPage() {
                               const leftPct = getPercentX(e.s);
                               const widthPct = Math.max(getPercentX(e.e) - leftPct, 0.5);
 
-                              let barBg = "bg-white/20 text-white";
+                              let barBg = "bg-slate-300 dark:bg-white/20 text-slate-900 dark:text-white";
                               if (e.type === "qual") barBg = "bg-[#FF4655] text-white shadow-[0_0_8px_rgba(255,70,85,0.4)]";
                               else if (e.type === "elim") barBg = "bg-[#9E2E3A] text-white";
-                              else if (e.type === "final" || e.type === "upp") barBg = "bg-white text-black font-bold";
-                              else if (e.type === "break") barBg = "bg-amber-400 text-black font-bold";
-                              else if (e.type === "move" || e.type === "prep" || e.type === "recap") barBg = "bg-white/10 text-white/70";
+                              else if (e.type === "final" || e.type === "upp") barBg = "bg-slate-900 text-white dark:bg-white dark:text-black font-bold";
+                              else if (e.type === "break") barBg = "bg-amber-400 text-slate-950 font-bold";
+                              else if (e.type === "move" || e.type === "prep" || e.type === "recap") barBg = "bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white/70";
 
                               return (
                                 <div
@@ -1161,10 +1161,10 @@ export default function KalkulatorPage() {
 
             {/* TAB 2: RUNDOWN ACARA */}
             {activeTab === "rundown" && (
-              <div className="relative bg-white dark:bg-[#121820] border border-slate-200 dark:border-slate-200 dark:border-white/10 clip-chamfer-card overflow-hidden shadow-sm">
+              <div className="relative bg-white dark:bg-[#121820] border border-slate-200 dark:border-white/10 clip-chamfer-card overflow-hidden shadow-sm">
                 <TacticalOutline variant="card" className="text-slate-300 dark:text-white/15" />
-                <div className="p-3 bg-white/5 border-b border-slate-200 dark:border-white/10 flex items-center justify-between text-xs font-mono">
-                  <span className="text-white/70">
+                <div className="p-3 bg-slate-50 dark:bg-white/5 border-b border-slate-200 dark:border-white/10 flex items-center justify-between text-xs font-mono">
+                  <span className="text-slate-700 dark:text-white/70">
                     Total {result.events.length} Agenda · Urut Berdasarkan Jam
                   </span>
                   <span className="text-slate-500 dark:text-white/50">
@@ -1175,7 +1175,7 @@ export default function KalkulatorPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs font-mono border-collapse">
                     <thead>
-                      <tr className="border-b border-slate-200 dark:border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-500 dark:text-white/50 bg-slate-100 dark:bg-[#0C1017]">
+                      <tr className="border-b border-slate-200 dark:border-white/10 text-slate-700 dark:text-white/50 bg-slate-100 dark:bg-[#0C1017]">
                         <th className="py-2.5 px-3 text-left w-12">No</th>
                         <th className="py-2.5 px-3 text-left w-32">Waktu</th>
                         <th className="py-2.5 px-3 text-left w-40">Lajur</th>
@@ -1184,43 +1184,43 @@ export default function KalkulatorPage() {
                         <th className="py-2.5 px-3 text-right w-20">Bantalan</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/5">
+                    <tbody className="divide-y divide-slate-100 dark:divide-white/5">
                       {result.events.map((ev, idx) => {
                         const isBreak = ev.type === "break";
                         const isFinal = ev.type === "final" || ev.type === "upp";
                         return (
                           <tr
                             key={idx}
-                            className={`hover:bg-white/[0.03] transition-colors ${
+                            className={`hover:bg-slate-50 dark:hover:bg-white/[0.03] transition-colors ${
                               isBreak
-                                ? "bg-amber-950/20 text-amber-200"
+                                ? "bg-amber-50 dark:bg-amber-950/20 text-amber-900 dark:text-amber-200"
                                 : isFinal
-                                ? "bg-white/[0.05] text-white font-bold"
-                                : "text-white/80"
+                                ? "bg-slate-100/70 dark:bg-white/[0.05] text-slate-900 dark:text-white font-bold"
+                                : "text-slate-800 dark:text-white/80"
                             }`}
                           >
-                            <td className="py-2 px-3 text-slate-400 dark:text-white/40">{idx + 1}</td>
-                            <td className="py-2 px-3 font-bold text-white whitespace-nowrap">
+                            <td className="py-2 px-3 text-slate-500 dark:text-white/40">{idx + 1}</td>
+                            <td className="py-2 px-3 font-bold text-slate-900 dark:text-white whitespace-nowrap">
                               {toHHMM(ev.s)} – {toHHMM(ev.e)}
                             </td>
                             <td className="py-2 px-3">
-                              <span className="relative inline-flex items-center px-2 py-0.5 text-[10px] bg-white/5 clip-chamfer-btn text-white/70 font-mono">
+                              <span className="relative inline-flex items-center px-2 py-0.5 text-[10px] bg-slate-100 dark:bg-white/5 border border-slate-200/80 dark:border-transparent clip-chamfer-btn text-slate-800 dark:text-white/70 font-mono">
                                 <TacticalOutline variant="btn" className="text-slate-300 dark:text-white/15" />
                                 <span className="relative z-10">{ev.lane}</span>
                               </span>
                             </td>
                             <td className="py-2 px-3">
-                              <div className="font-semibold">{ev.label}</div>
+                              <div className="font-semibold text-slate-900 dark:text-white">{ev.label}</div>
                               {ev.fmt && <div className="text-[11px] text-slate-500 dark:text-white/50 mt-0.5">{ev.fmt}</div>}
                             </td>
-                            <td className="py-2 px-3 text-right text-white/70">
+                            <td className="py-2 px-3 text-right text-slate-700 dark:text-white/70">
                               {Math.round(ev.dur)} mnt
                             </td>
                             <td className="py-2 px-3 text-right">
                               {ev.butt > 0 ? (
                                 <span className="font-bold text-[#FF4655]">{ev.butt}</span>
                               ) : (
-                                <span className="text-white/30">–</span>
+                                <span className="text-slate-400 dark:text-white/30">–</span>
                               )}
                             </td>
                           </tr>
@@ -1234,15 +1234,15 @@ export default function KalkulatorPage() {
 
             {/* TAB 3: HITUNGAN PER KATEGORI */}
             {activeTab === "categories" && (
-              <div className="relative bg-white dark:bg-[#121820] border border-slate-200 dark:border-slate-200 dark:border-white/10 clip-chamfer-card overflow-hidden shadow-sm">
+              <div className="relative bg-white dark:bg-[#121820] border border-slate-200 dark:border-white/10 clip-chamfer-card overflow-hidden shadow-sm">
                 <TacticalOutline variant="card" className="text-slate-300 dark:text-white/15" />
-                <div className="p-3 bg-white/5 border-b border-slate-200 dark:border-white/10 text-xs font-mono text-white/70">
+                <div className="p-3 bg-slate-50 dark:bg-white/5 border-b border-slate-200 dark:border-white/10 text-xs font-mono text-slate-700 dark:text-white/70">
                   Rincian Durasi Tembak Murni per Kategori (di luar jeda Ishoma &amp; Ashar)
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs font-mono border-collapse">
                     <thead>
-                      <tr className="border-b border-slate-200 dark:border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-500 dark:text-white/50 bg-slate-100 dark:bg-[#0C1017]">
+                      <tr className="border-b border-slate-200 dark:border-white/10 text-slate-700 dark:text-white/50 bg-slate-100 dark:bg-[#0C1017]">
                         <th className="py-2.5 px-3 text-left">Kategori</th>
                         <th className="py-2.5 px-3 text-right">Siklus Kual</th>
                         <th className="py-2.5 px-3 text-right">Siklus Aduan</th>
@@ -1252,24 +1252,24 @@ export default function KalkulatorPage() {
                         <th className="py-2.5 px-3 text-right text-[#FF4655]">Total Durasi</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/5">
+                    <tbody className="divide-y divide-slate-100 dark:divide-white/5">
                       {result.catSummaries.map((cat) => (
-                        <tr key={cat.id} className="hover:bg-white/[0.03]">
-                          <td className="py-2.5 px-3 font-semibold text-white">{cat.name}</td>
-                          <td className="py-2.5 px-3 text-right text-white/70">
+                        <tr key={cat.id} className="hover:bg-slate-50 dark:hover:bg-white/[0.03]">
+                          <td className="py-2.5 px-3 font-semibold text-slate-900 dark:text-white">{cat.name}</td>
+                          <td className="py-2.5 px-3 text-right text-slate-600 dark:text-white/70">
                             {(Math.round(cat.qualCycleMin * 10) / 10).toFixed(1)} mnt
                           </td>
-                          <td className="py-2.5 px-3 text-right text-white/70">
+                          <td className="py-2.5 px-3 text-right text-slate-600 dark:text-white/70">
                             {(Math.round(cat.elimCycleMin * 10) / 10).toFixed(1)} mnt
                           </td>
-                          <td className="py-2.5 px-3 text-right text-white/80">{cat.qualButt}</td>
-                          <td className="py-2.5 px-3 text-right text-white/70">
+                          <td className="py-2.5 px-3 text-right text-slate-800 dark:text-white/80">{cat.qualButt}</td>
+                          <td className="py-2.5 px-3 text-right text-slate-600 dark:text-white/70">
                             {Math.round(cat.qualDurMin)} mnt
                           </td>
-                          <td className="py-2.5 px-3 text-right text-white/70">
+                          <td className="py-2.5 px-3 text-right text-slate-600 dark:text-white/70">
                             {Math.round(cat.elimDurMin)} mnt
                           </td>
-                          <td className="py-2.5 px-3 text-right font-bold text-white">
+                          <td className="py-2.5 px-3 text-right font-bold text-slate-900 dark:text-white">
                             {Math.round(cat.totalDurMin)} mnt
                           </td>
                         </tr>
@@ -1284,11 +1284,11 @@ export default function KalkulatorPage() {
             {activeTab === "logistics" && (
               <div className="flex flex-col gap-4">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                  <div className="relative bg-white dark:bg-[#121820] border border-slate-200 dark:border-slate-200 dark:border-white/10 p-4 clip-chamfer-card shadow-sm">
+                  <div className="relative bg-white dark:bg-[#121820] border border-slate-200 dark:border-white/10 p-4 clip-chamfer-card shadow-sm">
                     <TacticalOutline variant="card" className="text-slate-300 dark:text-white/15" />
                     <div className="relative z-10">
                       <div className="text-[10px] font-mono uppercase text-slate-500 dark:text-white/50">Target Face Ring 6 (45cm)</div>
-                      <div className="font-display text-2xl font-bold text-white mt-1">
+                      <div className="font-display text-2xl font-bold text-slate-900 dark:text-white mt-1">
                         {result.logisticsSummary.ring6Needed} Lembar
                       </div>
                       <div className="text-[11px] font-mono text-slate-500 dark:text-white/50 mt-1">
@@ -1297,11 +1297,11 @@ export default function KalkulatorPage() {
                     </div>
                   </div>
 
-                  <div className="relative bg-white dark:bg-[#121820] border border-slate-200 dark:border-slate-200 dark:border-white/10 p-4 clip-chamfer-card shadow-sm">
+                  <div className="relative bg-white dark:bg-[#121820] border border-slate-200 dark:border-white/10 p-4 clip-chamfer-card shadow-sm">
                     <TacticalOutline variant="card" className="text-slate-300 dark:text-white/15" />
                     <div className="relative z-10">
                       <div className="text-[10px] font-mono uppercase text-slate-500 dark:text-white/50">Target Face Mega Mendung</div>
-                      <div className="font-display text-2xl font-bold text-white mt-1">
+                      <div className="font-display text-2xl font-bold text-slate-900 dark:text-white mt-1">
                         {result.logisticsSummary.megaMendungNeeded} Lembar
                       </div>
                       <div className="text-[11px] font-mono text-slate-500 dark:text-white/50 mt-1">
@@ -1310,69 +1310,69 @@ export default function KalkulatorPage() {
                     </div>
                   </div>
 
-                  <div className="relative bg-white dark:bg-[#121820] border border-slate-200 dark:border-slate-200 dark:border-white/10 p-4 clip-chamfer-card shadow-sm bg-[#FF4655]/5">
+                  <div className="relative bg-red-50/50 dark:bg-[#121820] border border-red-200 dark:border-white/10 p-4 clip-chamfer-card shadow-sm">
                     <TacticalOutline variant="card" className="text-[#FF4655]/40" />
                     <div className="relative z-10">
-                      <div className="text-[10px] font-mono uppercase text-[#FF4655]">Total Anggaran Operasional</div>
-                      <div className="font-display text-2xl font-bold text-white mt-1">
+                      <div className="text-[10px] font-mono uppercase text-[#FF4655] font-bold">Total Anggaran Operasional</div>
+                      <div className="font-display text-2xl font-bold text-slate-900 dark:text-white mt-1">
                         Rp {result.logisticsSummary.grandTotalEstimatedBudget.toLocaleString("id-ID")}
                       </div>
-                      <div className="text-[11px] font-mono text-slate-500 dark:text-white/50 mt-1">
+                      <div className="text-[11px] font-mono text-slate-600 dark:text-white/50 mt-1">
                         Target face + Honor wasit + Konsumsi
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div className="relative bg-white dark:bg-[#121820] border border-slate-200 dark:border-slate-200 dark:border-white/10 p-4 clip-chamfer-card shadow-sm">
+                <div className="relative bg-white dark:bg-[#121820] border border-slate-200 dark:border-white/10 p-4 clip-chamfer-card shadow-sm">
                   <TacticalOutline variant="card" className="text-slate-300 dark:text-white/15" />
                   <div className="relative z-10">
-                    <h3 className="text-xs font-mono font-bold uppercase text-white tracking-wider mb-3">
+                    <h3 className="text-xs font-mono font-bold uppercase text-slate-900 dark:text-white tracking-wider mb-3">
                       Rincian Kebutuhan Logistik &amp; SDM Pertandingan
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
-                      <div className="relative p-3 bg-white/5 clip-chamfer-btn flex flex-col gap-1.5">
+                      <div className="relative p-3 bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-transparent clip-chamfer-btn flex flex-col gap-1.5">
                         <TacticalOutline variant="btn" className="text-slate-300 dark:text-white/15" />
                         <div className="relative z-10 flex flex-col gap-1.5">
-                          <div className="text-white/60 font-semibold uppercase text-[11px]">Bantalan &amp; Sasaran:</div>
-                          <div className="flex justify-between">
+                          <div className="text-slate-700 dark:text-white/60 font-semibold uppercase text-[11px]">Bantalan &amp; Sasaran:</div>
+                          <div className="flex justify-between text-slate-700 dark:text-white/80">
                             <span>Bantalan Disiapkan:</span>
-                            <span className="font-bold text-white">{result.preparedButt} buah</span>
+                            <span className="font-bold text-slate-900 dark:text-white">{result.preparedButt} buah</span>
                           </div>
-                          <div className="flex justify-between">
+                          <div className="flex justify-between text-slate-700 dark:text-white/80">
                             <span>Puncak Bantalan Aktif:</span>
                             <span className="font-bold text-[#FF4655]">{result.peakButt} buah</span>
                           </div>
-                          <div className="flex justify-between">
+                          <div className="flex justify-between text-slate-700 dark:text-white/80">
                             <span>Target Face Ring 6 (45cm):</span>
-                            <span className="font-bold text-white">{result.logisticsSummary.ring6Needed} lbr</span>
+                            <span className="font-bold text-slate-900 dark:text-white">{result.logisticsSummary.ring6Needed} lbr</span>
                           </div>
-                          <div className="flex justify-between">
+                          <div className="flex justify-between text-slate-700 dark:text-white/80">
                             <span>Target Face Mega Mendung (100cm):</span>
-                            <span className="font-bold text-white">{result.logisticsSummary.megaMendungNeeded} lbr</span>
+                            <span className="font-bold text-slate-900 dark:text-white">{result.logisticsSummary.megaMendungNeeded} lbr</span>
                           </div>
                         </div>
                       </div>
 
-                      <div className="relative p-3 bg-white/5 clip-chamfer-btn flex flex-col gap-1.5">
+                      <div className="relative p-3 bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-transparent clip-chamfer-btn flex flex-col gap-1.5">
                         <TacticalOutline variant="btn" className="text-slate-300 dark:text-white/15" />
                         <div className="relative z-10 flex flex-col gap-1.5">
-                          <div className="text-white/60 font-semibold uppercase text-[11px]">Wasit, Medali &amp; Konsumsi:</div>
-                          <div className="flex justify-between">
+                          <div className="text-slate-700 dark:text-white/60 font-semibold uppercase text-[11px]">Wasit, Medali &amp; Konsumsi:</div>
+                          <div className="flex justify-between text-slate-700 dark:text-white/80">
                             <span>Scorer / Wasit Lapangan:</span>
-                            <span className="font-bold text-white">{result.minScorers} orang</span>
+                            <span className="font-bold text-slate-900 dark:text-white">{result.minScorers} orang</span>
                           </div>
-                          <div className="flex justify-between">
+                          <div className="flex justify-between text-slate-700 dark:text-white/80">
                             <span>Honor Scorer/Wasit:</span>
-                            <span className="font-bold text-white">Rp {result.logisticsSummary.totalScorerHonor.toLocaleString("id-ID")}</span>
+                            <span className="font-bold text-slate-900 dark:text-white">Rp {result.logisticsSummary.totalScorerHonor.toLocaleString("id-ID")}</span>
                           </div>
-                          <div className="flex justify-between">
+                          <div className="flex justify-between text-slate-700 dark:text-white/80">
                             <span>Konsumsi (Makan + Snack):</span>
-                            <span className="font-bold text-white">{result.logisticsSummary.totalMeals} porsi (Rp {result.logisticsSummary.totalMealCost.toLocaleString("id-ID")})</span>
+                            <span className="font-bold text-slate-900 dark:text-white">{result.logisticsSummary.totalMeals} porsi (Rp {result.logisticsSummary.totalMealCost.toLocaleString("id-ID")})</span>
                           </div>
-                          <div className="flex justify-between">
+                          <div className="flex justify-between text-slate-700 dark:text-white/80">
                             <span>Medali Resmi (7 Kategori):</span>
-                            <span className="font-bold text-white">7 Set (Emas, Perak, Perunggu)</span>
+                            <span className="font-bold text-slate-900 dark:text-white">7 Set (Emas, Perak, Perunggu)</span>
                           </div>
                         </div>
                       </div>
@@ -1384,42 +1384,42 @@ export default function KalkulatorPage() {
 
             {/* TAB 5: REGULASI THB TERKUNCI */}
             {activeTab === "rules" && (
-              <div className="relative bg-white dark:bg-[#121820] border border-slate-200 dark:border-slate-200 dark:border-white/10 clip-chamfer-card overflow-hidden shadow-sm">
+              <div className="relative bg-white dark:bg-[#121820] border border-slate-200 dark:border-white/10 clip-chamfer-card overflow-hidden shadow-sm">
                 <TacticalOutline variant="card" className="text-slate-300 dark:text-white/15" />
-                <div className="p-3 bg-white/5 border-b border-slate-200 dark:border-white/10 text-xs font-mono text-white/70">
+                <div className="p-3 bg-slate-50 dark:bg-white/5 border-b border-slate-200 dark:border-white/10 text-xs font-mono text-slate-700 dark:text-white/70">
                   Parameter Regulasi Resmi Technical Handbook (THB) FORPROV FESPATI Jabar 2026
                 </div>
                 <div className="p-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
-                    <div className="relative p-3 bg-white/5 clip-chamfer-btn flex justify-between">
+                    <div className="relative p-3 bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-transparent clip-chamfer-btn flex justify-between">
                       <TacticalOutline variant="btn" className="text-slate-300 dark:text-white/15" />
-                      <span className="text-white/60 relative z-10">Skema Bantalan Kualifikasi:</span>
-                      <span className="font-bold text-white relative z-10">ABC · 3 orang / bantalan</span>
+                      <span className="text-slate-600 dark:text-white/60 relative z-10">Skema Bantalan Kualifikasi:</span>
+                      <span className="font-bold text-slate-900 dark:text-white relative z-10">ABC · 3 orang / bantalan</span>
                     </div>
-                    <div className="relative p-3 bg-white/5 clip-chamfer-btn flex justify-between">
+                    <div className="relative p-3 bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-transparent clip-chamfer-btn flex justify-between">
                       <TacticalOutline variant="btn" className="text-slate-300 dark:text-white/15" />
-                      <span className="text-white/60 relative z-10">Skema Bantalan Eliminasi:</span>
-                      <span className="font-bold text-white relative z-10">AB · 2 orang / bantalan</span>
+                      <span className="text-slate-600 dark:text-white/60 relative z-10">Skema Bantalan Eliminasi:</span>
+                      <span className="font-bold text-slate-900 dark:text-white relative z-10">AB · 2 orang / bantalan</span>
                     </div>
-                    <div className="relative p-3 bg-white/5 clip-chamfer-btn flex justify-between">
+                    <div className="relative p-3 bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-transparent clip-chamfer-btn flex justify-between">
                       <TacticalOutline variant="btn" className="text-slate-300 dark:text-white/15" />
-                      <span className="text-white/60 relative z-10">Babak 64 &amp; 32 Besar:</span>
-                      <span className="font-bold text-white relative z-10">Akumulasi Skor (Ranking THB 2.1)</span>
+                      <span className="text-slate-600 dark:text-white/60 relative z-10">Babak 64 &amp; 32 Besar:</span>
+                      <span className="font-bold text-slate-900 dark:text-white relative z-10">Akumulasi Skor (Ranking THB 2.1)</span>
                     </div>
-                    <div className="relative p-3 bg-white/5 clip-chamfer-btn flex justify-between">
+                    <div className="relative p-3 bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-transparent clip-chamfer-btn flex justify-between">
                       <TacticalOutline variant="btn" className="text-slate-300 dark:text-white/15" />
-                      <span className="text-white/60 relative z-10">Babak 16 Besar s.d Semifinal:</span>
-                      <span className="font-bold text-white relative z-10">Aduan Head-to-Head (2 Seri)</span>
+                      <span className="text-slate-600 dark:text-white/60 relative z-10">Babak 16 Besar s.d Semifinal:</span>
+                      <span className="font-bold text-slate-900 dark:text-white relative z-10">Aduan Head-to-Head (2 Seri)</span>
                     </div>
-                    <div className="relative p-3 bg-white/5 clip-chamfer-btn flex justify-between">
+                    <div className="relative p-3 bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-transparent clip-chamfer-btn flex justify-between">
                       <TacticalOutline variant="btn" className="text-slate-300 dark:text-white/15" />
-                      <span className="text-white/60 relative z-10">Perebutan Emas &amp; Perunggu:</span>
-                      <span className="font-bold text-white relative z-10">1 Seri (Final Tembak Penuh)</span>
+                      <span className="text-slate-600 dark:text-white/60 relative z-10">Perebutan Emas &amp; Perunggu:</span>
+                      <span className="font-bold text-slate-900 dark:text-white relative z-10">1 Seri (Final Tembak Penuh)</span>
                     </div>
-                    <div className="relative p-3 bg-white/5 clip-chamfer-btn flex justify-between">
+                    <div className="relative p-3 bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-transparent clip-chamfer-btn flex justify-between">
                       <TacticalOutline variant="btn" className="text-slate-300 dark:text-white/15" />
-                      <span className="text-white/60 relative z-10">Shoot-off Skor Seri:</span>
-                      <span className="font-bold text-white relative z-10">1 Panah · 20 Detik</span>
+                      <span className="text-slate-600 dark:text-white/60 relative z-10">Shoot-off Skor Seri:</span>
+                      <span className="font-bold text-slate-900 dark:text-white relative z-10">1 Panah · 20 Detik</span>
                     </div>
                   </div>
                 </div>

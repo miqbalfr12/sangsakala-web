@@ -46,16 +46,16 @@ export default function EventsPage() {
             {/* Quick Metrics */}
             <div className="flex items-center gap-4 text-xs font-mono">
               <div className="px-4 py-2.5 tactical-chip-chamfer">
-                <span className="text-white/40 block text-[10px]">TOTAL EVENT</span>
-                <span className="text-white font-bold text-base">{events.length}</span>
+                <span className="text-slate-500 dark:text-white/40 block text-[10px]">TOTAL EVENT</span>
+                <span className="text-slate-900 dark:text-white font-bold text-base">{events.length}</span>
               </div>
               <div className="px-4 py-2.5 tactical-chip-chamfer">
                 <span className="text-[#FF4655] block text-[10px]">AKTIF / BUKA</span>
-                <span className="text-white font-bold text-base">{activeEvents.length}</span>
+                <span className="text-slate-900 dark:text-white font-bold text-base">{activeEvents.length}</span>
               </div>
               <div className="px-4 py-2.5 tactical-chip-chamfer">
-                <span className="text-white/40 block text-[10px]">ARSIP SKOR</span>
-                <span className="text-white font-bold text-base">{completedEvents.length}</span>
+                <span className="text-slate-500 dark:text-white/40 block text-[10px]">ARSIP SKOR</span>
+                <span className="text-slate-900 dark:text-white font-bold text-base">{completedEvents.length}</span>
               </div>
             </div>
           </div>
@@ -85,12 +85,12 @@ export default function EventsPage() {
               return (
                 <div
                   key={event.slug}
-                  className="group relative bg-[#121820] clip-chamfer-card transition-all duration-300 flex flex-col justify-between shadow-xl hover:shadow-[0_10px_40px_rgba(255,70,85,0.25)] overflow-hidden"
+                  className="group relative bg-white dark:bg-[#121820] border border-slate-200/80 dark:border-transparent clip-chamfer-card transition-all duration-300 flex flex-col justify-between shadow-md hover:shadow-xl dark:shadow-xl dark:hover:shadow-[0_10px_40px_rgba(255,70,85,0.25)] overflow-hidden"
                 >
                   {/* Continuous Tactical Outline IN FRONT OF IMAGE (z-index 30) */}
                   <div className="absolute inset-0 pointer-events-none z-30">
                     {/* Top Edge */}
-                    <div className="absolute top-0 left-0 right-6 h-[1.5px] bg-white/15 group-hover:bg-[#FF4655] transition-colors duration-200" />
+                    <div className="absolute top-0 left-0 right-6 h-[1.5px] bg-slate-300 dark:bg-white/15 group-hover:bg-[#FF4655] transition-colors duration-200" />
                     {/* Diagonal Chamfer Cut (Top-Right 24px) */}
                     <svg viewBox="0 0 24 24" className="w-6 h-6 absolute top-0 right-0 overflow-visible">
                       <line
@@ -100,15 +100,15 @@ export default function EventsPage() {
                         y2="24"
                         stroke="currentColor"
                         strokeWidth="1.5"
-                        className="text-white/15 group-hover:text-[#FF4655] transition-colors duration-200"
+                        className="text-slate-300 dark:text-white/15 group-hover:text-[#FF4655] transition-colors duration-200"
                       />
                     </svg>
                     {/* Right Edge */}
-                    <div className="absolute top-6 right-0 bottom-0 w-[1.5px] bg-white/15 group-hover:bg-[#FF4655] transition-colors duration-200" />
+                    <div className="absolute top-6 right-0 bottom-0 w-[1.5px] bg-slate-300 dark:bg-white/15 group-hover:bg-[#FF4655] transition-colors duration-200" />
                     {/* Bottom Edge */}
-                    <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-white/15 group-hover:bg-[#FF4655] transition-colors duration-200" />
+                    <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-slate-300 dark:bg-white/15 group-hover:bg-[#FF4655] transition-colors duration-200" />
                     {/* Left Edge */}
-                    <div className="absolute top-0 left-0 bottom-0 w-[1.5px] bg-white/15 group-hover:bg-[#FF4655] transition-colors duration-200" />
+                    <div className="absolute top-0 left-0 bottom-0 w-[1.5px] bg-slate-300 dark:bg-white/15 group-hover:bg-[#FF4655] transition-colors duration-200" />
                   </div>
 
                   {/* Image Container with matching chamfer */}
@@ -118,7 +118,7 @@ export default function EventsPage() {
                       alt={event.title}
                       className="w-full h-full object-cover filter contrast-110 group-hover:scale-105 transition-transform duration-700"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#121820] via-transparent to-black/30" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-white dark:from-[#121820] via-transparent to-black/30" />
 
                     {/* Status Badge */}
                     <div className="absolute top-3 left-3">
@@ -145,12 +145,12 @@ export default function EventsPage() {
                   {/* Card Body */}
                   <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                     <div>
-                      <h3 className="font-display uppercase text-2xl font-bold text-white group-hover:text-[#FF4655] transition-colors leading-tight mb-3">
+                      <h3 className="font-display uppercase text-2xl font-bold text-slate-900 dark:text-white group-hover:text-[#FF4655] transition-colors leading-tight mb-3">
                         {event.title}
                       </h3>
 
                       {/* Metadata Strip */}
-                      <div className="space-y-1.5 text-xs text-white/60 font-sans border-y border-white/5 py-3 mb-4">
+                      <div className="space-y-1.5 text-xs text-slate-600 dark:text-white/60 font-sans border-y border-slate-200 dark:border-white/5 py-3 mb-4">
                         <div className="flex items-center gap-2">
                           <Calendar className="w-3.5 h-3.5 text-[#FF4655] shrink-0" />
                           <span>{event.date}</span>
@@ -161,7 +161,7 @@ export default function EventsPage() {
                         </div>
                       </div>
 
-                      <p className="text-xs text-white/60 line-clamp-3 leading-relaxed">
+                      <p className="text-xs text-slate-600 dark:text-white/60 line-clamp-3 leading-relaxed">
                         {event.description}
                       </p>
                     </div>
@@ -181,9 +181,9 @@ export default function EventsPage() {
                           href={event.scoreUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-white/80 hover:text-white text-xs font-bold uppercase tracking-wider tactical-btn-chamfer cursor-pointer"
+                          className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-slate-700 hover:text-slate-950 dark:text-white/80 dark:hover:text-white text-xs font-bold uppercase tracking-wider tactical-btn-chamfer cursor-pointer"
                         >
-                          <Zap className="w-3 h-3 text-amber-400" />
+                          <Zap className="w-3 h-3 text-amber-500 dark:text-amber-400" />
                           <span>Portal Live Score</span>
                         </a>
                       )}
@@ -198,7 +198,7 @@ export default function EventsPage() {
         {/* ================= SECTION 02: COMPLETED ARCHIVES ================= */}
         {completedEvents && completedEvents.length > 0 && (
           <div>
-            <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-8">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-4 mb-8">
               <div className="flex items-center gap-3">
                 <span className="w-1.5 h-6 bg-slate-300 dark:bg-white/30" />
                 <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-wide uppercase text-slate-800 dark:text-white/80">
@@ -217,11 +217,11 @@ export default function EventsPage() {
                 return (
                   <div
                     key={event.slug}
-                    className="group relative bg-[#0e131b] clip-chamfer-card flex flex-col justify-between overflow-hidden opacity-90 hover:opacity-100 transition-all duration-300 shadow-xl"
+                    className="group relative bg-white dark:bg-[#0e131b] border border-slate-200/80 dark:border-transparent clip-chamfer-card flex flex-col justify-between overflow-hidden opacity-90 hover:opacity-100 transition-all duration-300 shadow-md hover:shadow-xl dark:shadow-xl"
                   >
                     {/* Continuous Tactical Outline IN FRONT OF IMAGE (z-index 30) */}
                     <div className="absolute inset-0 pointer-events-none z-30">
-                      <div className="absolute top-0 left-0 right-6 h-[1.5px] bg-white/15 group-hover:bg-white/40 transition-colors duration-200" />
+                      <div className="absolute top-0 left-0 right-6 h-[1.5px] bg-slate-300 dark:bg-white/15 group-hover:bg-[#FF4655] dark:group-hover:bg-white/40 transition-colors duration-200" />
                       <svg viewBox="0 0 24 24" className="w-6 h-6 absolute top-0 right-0 overflow-visible">
                         <line
                           x1="0"
@@ -230,12 +230,12 @@ export default function EventsPage() {
                           y2="24"
                           stroke="currentColor"
                           strokeWidth="1.5"
-                          className="text-white/15 group-hover:text-white/40 transition-colors duration-200"
+                          className="text-slate-300 dark:text-white/15 group-hover:text-[#FF4655] dark:group-hover:text-white/40 transition-colors duration-200"
                         />
                       </svg>
-                      <div className="absolute top-6 right-0 bottom-0 w-[1.5px] bg-white/15 group-hover:bg-white/40 transition-colors duration-200" />
-                      <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-white/15 group-hover:bg-white/40 transition-colors duration-200" />
-                      <div className="absolute top-0 left-0 bottom-0 w-[1.5px] bg-white/15 group-hover:bg-white/40 transition-colors duration-200" />
+                      <div className="absolute top-6 right-0 bottom-0 w-[1.5px] bg-slate-300 dark:bg-white/15 group-hover:bg-[#FF4655] dark:group-hover:bg-white/40 transition-colors duration-200" />
+                      <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-slate-300 dark:bg-white/15 group-hover:bg-[#FF4655] dark:group-hover:bg-white/40 transition-colors duration-200" />
+                      <div className="absolute top-0 left-0 bottom-0 w-[1.5px] bg-slate-300 dark:bg-white/15 group-hover:bg-[#FF4655] dark:group-hover:bg-white/40 transition-colors duration-200" />
                     </div>
 
                     {/* Image Container with Muted Grayscale Tone */}
@@ -245,7 +245,7 @@ export default function EventsPage() {
                         alt={event.title}
                         className="w-full h-full object-cover filter grayscale-[40%] contrast-105 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0e131b] via-transparent to-black/40" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-white dark:from-[#0e131b] via-transparent to-black/40" />
 
                       {/* Status Badge */}
                       <div className="absolute top-3 left-3">
@@ -272,23 +272,23 @@ export default function EventsPage() {
                     {/* Card Body */}
                     <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                       <div>
-                        <h3 className="font-display uppercase text-2xl font-bold text-white/90 group-hover:text-white transition-colors leading-tight mb-3">
+                        <h3 className="font-display uppercase text-2xl font-bold text-slate-900 dark:text-white/90 group-hover:text-[#FF4655] dark:group-hover:text-white transition-colors leading-tight mb-3">
                           {event.title}
                         </h3>
 
                         {/* Metadata Strip */}
-                        <div className="space-y-1.5 text-xs text-white/50 font-sans border-y border-white/5 py-3 mb-4">
+                        <div className="space-y-1.5 text-xs text-slate-600 dark:text-white/50 font-sans border-y border-slate-200 dark:border-white/5 py-3 mb-4">
                           <div className="flex items-center gap-2">
-                            <Calendar className="w-3.5 h-3.5 text-white/40 shrink-0" />
+                            <Calendar className="w-3.5 h-3.5 text-[#FF4655] dark:text-white/40 shrink-0" />
                             <span>{event.date}</span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <MapPin className="w-3.5 h-3.5 text-white/40 shrink-0" />
+                            <MapPin className="w-3.5 h-3.5 text-[#FF4655] dark:text-white/40 shrink-0" />
                             <span className="line-clamp-1">{event.location}</span>
                           </div>
                         </div>
 
-                        <p className="text-xs text-white/50 line-clamp-3 leading-relaxed">
+                        <p className="text-xs text-slate-600 dark:text-white/50 line-clamp-3 leading-relaxed">
                           {event.description}
                         </p>
                       </div>
@@ -308,14 +308,14 @@ export default function EventsPage() {
                             href={event.scoreUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-white/80 hover:text-white text-xs font-bold uppercase tracking-wider tactical-btn-chamfer cursor-pointer"
+                            className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-slate-800 hover:text-slate-950 dark:text-white/80 dark:hover:text-white text-xs font-bold uppercase tracking-wider tactical-btn-chamfer cursor-pointer"
                           >
-                            <Trophy className="w-3.5 h-3.5 text-amber-400" />
+                            <Trophy className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" />
                             <span>Portal Hasil Skor</span>
                           </a>
                         ) : (
-                          <div className="relative py-2.5 px-4 bg-white/5 text-center text-xs font-mono text-white/40 clip-chamfer-btn">
-                            <TacticalOutline variant="btn" className="text-white/10" />
+                          <div className="relative py-2.5 px-4 bg-slate-100 dark:bg-white/5 text-center text-xs font-mono text-slate-500 dark:text-white/40 clip-chamfer-btn">
+                            <TacticalOutline variant="btn" className="text-slate-300 dark:text-white/10" />
                             HASIL SKOR BELUM TERSEDIA
                           </div>
                         )}

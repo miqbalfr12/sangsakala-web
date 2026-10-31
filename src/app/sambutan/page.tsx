@@ -42,11 +42,11 @@ export default function SambutanPage() {
       {/* Main Container */}
       <div className="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-12 relative z-10 space-y-12">
         {/* ================= 1. BANNER / PHOTO IN TACTICAL FRAME ================= */}
-        <div className="relative bg-[#121820] p-2 sm:p-3 clip-chamfer-card shadow-2xl">
-          <TacticalOutline variant="card" className="text-white/20" />
+        <div className="relative bg-white dark:bg-[#121820] border border-slate-200/80 dark:border-transparent p-2 sm:p-3 clip-chamfer-card shadow-md dark:shadow-2xl">
+          <TacticalOutline variant="card" className="text-slate-300 dark:text-white/20" />
           {/* Top Corner Technical Accent */}
-          <div className="absolute top-3 right-8 font-mono text-[10px] text-white/50 bg-black/70 backdrop-blur-md px-2 py-0.5 clip-chamfer-btn z-20">
-            <TacticalOutline variant="btn" className="text-white/15" />
+          <div className="absolute top-3 right-8 font-mono text-[10px] text-slate-600 dark:text-white/50 bg-slate-100 dark:bg-black/70 backdrop-blur-md px-2 py-0.5 clip-chamfer-btn z-20 border border-slate-200/80 dark:border-transparent">
+            <TacticalOutline variant="btn" className="text-slate-300 dark:text-white/15" />
             01
           </div>
 
@@ -80,20 +80,20 @@ export default function SambutanPage() {
         </div>
 
         {/* ================= 2. SPEECH ARTICLE ================= */}
-        <article className="relative bg-[#121820]/80 backdrop-blur-md p-6 sm:p-12 clip-chamfer-card space-y-8 font-sans leading-relaxed text-white/80">
-          <TacticalOutline variant="card" className="text-white/15" />
+        <article className="relative bg-white dark:bg-[#121820]/80 border border-slate-200/80 dark:border-transparent backdrop-blur-md p-6 sm:p-12 clip-chamfer-card space-y-8 font-sans leading-relaxed text-slate-700 dark:text-white/80 shadow-md dark:shadow-xl">
+          <TacticalOutline variant="card" className="text-slate-300 dark:text-white/15" />
           {/* Greeting */}
-          <div className="border-b border-white/10 pb-6">
+          <div className="border-b border-slate-200 dark:border-white/10 pb-6">
             <p className="font-mono text-sm text-[#FF4655] tracking-wider uppercase mb-1">
               // OPENING_SALUTATION
             </p>
-            <p className="text-xl sm:text-2xl font-display uppercase tracking-wide text-white font-bold">
+            <p className="text-xl sm:text-2xl font-display uppercase tracking-wide text-slate-900 dark:text-white font-bold">
               Assalamu'alaikum Warahmatullahi Wabarakatuh
             </p>
           </div>
 
           <div className="space-y-6 text-sm sm:text-base leading-relaxed">
-            <p className="text-lg text-white font-semibold">
+            <p className="text-lg text-slate-900 dark:text-white font-semibold">
               Selamat datang di <span className="text-[#FF4655]">Sangsakala.com</span>.
             </p>
 
@@ -106,7 +106,7 @@ export default function SambutanPage() {
             </p>
 
             {/* Strategic Callout */}
-            <div className="border-l-2 border-[#FF4655] pl-4 py-1 text-white font-semibold">
+            <div className="border-l-2 border-[#FF4655] pl-4 py-1 text-slate-900 dark:text-white font-semibold">
               Sangsakala.com lahir untuk menjawab tantangan tersebut.
             </div>
 
@@ -115,10 +115,10 @@ export default function SambutanPage() {
             </p>
 
             {/* Iconic Quote Callout */}
-            <div className="my-8 relative bg-[#0B0E14] p-6 sm:p-8 clip-chamfer shadow-[0_0_30px_rgba(255,70,85,0.08)]">
-              <TacticalOutline variant="chamfer" className="text-[#FF4655]/60" />
-              <Quote className="w-8 h-8 text-[#FF4655]/30 mb-2" />
-              <blockquote className="font-display text-xl sm:text-2xl lg:text-3xl text-white font-bold uppercase tracking-wider leading-snug">
+            <div className="my-8 relative bg-slate-50 dark:bg-[#0B0E14] border border-slate-200/80 dark:border-transparent p-6 sm:p-8 clip-chamfer shadow-sm dark:shadow-[0_0_30px_rgba(255,70,85,0.08)]">
+              <TacticalOutline variant="chamfer" className="text-slate-300 dark:text-[#FF4655]/60" />
+              <Quote className="w-8 h-8 text-[#FF4655]/40 mb-2" />
+              <blockquote className="font-display text-xl sm:text-2xl lg:text-3xl text-slate-900 dark:text-white font-bold uppercase tracking-wider leading-snug">
                 "KAMI TIDAK HADIR UNTUK MENGIKUTI PERKEMBANGAN ZAMAN. KAMI HADIR UNTUK MEMIMPIN PERUBAHAN."
               </blockquote>
               <div className="mt-4 flex items-center gap-2 text-xs font-mono text-[#FF4655]">
@@ -135,7 +135,7 @@ export default function SambutanPage() {
               Kami juga meyakini bahwa olahraga, khususnya panahan tradisional, memiliki potensi besar untuk berkembang menjadi olahraga yang profesional, berwibawa, dan berdaya saing tinggi. Karena itu, kami berkomitmen untuk terus menghadirkan inovasi yang mampu mendukung para atlet, pelatih, klub, penyelenggara, dan seluruh pemangku kepentingan.
             </p>
 
-            <p className="font-semibold text-white">
+            <p className="font-semibold text-slate-900 dark:text-white">
               Perjalanan ini masih panjang.
             </p>
 
@@ -152,8 +152,8 @@ export default function SambutanPage() {
             </p>
 
             {/* Punchline Card */}
-            <div className="my-8 text-center bg-gradient-to-r from-transparent via-[#FF4655]/10 to-transparent border-y border-[#FF4655]/30 py-6 px-4">
-              <p className="font-display text-lg sm:text-2xl uppercase tracking-wider text-white font-bold">
+            <div className="my-8 text-center bg-slate-100 dark:bg-gradient-to-r dark:from-transparent dark:via-[#FF4655]/10 dark:to-transparent border-y border-slate-300 dark:border-[#FF4655]/30 py-6 px-4">
+              <p className="font-display text-lg sm:text-2xl uppercase tracking-wider text-slate-900 dark:text-white font-bold">
                 Mari bersama-sama membangun masa depan olahraga Indonesia yang lebih maju melalui teknologi.
               </p>
             </div>
@@ -162,30 +162,30 @@ export default function SambutanPage() {
               Semoga Allah SWT senantiasa meridhai setiap niat baik, memudahkan setiap langkah, dan menjadikan seluruh perjuangan ini sebagai amal yang bernilai ibadah serta membawa keberkahan bagi semua.
             </p>
 
-            <p className="font-semibold text-white">
+            <p className="font-semibold text-slate-900 dark:text-white">
               Wassalamu'alaikum Warahmatullahi Wabarakatuh.
             </p>
           </div>
 
           {/* ================= 3. SIGNATURE DISPATCH ================= */}
-          <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="pt-8 border-t border-slate-200 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2 text-xs font-mono text-emerald-400 mb-1">
+              <div className="flex items-center gap-2 text-xs font-mono text-emerald-600 dark:text-emerald-400 mb-1">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>OFFICIALLY VERIFIED DISPATCH</span>
               </div>
-              <h3 className="font-display text-2xl font-bold uppercase text-white tracking-wide">
+              <h3 className="font-display text-2xl font-bold uppercase text-slate-900 dark:text-white tracking-wide">
                 Alif Firmansyah
               </h3>
               <p className="text-xs font-mono text-[#FF4655] tracking-wider uppercase">
                 Founder & Initiator Sangsakala.com
               </p>
-              <p className="text-[11px] font-mono text-white/50 tracking-tight">
+              <p className="text-[11px] font-mono text-slate-500 dark:text-white/50 tracking-tight">
                 Ketua Pembina Yayasan Waluya Rahmat Insani Nusantara
               </p>
             </div>
 
-            <div className="text-left sm:text-right text-xs font-mono text-white/40">
+            <div className="text-left sm:text-right text-xs font-mono text-slate-500 dark:text-white/40">
               <p>YAYASAN WALUYA RAHMAT INSANI NUSANTARA</p>
               <p>KABUPATEN GARUT, JAWA BARAT</p>
             </div>
