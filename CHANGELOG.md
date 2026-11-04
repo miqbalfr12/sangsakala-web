@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.35.6] - 2026-11-04
+### Changed
+- feat(events): update THB Indonesia Horsebow Competition 2026 PDF
+
 ## [2.35.5] - 2026-10-31
 ### Changed
 - fix(theme): complete light mode styling for event countdown, sponsor marquee, and event gallery
