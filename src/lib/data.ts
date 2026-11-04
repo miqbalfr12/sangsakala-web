@@ -139,8 +139,7 @@ export const events: EventData[] = [
   status: "completed",
   scoreUrl: "https://indonesia-horsebow-competition-2026.sangsakala.com/",
   imageUrl: "/images/indonesian-horsebow.webp",
-  thbUrl:
-   "https://drive.google.com/file/d/1Sx8qwWznwG82bSlKzgEWgCx7yGBPq2dj/view?usp=drive_link",
+  thbUrl: "/documents/THB-INDONESIA-HORSEBOW-COMPETITION-2026.pdf",
   wagUrl: "https://chat.whatsapp.com/B6syLNyYb7W5ojCQSq09Jt",
   skPemenangUrl: "/documents/SK-PEMENANG-INDONESIA-HORSEBOW-COMPETITION-2026.pdf",
   documentationDriveUrl:
