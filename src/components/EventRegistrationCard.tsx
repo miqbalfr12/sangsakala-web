@@ -76,7 +76,7 @@ export default function EventRegistrationCard({ event }: EventRegistrationCardPr
           {event.categories
             .filter((cat) => !cat.isDemo || process.env.NEXT_PUBLIC_SHOW_DEMO === "true")
             .map((cat, idx) => {
-              const genderLabel = cat.gender === "L" ? "PA" : cat.gender === "P" ? "PI" : "ALL";
+              const genderLabel = cat.gender === "L" ? "L" : cat.gender === "P" ? "P" : "ALL";
 
               return (
                 <div

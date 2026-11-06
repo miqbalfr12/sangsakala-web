@@ -219,6 +219,8 @@ export const events: EventData[] = [
     price: 185000,
     gender: "L",
     maxAge: 9,
+    targetFaceType: "RING_6",
+    panahPerRambahan: 6,
    },
    {
     id: "u9-pi",
@@ -226,6 +228,8 @@ export const events: EventData[] = [
     price: 185000,
     gender: "P",
     maxAge: 9,
+    targetFaceType: "RING_6",
+    panahPerRambahan: 6,
    },
    {
     id: "u12-pa",
@@ -233,6 +237,8 @@ export const events: EventData[] = [
     price: 185000,
     gender: "L",
     maxAge: 12,
+    targetFaceType: "RING_6",
+    panahPerRambahan: 6,
    },
    {
     id: "u12-pi",
@@ -240,6 +246,8 @@ export const events: EventData[] = [
     price: 185000,
     gender: "P",
     maxAge: 12,
+    targetFaceType: "RING_6",
+    panahPerRambahan: 6,
    },
    {
     id: "u15-pa",
@@ -247,6 +255,8 @@ export const events: EventData[] = [
     price: 185000,
     gender: "L",
     maxAge: 15,
+    targetFaceType: "RING_6",
+    panahPerRambahan: 6,
    },
    {
     id: "u15-pi",
@@ -254,6 +264,8 @@ export const events: EventData[] = [
     price: 185000,
     gender: "P",
     maxAge: 15,
+    targetFaceType: "RING_6",
+    panahPerRambahan: 6,
    },
    {id: "dewasa-pa", name: "Dewasa Putra", price: 185000, gender: "L", targetFaceType: "RING_6", panahPerRambahan: 6},
    {id: "dewasa-pi", name: "Dewasa Putri", price: 185000, gender: "P", targetFaceType: "RING_6", panahPerRambahan: 6},

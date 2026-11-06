@@ -26,6 +26,9 @@ export async function getPublicEvents(): Promise<EventData[]> {
     }
 
     const json = await res.json();
+    if (json.success && Array.isArray(json.events) && json.events.length > 0) {
+      return json.events as EventData[];
+    }
     if (json.success && Array.isArray(json.data) && json.data.length > 0) {
       return json.data as EventData[];
     }
@@ -67,6 +70,9 @@ export async function getPublicEventBySlug(
     }
 
     const json = await res.json();
+    if (json.success && json.event) {
+      return json.event as EventData;
+    }
     if (json.success && json.data) {
       return json.data as EventData;
     }
