@@ -62,13 +62,13 @@ export function TacticalFooter() {
               </li>
               <li>
                 <a
-                  href="https://scoring-day-selekcab-garut-2026.sangsakala.com/"
+                  href="https://formasprov-jabar-2026.sangsakala.com/"
                   target="_blank"
                   rel="noreferrer"
                   className="hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1.5 text-slate-800 dark:text-white/90"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-[#FF4655] animate-ping" />
-                  <span>Portal Live Score Selekcab</span>
+                  <span>Portal Live Score FORMASPROV</span>
                   <ExternalLink className="w-3 h-3 text-[#FF4655]" />
                 </a>
               </li>

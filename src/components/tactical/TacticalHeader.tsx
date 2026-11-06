@@ -56,9 +56,9 @@ export function TacticalHeader() {
           {/* Theme Toggle (Light / Dark / Auto) */}
           <ThemeToggle />
 
-          {/* Live Score Shortcut (Event Terdekat / Berlangsung) */}
+          {/* Live Score Shortcut (Event Terdekat / Berlangsung: FORMASPROV Jabar 2026) */}
           <a
-            href="https://scoring-day-selekcab-garut-2026.sangsakala.com/"
+            href="https://formasprov-jabar-2026.sangsakala.com/"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-800 dark:text-white tactical-btn-chamfer-red transition-all duration-200"
@@ -84,7 +84,7 @@ export function TacticalHeader() {
           <ThemeToggle />
 
           <a
-            href="https://scoring-day-selekcab-garut-2026.sangsakala.com/"
+            href="https://formasprov-jabar-2026.sangsakala.com/"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-mono font-bold uppercase text-slate-800 dark:text-white tactical-btn-chamfer-red"
@@ -124,7 +124,7 @@ export function TacticalHeader() {
 
           <div className="pt-4 border-t border-slate-200 dark:border-white/10 space-y-2">
             <a
-              href="https://scoring-day-selekcab-garut-2026.sangsakala.com/"
+              href="https://formasprov-jabar-2026.sangsakala.com/"
               target="_blank"
               rel="noreferrer"
               onClick={() => setMobileOpen(false)}
@@ -134,7 +134,7 @@ export function TacticalHeader() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF4655] opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FF4655]"></span>
               </span>
-              <span>PORTAL LIVE SCORE SELEKCAB</span>
+              <span>PORTAL LIVE SCORE FORMASPROV</span>
             </a>
 
             <Link

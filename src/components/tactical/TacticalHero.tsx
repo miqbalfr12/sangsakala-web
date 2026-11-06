@@ -114,7 +114,7 @@ export function TacticalHero({
 
           {/* Secondary Action: Portal Live Score Event Terdekat / Berlangsung */}
           <a
-            href="https://scoring-day-selekcab-garut-2026.sangsakala.com/"
+            href="https://formasprov-jabar-2026.sangsakala.com/"
             target="_blank"
             rel="noreferrer"
             className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-slate-800 dark:text-white text-xs sm:text-sm font-bold uppercase tracking-widest tactical-btn-chamfer-red transition-all duration-200 cursor-pointer active:scale-95"
@@ -123,7 +123,7 @@ export function TacticalHero({
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF4655] opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#FF4655]"></span>
             </span>
-            <span>PORTAL LIVE SCORE SELEKCAB</span>
+            <span>PORTAL LIVE SCORE FORMASPROV</span>
           </a>
         </div>
 
