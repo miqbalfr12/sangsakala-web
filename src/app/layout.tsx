@@ -17,16 +17,49 @@ export const metadata: Metadata = {
  description:
   "Tingkatkan pengalaman kompetisi panahan Anda! Platform nomor satu untuk registrasi kejuaraan panahan tradisional / horsebow, live scoring real-time FESPATI, dan manajemen turnamen terintegrasi.",
  keywords: [
-  "panahan",
+  // Brand & Inti Platform
+  "sangsakala",
+  "sangsakala archery",
+  "sangsakala live score",
+  "sangsakala event",
+  "sistem panahan sangsakala",
+
+  // Regulasi & Federasi Panahan
+  "fespati",
+  "fespati indonesia",
+  "aturan lomba fespati",
+  "scoring day fespati",
+  "selekcab fespati",
+  "kejurnas fespati",
+  "kormi panahan tradisional",
+
+  // Jenis Busur & Disiplin
   "horsebow",
   "panahan tradisional",
-  "fespati",
-  "live scoring panahan",
+  "panahan berkuda",
+  "panahan jemparingan",
+  "busur horsebow indonesia",
+  "target face fespati",
+  "ring 6 fespati",
+  "target puta panahan",
+
+  // Event, Kejuaraan, & Pendaftaran
   "kejuaraan panahan",
-  "sangsakala",
+  "lomba panahan horsebow",
   "turnamen panahan indonesia",
-  "scoring day fespati",
-  "horsebow indonesia",
+  "jadwal lomba panahan 2026",
+  "pendaftaran lomba panahan",
+  "ihc 2026",
+  "indonesia horsebow competition",
+
+  // Scoring & Manajemen Pertandingan
+  "live scoring panahan",
+  "aplikasi panahan",
+  "software scoring panahan",
+  "bracket panahan",
+  "rekap skor panahan",
+  "leaderboard panahan horsebow",
+  "kalkulator fespati",
  ],
  authors: [{ name: "Sangsakala Team", url: "https://sangsakala.com" }],
  creator: "Sangsakala",

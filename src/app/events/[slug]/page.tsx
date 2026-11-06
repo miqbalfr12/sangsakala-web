@@ -39,6 +39,18 @@ export async function generateMetadata({
   return {
     title: `${event.title} | Sangsakala`,
     description: (event.description || "").substring(0, 150) + "...",
+    keywords: [
+      event.title,
+      `lomba panahan ${event.title}`,
+      `jadwal ${event.title}`,
+      `pendaftaran ${event.title}`,
+      `panahan ${event.location || "indonesia"}`,
+      "horsebow",
+      "panahan tradisional",
+      "fespati",
+      "live scoring fespati",
+      "sangsakala archery",
+    ],
     alternates: {
       canonical: `https://sangsakala.com/events/${event.slug}`,
     },
