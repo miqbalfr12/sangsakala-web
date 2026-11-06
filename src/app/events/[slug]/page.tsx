@@ -9,6 +9,7 @@ import EventRegistrationCard from "@/components/EventRegistrationCard";
 import { Calendar, MapPin, ChevronRight, FileText, MessageCircle, Trophy, Zap, ShieldCheck, Award, FolderArchive } from "lucide-react";
 import { TacticalOutline } from "@/components/tactical/TacticalOutline";
 import { TacticalEventGallery } from "@/components/tactical/TacticalEventGallery";
+import { EventLockOverlay } from "@/components/EventLockOverlay";
 
 export const revalidate = 3600; // ISR 1 Jam
 
@@ -143,6 +144,13 @@ export default async function EventDetailPage({
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#080B10] text-[#0F172A] dark:text-[#ECE8E1] relative overflow-hidden select-none pb-24 transition-colors duration-200">
+      {event.lock?.isLocked && (
+        <EventLockOverlay
+          slug={event.slug}
+          eventName={event.title}
+          lock={event.lock}
+        />
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdEvent) }}

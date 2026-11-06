@@ -47,6 +47,11 @@ export interface EventData {
  skPemenangUrl?: string; // Link akses Surat Keputusan (SK) Pemenang resmi
  documentationPhotos?: EventDocumentationPhoto[]; // Foto dokumentasi resmi kejuaraan
  documentationDriveUrl?: string; // Link folder Google Drive dokumentasi lengkap
+ lock?: {
+  isLocked: boolean;
+  message?: string;
+  bypassKey?: string;
+ };
 }
 
 export interface EventDocumentationPhoto {
