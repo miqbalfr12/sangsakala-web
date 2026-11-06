@@ -65,7 +65,7 @@ export const metadata: Metadata = {
  creator: "Sangsakala",
  publisher: "Sangsakala Indonesia",
  alternates: {
-  canonical: "https://sangsakala.com",
+  canonical: "./",
  },
  icons: {
   icon: "/icons/icon-192x192.png",
@@ -120,21 +120,40 @@ export const metadata: Metadata = {
 
 const jsonLdOrg = {
  "@context": "https://schema.org",
- "@type": "SportsOrganization",
- name: "Sangsakala",
- url: "https://sangsakala.com",
- logo: "https://sangsakala.com/icons/icon-512x512.png",
- description:
-  "Platform ekosistem turnamen panahan tradisional horsebow, registrasi kontingen, dan live scoring real-time FESPATI di Indonesia.",
- address: {
-  "@type": "PostalAddress",
-  addressCountry: "ID",
- },
- contactPoint: {
-  "@type": "ContactPoint",
-  contactType: "Customer Support",
-  url: "https://sangsakala.com",
- },
+ "@graph": [
+  {
+   "@type": "SportsOrganization",
+   "@id": "https://sangsakala.com/#organization",
+   name: "Sangsakala",
+   url: "https://sangsakala.com",
+   logo: "https://sangsakala.com/icons/icon-512x512.png",
+   description:
+    "Platform ekosistem turnamen panahan tradisional horsebow, registrasi kontingen, dan live scoring real-time FESPATI di Indonesia.",
+   address: {
+    "@type": "PostalAddress",
+    addressCountry: "ID",
+   },
+   contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "Customer Support",
+    url: "https://sangsakala.com",
+   },
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://sangsakala.com/#website",
+   url: "https://sangsakala.com",
+   name: "Sangsakala",
+   publisher: {
+    "@id": "https://sangsakala.com/#organization",
+   },
+   potentialAction: {
+    "@type": "SearchAction",
+    target: "https://sangsakala.com/events?q={search_term_string}",
+    "query-input": "required name=search_term_string",
+   },
+  },
+ ],
 };
 
 export default function RootLayout({children}: {children: React.ReactNode}) {

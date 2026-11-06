@@ -3,7 +3,7 @@ import { Shield, RefreshCw, AlertTriangle, CheckCircle2, Clock, CreditCard, Buil
 import { TacticalOutline } from "@/components/tactical/TacticalOutline";
 
 export const metadata = {
-  title: "Kebijakan Refund | Sangsakala",
+  title: "Kebijakan Refund",
   description:
     "Ketentuan pengembalian dana dan pembatalan tiket turnamen Sangsakala.com di bawah naungan Yayasan Waluya Rahmat Insani Nusantara.",
 };

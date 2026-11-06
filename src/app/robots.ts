@@ -15,6 +15,6 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: 'https://sangsakala.com/sitemap.xml',
-    host: 'https://sangsakala.com',
+    host: 'sangsakala.com',
   };
 }

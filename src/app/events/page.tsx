@@ -1,10 +1,23 @@
 import { getEventPhase } from "@/lib/data";
 import { getPublicEvents } from "@/lib/apiEvents";
 import Link from "next/link";
+import { Metadata } from "next";
 import { Calendar, MapPin, ArrowRight, Zap, Trophy, ShieldCheck, Archive } from "lucide-react";
 import { TacticalOutline } from "@/components/tactical/TacticalOutline";
 
 export const revalidate = 3600; // ISR 1 Jam
+
+export const metadata: Metadata = {
+  title: "Agenda Kejuaraan Panahan & Turnamen Horsebow",
+  description:
+    "Jadwal lengkap kejuaraan panahan tradisional horsebow di Indonesia, pendaftaran kontingen resmi FESPATI, dan leaderboard klasemen live.",
+  openGraph: {
+    title: "Agenda Kejuaraan Panahan & Turnamen Horsebow",
+    description:
+      "Jadwal lengkap kejuaraan panahan tradisional horsebow di Indonesia, pendaftaran kontingen resmi FESPATI, dan leaderboard klasemen live.",
+    url: "https://sangsakala.com/events",
+  },
+};
 
 export default async function EventsPage() {
   const events = await getPublicEvents();
@@ -18,8 +31,31 @@ export default async function EventsPage() {
     .filter((e) => getEventPhase(e).phase === "completed" || e.status === "completed")
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Beranda",
+        item: "https://sangsakala.com",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Agenda Kejuaraan",
+        item: "https://sangsakala.com/events",
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#080B10] text-[#0F172A] dark:text-[#ECE8E1] relative overflow-hidden select-none pb-24 transition-colors duration-200">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Background Grid & Watermark */}
       <div className="absolute inset-0 tactical-grid opacity-30 pointer-events-none" />
       <div className="absolute right-8 top-16 hidden lg:block text-right pointer-events-none">

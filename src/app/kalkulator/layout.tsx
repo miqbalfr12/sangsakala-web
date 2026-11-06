@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Kalkulator Waktu & Logistik Turnamen Panahan FESPATI | Sangsakala",
+  title: "Kalkulator Waktu & Logistik Turnamen Panahan FESPATI",
   description:
     "Simulasi cerdas alur waktu kualifikasi dan eliminasi, estimasi kebutuhan bantalan, target face, wasit, dan anggaran penyelenggaraan turnamen panahan FORPROV FESPATI 2026.",
   openGraph: {
-    title: "Kalkulator Waktu & Logistik Turnamen Panahan FESPATI | Sangsakala",
+    title: "Kalkulator Waktu & Logistik Turnamen Panahan FESPATI",
     description:
       "Simulasi cerdas alur waktu kualifikasi dan eliminasi, kapasitas bantalan, jadwal kronologis, dan anggaran turnamen panahan.",
     url: "https://sangsakala.com/kalkulator",

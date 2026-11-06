@@ -3,7 +3,7 @@ import { Shield, Lock, Eye, Database, Server, UserCheck, Building } from "lucide
 import { TacticalOutline } from "@/components/tactical/TacticalOutline";
 
 export const metadata = {
-  title: "Kebijakan Privasi | Sangsakala",
+  title: "Kebijakan Privasi",
   description:
     "Kebijakan privasi dan pelindungan data pribadi pengguna Sangsakala.com di bawah naungan Yayasan Waluya Rahmat Insani Nusantara sesuai UU PDP.",
 };

@@ -1,5 +1,18 @@
 import { donations } from '@/lib/data';
 import Link from 'next/link';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: "Donasi & Dukungan Pembinaan Panahan",
+  description:
+    "Salurkan donasi Anda untuk mendukung program kesehatan, pembinaan atlet, dan pendidikan olahraga sunnah panahan tradisional bersama Yayasan Waluya Rahmat Insani Nusantara.",
+  openGraph: {
+    title: "Donasi & Dukungan Pembinaan Panahan",
+    description:
+      "Dukung program sosial dan pembinaan atlet panahan tradisional horsebow Yayasan Waluya Rahmat Insani Nusantara.",
+    url: "https://sangsakala.com/donasi",
+  },
+};
 
 export default function DonasiPage() {
   return (

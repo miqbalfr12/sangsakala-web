@@ -3,10 +3,10 @@ import { Quote, ShieldCheck, Sparkles } from "lucide-react";
 import { TacticalOutline } from "@/components/tactical/TacticalOutline";
 
 export const metadata = {
-  title: "Sambutan Founder | Sangsakala",
+  title: "Sambutan Founder",
   description: "Sambutan Founder dan Initiator Sangsakala.com",
   openGraph: {
-    title: "Sambutan Founder | Sangsakala",
+    title: "Sambutan Founder",
     description: "Sambutan Founder dan Initiator Sangsakala.com",
   },
 };

@@ -3,7 +3,7 @@ import { Shield, FileText, CheckCircle2, AlertTriangle, CreditCard, Building, Sc
 import { TacticalOutline } from "@/components/tactical/TacticalOutline";
 
 export const metadata = {
-  title: "Syarat & Ketentuan | Sangsakala",
+  title: "Syarat & Ketentuan",
   description:
     "Syarat dan ketentuan resmi penggunaan platform Sangsakala.com di bawah naungan Yayasan Waluya Rahmat Insani Nusantara.",
 };

@@ -2,7 +2,7 @@ import { Shield, Target, Award, HeartHandshake, Phone, Mail, MapPin, ExternalLin
 import { TacticalOutline } from "@/components/tactical/TacticalOutline";
 
 export const metadata = {
-  title: "Tentang Kami | Sangsakala",
+  title: "Tentang Kami",
   description: "Profil Yayasan WALUYA RAHMAT INSANI NUSANTARA dan Platform Sangsakala.com",
 };
 

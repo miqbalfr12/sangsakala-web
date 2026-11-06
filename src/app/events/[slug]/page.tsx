@@ -37,7 +37,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${event.title} | Sangsakala`,
+    title: event.title,
     description: (event.description || "").substring(0, 150) + "...",
     keywords: [
       event.title,
@@ -55,14 +55,14 @@ export async function generateMetadata({
       canonical: `https://sangsakala.com/events/${event.slug}`,
     },
     openGraph: {
-      title: `${event.title} | Sangsakala`,
+      title: event.title,
       description: (event.description || "").substring(0, 150) + "...",
       url: `https://sangsakala.com/events/${event.slug}`,
       images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${event.title} | Sangsakala`,
+      title: event.title,
       description: (event.description || "").substring(0, 150) + "...",
       images: [ogImage],
     },
@@ -116,11 +116,40 @@ export default async function EventDetailPage({
     },
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Beranda",
+        item: "https://sangsakala.com",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Agenda Kejuaraan",
+        item: "https://sangsakala.com/events",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: event.title,
+        item: `https://sangsakala.com/events/${event.slug}`,
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#080B10] text-[#0F172A] dark:text-[#ECE8E1] relative overflow-hidden select-none pb-24 transition-colors duration-200">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdEvent) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       {/* Background Grid & Watermark */}
       <div className="absolute inset-0 tactical-grid opacity-30 pointer-events-none" />
