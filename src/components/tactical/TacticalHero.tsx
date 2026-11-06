@@ -13,7 +13,7 @@ interface TacticalHeroProps {
 
 export function TacticalHero({
   videoUrl,
-  posterUrl = "/indonesia-horsebow-competition-2026.png",
+  posterUrl = "/images/indonesia-horsebow-competition-2026.png",
 }: TacticalHeroProps) {
   const { ref: statsRef, isInView: statsVisible } = useInView({ threshold: 0.2 });
 
