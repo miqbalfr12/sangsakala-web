@@ -34,7 +34,7 @@ export function TacticalHero({
           </video>
         ) : (
           <div
-            className="w-full h-full bg-no-repeat bg-contain bg-center opacity-25 dark:opacity-30 filter drop-shadow-[0_0_40px_rgba(212,175,55,0.25)] scale-90 sm:scale-75 transition-transform duration-1000"
+            className="w-full h-full bg-no-repeat bg-contain bg-center opacity-20 dark:opacity-25 filter grayscale contrast-125 scale-125 sm:scale-110 lg:scale-100 transition-transform duration-1000"
             style={{
               backgroundImage: `url('${posterUrl}')`,
             }}
