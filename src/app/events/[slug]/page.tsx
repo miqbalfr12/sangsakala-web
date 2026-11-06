@@ -39,7 +39,17 @@ export async function generateMetadata({
   return {
     title: `${event.title} | Sangsakala`,
     description: (event.description || "").substring(0, 150) + "...",
+    alternates: {
+      canonical: `https://sangsakala.com/events/${event.slug}`,
+    },
     openGraph: {
+      title: `${event.title} | Sangsakala`,
+      description: (event.description || "").substring(0, 150) + "...",
+      url: `https://sangsakala.com/events/${event.slug}`,
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
       title: `${event.title} | Sangsakala`,
       description: (event.description || "").substring(0, 150) + "...",
       images: [ogImage],
@@ -59,8 +69,47 @@ export default async function EventDetailPage({
     notFound();
   }
 
+  const jsonLdEvent = {
+    "@context": "https://schema.org",
+    "@type": "SportsEvent",
+    name: event.title,
+    description: event.description || `${event.title} - Kejuaraan Panahan Tradisional Horsebow`,
+    startDate: event.date || new Date().toISOString(),
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    location: {
+      "@type": "Place",
+      name: event.location || "Venue Kejuaraan Panahan",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: event.location || "Indonesia",
+        addressCountry: "ID",
+      },
+    },
+    image: [
+      event.imageUrl || "https://sangsakala.com/images/og-default.jpg",
+    ],
+    organizer: {
+      "@type": "Organization",
+      name: "Sangsakala / Panitia Pelaksana Kejuaraan",
+      url: "https://sangsakala.com",
+    },
+    offers: {
+      "@type": "Offer",
+      url: `https://sangsakala.com/events/${event.slug}`,
+      price: event.categories?.[0]?.price ? String(event.categories[0].price) : "0",
+      priceCurrency: "IDR",
+      availability: "https://schema.org/InStock",
+      validFrom: new Date().toISOString(),
+    },
+  };
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#080B10] text-[#0F172A] dark:text-[#ECE8E1] relative overflow-hidden select-none pb-24 transition-colors duration-200">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdEvent) }}
+      />
       {/* Background Grid & Watermark */}
       <div className="absolute inset-0 tactical-grid opacity-30 pointer-events-none" />
       <div className="absolute right-6 top-20 hidden lg:block text-right pointer-events-none">

@@ -9,10 +9,31 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { PwaRegister } from "@/components/PwaRegister";
 
 export const metadata: Metadata = {
- metadataBase: new URL('https://www.sangsakala.com'),
- title: "Sangsakala | Live Scoring & Horsebow Competition Management System",
+ metadataBase: new URL('https://sangsakala.com'),
+ title: {
+  default: "Sangsakala | Live Scoring & Horsebow Competition Management System",
+  template: "%s | Sangsakala",
+ },
  description:
-  "Tingkatkan pengalaman kompetisi panahan Anda! Sistem registrasi kolektif yang mudah, live scoring akurat, dan informasi kejuaraan horsebow terlengkap di Indonesia.",
+  "Tingkatkan pengalaman kompetisi panahan Anda! Platform nomor satu untuk registrasi kejuaraan panahan tradisional / horsebow, live scoring real-time FESPATI, dan manajemen turnamen terintegrasi.",
+ keywords: [
+  "panahan",
+  "horsebow",
+  "panahan tradisional",
+  "fespati",
+  "live scoring panahan",
+  "kejuaraan panahan",
+  "sangsakala",
+  "turnamen panahan indonesia",
+  "scoring day fespati",
+  "horsebow indonesia",
+ ],
+ authors: [{ name: "Sangsakala Team", url: "https://sangsakala.com" }],
+ creator: "Sangsakala",
+ publisher: "Sangsakala Indonesia",
+ alternates: {
+  canonical: "https://sangsakala.com",
+ },
  icons: {
   icon: "/icons/icon-192x192.png",
   shortcut: "/icons/icon-192x192.png",
@@ -27,11 +48,59 @@ export const metadata: Metadata = {
  openGraph: {
   title: "Sangsakala | Live Scoring & Horsebow Competition Management System",
   description:
-   "Tingkatkan pengalaman kompetisi panahan Anda! Sistem registrasi kolektif yang mudah, live scoring akurat, dan informasi kejuaraan horsebow terlengkap di Indonesia.",
+   "Platform nomor satu untuk registrasi kejuaraan panahan tradisional / horsebow, live scoring real-time FESPATI, dan manajemen turnamen terintegrasi.",
   url: "https://sangsakala.com",
   siteName: "Sangsakala",
   locale: "id_ID",
   type: "website",
+  images: [
+   {
+    url: "/images/og-default.jpg",
+    width: 1200,
+    height: 630,
+    alt: "Sangsakala - Platform Panahan Tradisional & Live Scoring",
+   },
+  ],
+ },
+ twitter: {
+  card: "summary_large_image",
+  title: "Sangsakala | Live Scoring & Horsebow Competition Management System",
+  description:
+   "Platform registrasi kejuaraan panahan tradisional / horsebow & live scoring real-time FESPATI terlengkap di Indonesia.",
+  images: ["/images/og-default.jpg"],
+ },
+ verification: {
+  google: "google50e522889eaa6fc0.html",
+ },
+ robots: {
+  index: true,
+  follow: true,
+  googleBot: {
+   index: true,
+   follow: true,
+   "max-video-preview": -1,
+   "max-image-preview": "large",
+   "max-snippet": -1,
+  },
+ },
+};
+
+const jsonLdOrg = {
+ "@context": "https://schema.org",
+ "@type": "SportsOrganization",
+ name: "Sangsakala",
+ url: "https://sangsakala.com",
+ logo: "https://sangsakala.com/icons/icon-512x512.png",
+ description:
+  "Platform ekosistem turnamen panahan tradisional horsebow, registrasi kontingen, dan live scoring real-time FESPATI di Indonesia.",
+ address: {
+  "@type": "PostalAddress",
+  addressCountry: "ID",
+ },
+ contactPoint: {
+  "@type": "ContactPoint",
+  contactType: "Customer Support",
+  url: "https://sangsakala.com",
  },
 };
 
@@ -54,6 +123,10 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
       <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap"
         rel="stylesheet"
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdOrg) }}
       />
     </head>
     <body className="min-h-full flex flex-col font-sans bg-background text-foreground transition-colors duration-200">
