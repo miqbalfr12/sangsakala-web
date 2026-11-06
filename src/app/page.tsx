@@ -23,7 +23,7 @@ export default async function Home() {
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] dark:bg-[#080B10] text-[#0F172A] dark:text-[#ECE8E1] transition-colors duration-200">
       {/* 1. VALORANT-INSPIRED TACTICAL HERO SECTION */}
       <TacticalHero
-        posterUrl="/images/indonesia-horsebow-competition-2026.png"
+        posterUrl="/images/sangsakala-monogram.png"
       />
 
       {/* 2. TACTICAL TOURNAMENT AGENDA & COMPLETED ARCHIVES (02_OFFICIAL_COMPETITIONS) */}
