@@ -154,11 +154,16 @@ export default function SambutanPage() {
               Kami berharap setiap langkah yang kami tempuh mendapatkan ridha Allah SWT, serta seluruh ikhtiar yang dilakukan melalui Sangsakala.com dapat menjadi jalan kebaikan, memberikan manfaat bagi banyak orang, dan menghadirkan keberkahan bagi kita semua.
             </p>
 
-            {/* Punchline Card */}
-            <div className="my-8 text-center bg-slate-100 dark:bg-slate-900/60 border-y border-slate-300 dark:border-[#FF4655]/40 py-6 px-4 rounded-lg">
-              <p className="font-display text-lg sm:text-2xl uppercase tracking-wider text-slate-900 dark:text-white font-bold">
+            {/* Punchline Card with Tactical Chamfer & Outline */}
+            <div className="my-8 relative bg-slate-50 dark:bg-[#0B0E14] border border-slate-200/80 dark:border-transparent p-6 sm:p-8 clip-chamfer shadow-sm dark:shadow-[0_0_30px_rgba(255,70,85,0.08)] text-center">
+              <TacticalOutline variant="chamfer" className="text-slate-300 dark:text-[#FF4655]/60" />
+              <p className="font-display text-lg sm:text-2xl uppercase tracking-wider text-slate-900 dark:text-white font-bold leading-snug">
                 Mari bersama-sama membangun masa depan olahraga Indonesia yang lebih maju melalui teknologi.
               </p>
+              <div className="mt-3 flex items-center justify-center gap-2 text-xs font-mono text-[#FF4655]">
+                <span className="w-1.5 h-1.5 bg-[#FF4655]" />
+                <span>SHARED VISION // INDONESIA HORSEBOW</span>
+              </div>
             </div>
 
             <p className="text-justify">
