@@ -1,5 +1,6 @@
 "use server";
-import {events} from "@/lib/data";
+import { events } from "@/lib/data";
+import { getPublicEventBySlug } from "@/lib/apiEvents";
 import { headers } from "next/headers";
 
 // [SPAM PREVENTION] In-memory Rate Limiter
@@ -71,7 +72,10 @@ export async function submitRegistration(data: any) {
   });
 
   // [SECURITY PATCH] Recalculate totalPrice securely on server
-  const event = events.find((e) => e.slug === data.eventSlug);
+  let event = await getPublicEventBySlug(data.eventSlug, { noStore: true });
+  if (!event) {
+    event = events.find((e) => e.slug === data.eventSlug) || null;
+  }
   if (event) {
    let secureTotalPrice = 0;
    data.participants.forEach((p: any) => {

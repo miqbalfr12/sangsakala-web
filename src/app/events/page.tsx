@@ -1,11 +1,14 @@
-import { events, getEventPhase } from "@/lib/data";
+import { getEventPhase } from "@/lib/data";
+import { getPublicEvents } from "@/lib/apiEvents";
 import Link from "next/link";
 import { Calendar, MapPin, ArrowRight, Zap, Trophy, ShieldCheck, Archive } from "lucide-react";
 import { TacticalOutline } from "@/components/tactical/TacticalOutline";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600; // ISR 1 Jam
 
-export default function EventsPage() {
+export default async function EventsPage() {
+  const events = await getPublicEvents();
+
   // Sort descending by event date so the newest event appears on the left
   const activeEvents = events
     .filter((e) => getEventPhase(e).phase !== "completed")

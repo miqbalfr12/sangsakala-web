@@ -69,7 +69,7 @@ export function TacticalFeaturesSection({ motionVideoUrl, youtubeVideoId }: Tact
         >
           <div className="flex items-center gap-2 text-xs font-mono text-[#FF4655] tracking-widest uppercase mb-3">
             <span className="w-2 h-2 bg-[#FF4655]" />
-            <span>// 01_TECHNOLOGY_ARCHITECTURE</span>
+            <span>// 04_TECHNOLOGY_ARCHITECTURE</span>
           </div>
           <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight uppercase text-slate-900 dark:text-white leading-[0.95] mb-6">
             {headerVisible ? (

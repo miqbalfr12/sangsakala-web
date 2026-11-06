@@ -155,7 +155,7 @@ export default function SambutanPage() {
             </p>
 
             {/* Punchline Card */}
-            <div className="my-8 text-center bg-slate-100 dark:bg-gradient-to-r dark:from-transparent dark:via-[#FF4655]/10 dark:to-transparent border-y border-slate-300 dark:border-[#FF4655]/30 py-6 px-4">
+            <div className="my-8 text-center bg-slate-100 dark:bg-slate-900/60 border-y border-slate-300 dark:border-[#FF4655]/40 py-6 px-4 rounded-lg">
               <p className="font-display text-lg sm:text-2xl uppercase tracking-wider text-slate-900 dark:text-white font-bold">
                 Mari bersama-sama membangun masa depan olahraga Indonesia yang lebih maju melalui teknologi.
               </p>

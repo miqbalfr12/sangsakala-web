@@ -1,10 +1,12 @@
 import { MultiStepForm } from '@/components/registration/MultiStepForm';
-import { events } from '@/lib/data';
+import { getPublicEventBySlug } from '@/lib/apiEvents';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { ChevronRight, Calendar, MapPin, ShieldCheck, Zap, Lock } from 'lucide-react';
 import { TacticalOutline } from '@/components/tactical/TacticalOutline';
+
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   searchParams,
@@ -12,7 +14,7 @@ export async function generateMetadata({
   searchParams: Promise<{ event: string }>
 }): Promise<Metadata> {
   const resolvedParams = await searchParams;
-  const event = events.find(e => e.slug === resolvedParams.event);
+  const event = await getPublicEventBySlug(resolvedParams.event, { noStore: true });
 
   if (!event) return {};
 
@@ -40,7 +42,7 @@ export default async function RegistrationPage({
   searchParams: Promise<{ event: string }>
 }) {
   const resolvedParams = await searchParams;
-  const event = events.find(e => e.slug === resolvedParams.event);
+  const event = await getPublicEventBySlug(resolvedParams.event, { noStore: true });
   
   if (!event || event.status === 'completed') {
     notFound();

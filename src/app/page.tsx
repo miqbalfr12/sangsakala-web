@@ -1,12 +1,15 @@
-import { events, getEventPhase } from "@/lib/data";
+import { getEventPhase } from "@/lib/data";
+import { getPublicEvents } from "@/lib/apiEvents";
 import { TacticalHero } from "@/components/tactical/TacticalHero";
 import { TacticalFounderSection } from "@/components/tactical/TacticalFounderSection";
 import { TacticalEventSection } from "@/components/tactical/TacticalEventSection";
 import { TacticalFeaturesSection } from "@/components/tactical/TacticalFeaturesSection";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600; // ISR 1 Jam
 
-export default function Home() {
+export default async function Home() {
+  const events = await getPublicEvents();
+
   // Sort descending by event date so the newest event appears on the left
   const upcomingEvents = events
     .filter((e) => getEventPhase(e).phase !== "completed")
@@ -23,17 +26,17 @@ export default function Home() {
         posterUrl="/indonesia-horsebow-competition-2026.png"
       />
 
-      {/* 2. REALTIME TECHNOLOGY & VIDEO MOTION CONTAINER (01_TECHNOLOGY_ARCHITECTURE) */}
-      <TacticalFeaturesSection youtubeVideoId="Q6MNbRgJeCM" />
-
-      {/* 3. TACTICAL TOURNAMENT AGENDA & COMPLETED ARCHIVES (02_OFFICIAL_COMPETITIONS) */}
+      {/* 2. TACTICAL TOURNAMENT AGENDA & COMPLETED ARCHIVES (02_OFFICIAL_COMPETITIONS) */}
       <TacticalEventSection
         events={upcomingEvents}
         completedEvents={completedEvents}
       />
 
-      {/* 4. SAMBUTAN FOUNDER SECTION (DIBAWAH ARSIP) */}
+      {/* 3. SAMBUTAN FOUNDER SECTION (DIBAWAH ARSIP) */}
       <TacticalFounderSection />
+
+      {/* 4. REALTIME TECHNOLOGY & VIDEO MOTION CONTAINER (01_TECHNOLOGY_ARCHITECTURE) */}
+      <TacticalFeaturesSection youtubeVideoId="Q6MNbRgJeCM" />
     </div>
   );
 }

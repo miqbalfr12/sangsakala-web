@@ -1,4 +1,4 @@
-import { events } from "@/lib/data";
+import { getPublicEvents, getPublicEventBySlug } from "@/lib/apiEvents";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Metadata } from "next";
@@ -10,13 +10,22 @@ import { Calendar, MapPin, ChevronRight, FileText, MessageCircle, Trophy, Zap, S
 import { TacticalOutline } from "@/components/tactical/TacticalOutline";
 import { TacticalEventGallery } from "@/components/tactical/TacticalEventGallery";
 
+export const revalidate = 3600; // ISR 1 Jam
+
+export async function generateStaticParams() {
+  const events = await getPublicEvents();
+  return events.map((event) => ({
+    slug: event.slug,
+  }));
+}
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const resolvedParams = await params;
-  const event = events.find((e) => e.slug === resolvedParams.slug);
+  const event = await getPublicEventBySlug(resolvedParams.slug);
 
   if (!event) return {};
 
@@ -29,10 +38,10 @@ export async function generateMetadata({
 
   return {
     title: `${event.title} | Sangsakala`,
-    description: event.description.substring(0, 150) + "...",
+    description: (event.description || "").substring(0, 150) + "...",
     openGraph: {
       title: `${event.title} | Sangsakala`,
-      description: event.description.substring(0, 150) + "...",
+      description: (event.description || "").substring(0, 150) + "...",
       images: [ogImage],
     },
   };
@@ -44,7 +53,7 @@ export default async function EventDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const resolvedParams = await params;
-  const event = events.find((e) => e.slug === resolvedParams.slug);
+  const event = await getPublicEventBySlug(resolvedParams.slug);
 
   if (!event) {
     notFound();

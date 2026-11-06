@@ -49,6 +49,7 @@ const DEFAULT_FESPATI_GARUT_CLUBS = [
 export default function CheckoutReviewPage() {
   const router = useRouter();
   const [order, setOrder] = useState<any>(null);
+  const [eventData, setEventData] = useState<any>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [agreed, setAgreed] = useState(false);
   const [copiedBank, setCopiedBank] = useState(false);
@@ -115,18 +116,44 @@ export default function CheckoutReviewPage() {
     const parsed = JSON.parse(data);
     setOrder(parsed);
 
-    const ev = events.find((e) => e.slug === parsed.eventId);
-    const method = ev?.paymentMethod || "HYBRID";
-    if (method === "PAYMENT_GATEWAY") {
-      setPaymentMode("DOKU");
-    } else if (method === "MANUAL") {
-      setPaymentMode("MANUAL");
-    } else {
-      setPaymentMode("DOKU");
-    }
+    // Ambil detail event live dari API dengan fallback ke data.ts
+    const loadEventDetails = async () => {
+      const apiUrl =
+        process.env.NEXT_PUBLIC_SANGSAKALA_API_URL ||
+        process.env.NEXT_PUBLIC_API_URL ||
+        "https://api.sangsakala.com";
+      let liveEvent = null;
+      try {
+        const res = await fetch(`${apiUrl}/events/public/${parsed.eventId}`, {
+          cache: "no-store",
+        });
+        if (res.ok) {
+          const json = await res.json();
+          if (json.success && json.data) {
+            liveEvent = json.data;
+          }
+        }
+      } catch (err) {
+        console.warn("Gagal fetch live event, using fallback data.ts:", err);
+      }
+
+      const finalEv = liveEvent || events.find((e) => e.slug === parsed.eventId);
+      setEventData(finalEv);
+
+      const method = finalEv?.paymentMethod || "HYBRID";
+      if (method === "PAYMENT_GATEWAY") {
+        setPaymentMode("DOKU");
+      } else if (method === "MANUAL") {
+        setPaymentMode("MANUAL");
+      } else {
+        setPaymentMode("DOKU");
+      }
+    };
+
+    loadEventDetails();
   }, [router]);
 
-  if (!order) {
+  if (!order || !eventData) {
     return (
       <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#080B10] flex items-center justify-center text-white/50 font-mono text-sm">
         <span className="inline-block w-2 h-2 bg-[#FF4655] animate-ping mr-3" />
@@ -135,7 +162,7 @@ export default function CheckoutReviewPage() {
     );
   }
 
-  const event = events.find((e) => e.slug === order.eventId);
+  const event = eventData;
 
   if (!event) {
     return (
@@ -492,7 +519,7 @@ export default function CheckoutReviewPage() {
                   return (
                     <div key={i} className="py-4 space-y-3">
                       {p.categoryIds?.map((catId: string, catIdx: number) => {
-                        const cat = event.categories.find((c) => c.id === catId);
+                        const cat = (event.categories || []).find((c: any) => c.id === catId);
                         return (
                           <div
                             key={`${i}-${catIdx}`}
