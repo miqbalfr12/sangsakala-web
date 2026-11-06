@@ -141,7 +141,7 @@ export default async function EventsPage() {
                     {/* Category Count */}
                     <div className="absolute bottom-2 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-white/60">
                       <span>OFFICIAL // FESPATI GARUT</span>
-                      <span>{event.categories.length} KATEGORI</span>
+                      <span>{(event.categories || []).length} KATEGORI</span>
                     </div>
                   </div>
 
