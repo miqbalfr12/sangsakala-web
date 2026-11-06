@@ -95,12 +95,12 @@ export default function EventRegistrationCard({ event }: EventRegistrationCardPr
                       <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono text-slate-500 dark:text-white/40 mt-0.5">
                         <span>GENDER: {genderLabel}</span>
                         {cat.maxAge && <span>• MAX: {cat.maxAge} TH</span>}
-                        {cat.targetFaceType && (
+                        {!cat.isOfficial && cat.targetFaceType && (
                           <span className="text-amber-400/90 font-semibold bg-amber-400/10 px-1 py-0.5 rounded-xs">
-                            🎯 {cat.targetFaceType === "MEGA_MENDUNG" ? "Mega Mendung" : cat.targetFaceType === "RING_5" ? "Ring 5" : cat.targetFaceType === "RING_PUTA" ? "Ring Puta" : cat.targetFaceType === "PUTA" ? "Puta" : "Ring 6"}
+                            🎯 {cat.targetFaceType === "MEGA_MENDUNG" ? "Mega Mendung" : cat.targetFaceType === "RING_5" ? "Ring 5" : cat.targetFaceType === "RING_PUTA" ? "Ring Puta" : cat.targetFaceType === "PUTA" ? "Puta" : cat.targetFaceType === "BANDULAN" ? "Bandulan" : "Ring 6"}
                           </span>
                         )}
-                        {cat.panahPerRambahan && (
+                        {!cat.isOfficial && cat.panahPerRambahan && (
                           <span className="text-emerald-400/80 bg-emerald-400/10 px-1 py-0.5 rounded-xs">
                             🏹 {cat.panahPerRambahan} Panah
                           </span>
@@ -204,6 +204,28 @@ export default function EventRegistrationCard({ event }: EventRegistrationCardPr
               <Lock className="w-4 h-4 text-amber-400/80 relative z-10" />
               <span className="relative z-10">PENDAFTARAN DITUTUP SEMENTARA</span>
             </button>
+          </div>
+        ) : event.externalRegistrationUrl ? (
+          <div className="space-y-4 pt-2">
+            <div className="relative bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-transparent p-4 clip-chamfer-btn">
+              <TacticalOutline variant="btn" className="text-white/15" />
+              <p className="font-display uppercase text-sm font-bold text-slate-900 dark:text-white mb-1">
+                PENDAFTARAN RESMI DARING
+              </p>
+              <p className="text-xs text-slate-600 dark:text-white/60 font-sans leading-relaxed">
+                Pendaftaran pegiat, official, dan pelatih dilakukan secara kolektif berkoordinasi dengan KORMI Kota/Kabupaten masing-masing melalui portal resmi kejuaraan.
+              </p>
+            </div>
+
+            <a
+              href={event.externalRegistrationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 py-4 px-6 bg-[#FF4655] hover:bg-[#e03444] text-white text-xs sm:text-sm font-bold uppercase tracking-widest clip-chamfer-btn shadow-lg shadow-red-950/60 transition-all duration-200 cursor-pointer active:scale-95 text-center"
+            >
+              <span>Buka Portal Pendaftaran</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
           </div>
         ) : (
           <div className="space-y-4 pt-2">
