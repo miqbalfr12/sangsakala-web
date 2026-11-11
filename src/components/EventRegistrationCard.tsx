@@ -97,7 +97,7 @@ export default function EventRegistrationCard({ event }: EventRegistrationCardPr
                         {cat.maxAge && <span>• MAX: {cat.maxAge} TH</span>}
                         {!cat.isOfficial && cat.targetFaceType && (
                           <span className="text-amber-400/90 font-semibold bg-amber-400/10 px-1 py-0.5 rounded-xs">
-                            🎯 {cat.targetFaceType === "MEGA_MENDUNG" ? "Mega Mendung" : cat.targetFaceType === "RING_5" ? "Ring 5" : cat.targetFaceType === "RING_PUTA" ? "Ring Puta" : cat.targetFaceType === "PUTA" ? "Puta" : cat.targetFaceType === "BANDULAN" ? "Bandulan" : "Ring 6"}
+                            🎯 {cat.targetFaceType === "MEGA_MENDUNG" ? "Mega Mendung" : cat.targetFaceType === "RING_5" ? "Ring 5" : cat.targetFaceType === "RING_PUTA" ? "Ring Puta" : cat.targetFaceType === "PUTA" ? "Puta" : cat.targetFaceType === "BANDULAN" ? "Bandulan" : cat.targetFaceType === "ZHAMBY" ? "Zhamby (1 Poin)" : "Ring 6"}
                           </span>
                         )}
                         {!cat.isOfficial && cat.panahPerRambahan && (
@@ -217,15 +217,29 @@ export default function EventRegistrationCard({ event }: EventRegistrationCardPr
               </p>
             </div>
 
-            <a
-              href={event.externalRegistrationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 py-4 px-6 bg-[#FF4655] hover:bg-[#e03444] text-white text-xs sm:text-sm font-bold uppercase tracking-widest clip-chamfer-btn shadow-lg shadow-red-950/60 transition-all duration-200 cursor-pointer active:scale-95 text-center"
-            >
-              <span>Buka Portal Pendaftaran</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
+            <div className="flex flex-col gap-3">
+              <a
+                href={event.externalRegistrationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 bg-[#FF4655] hover:bg-[#e03444] text-white text-xs sm:text-sm font-bold uppercase tracking-widest clip-chamfer-btn shadow-lg shadow-red-950/60 transition-all duration-200 cursor-pointer active:scale-95 text-center"
+              >
+                <span>Pendaftaran Kategori Utama (Softball Field)</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+
+              {event.slug === "formasprov-jabar-2026" && (
+                <a
+                  href="https://pendaftaran-eksebisi.netlify.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-bold uppercase tracking-widest clip-chamfer-btn shadow-lg shadow-amber-950/60 transition-all duration-200 cursor-pointer active:scale-95 text-center border border-amber-400/40"
+                >
+                  <span>Pendaftaran Kategori Eksebisi (Archery Field)</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              )}
+            </div>
           </div>
         ) : (
           <div className="space-y-4 pt-2">
@@ -251,34 +265,68 @@ export default function EventRegistrationCard({ event }: EventRegistrationCardPr
 
         {/* Bank Account Information (Disembunyikan jika metode pembayaran eksklusif PAYMENT_GATEWAY) */}
         {event.bankInfo && event.paymentMethod !== "PAYMENT_GATEWAY" && (
-          <div className="border-t border-white/10 pt-4">
-            <span className="text-[10px] font-mono text-slate-500 dark:text-white/40 tracking-wider uppercase block mb-2">
-              REKENING RESMI PENDAFTARAN
-            </span>
-            <div className="relative bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-transparent p-3 clip-chamfer-btn flex items-center justify-between">
-              <TacticalOutline variant="btn" className="text-white/15" />
-              <div>
-                <span className="text-xs font-bold font-mono text-slate-900 dark:text-white block">
-                  {event.bankInfo.bank} - {event.bankInfo.accountNumber}
-                </span>
-                <span className="text-[10px] text-slate-500 dark:text-white/50 block">
-                  a.n {event.bankInfo.accountName}
-                </span>
+          <div className="border-t border-white/10 pt-4 space-y-3">
+            <div>
+              <span className="text-[10px] font-mono text-slate-500 dark:text-white/40 tracking-wider uppercase block mb-1">
+                REKENING HIBAH KATEGORI UTAMA (SOFTBALL FIELD)
+              </span>
+              <div className="relative bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-transparent p-3 clip-chamfer-btn flex items-center justify-between">
+                <TacticalOutline variant="btn" className="text-white/15" />
+                <div>
+                  <span className="text-xs font-bold font-mono text-slate-900 dark:text-white block">
+                    {event.bankInfo.bank} - {event.bankInfo.accountNumber}
+                  </span>
+                  <span className="text-[10px] text-slate-500 dark:text-white/50 block">
+                    a.n {event.bankInfo.accountName}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => copyBankNumber(event.bankInfo!.accountNumber)}
+                  className="relative p-2 text-slate-600 hover:text-slate-900 dark:text-white/60 dark:hover:text-white bg-slate-200/60 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 clip-chamfer-btn transition-colors cursor-pointer"
+                  title="Salin Rekening"
+                >
+                  <TacticalOutline variant="btn" className="text-white/15 hover:text-white/40" />
+                  {copied ? (
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5" />
+                  )}
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => copyBankNumber(event.bankInfo!.accountNumber)}
-                className="relative p-2 text-slate-600 hover:text-slate-900 dark:text-white/60 dark:hover:text-white bg-slate-200/60 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 clip-chamfer-btn transition-colors cursor-pointer"
-                title="Salin Rekening"
-              >
-                <TacticalOutline variant="btn" className="text-white/15 hover:text-white/40" />
-                {copied ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
-                ) : (
-                  <Copy className="w-3.5 h-3.5" />
-                )}
-              </button>
             </div>
+
+            {event.slug === "formasprov-jabar-2026" && (
+              <div>
+                <span className="text-[10px] font-mono text-amber-500/80 tracking-wider uppercase block mb-1">
+                  REKENING HIBAH KATEGORI EKSEBISI (ARCHERY FIELD)
+                </span>
+                <div className="relative bg-amber-500/5 dark:bg-[#0B0E14] border border-amber-500/30 p-3 clip-chamfer-btn flex items-center justify-between">
+                  <TacticalOutline variant="btn" className="text-amber-500/20" />
+                  <div>
+                    <span className="text-xs font-bold font-mono text-amber-500 dark:text-amber-400 block">
+                      BCA - 0083641654
+                    </span>
+                    <span className="text-[10px] text-slate-500 dark:text-white/50 block">
+                      a.n Iwan Setiawan • Konfirmasi: 0812-2145-2211
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => copyBankNumber("0083641654")}
+                    className="relative p-2 text-amber-600 hover:text-amber-500 bg-amber-500/10 hover:bg-amber-500/20 clip-chamfer-btn transition-colors cursor-pointer"
+                    title="Salin Rekening Eksebisi"
+                  >
+                    <TacticalOutline variant="btn" className="text-amber-500/30" />
+                    {copied ? (
+                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
+                    )}
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>

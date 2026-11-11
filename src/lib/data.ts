@@ -6,7 +6,7 @@ export interface EventCategory {
  maxAge?: number; // Maksimal umur saat event, undefined jika tidak ada batasan
  isOfficial?: boolean;
  isDemo?: boolean; // Hanya tampil jika NEXT_PUBLIC_SHOW_DEMO=true
- targetFaceType?: "RING_6" | "RING_5" | "MEGA_MENDUNG" | "RING_PUTA" | "PUTA" | "BANDULAN";
+ targetFaceType?: "RING_6" | "RING_5" | "MEGA_MENDUNG" | "RING_PUTA" | "PUTA" | "BANDULAN" | "ZHAMBY";
  panahPerRambahan?: number;
 }
 
@@ -25,6 +25,12 @@ export interface EventData {
  thbUrl?: string; // Link download Technical Handbook
  wagUrl?: string; // Link gabung grup WhatsApp peserta
  externalRegistrationUrl?: string; // Link form pendaftaran eksternal resmi (misal KORMI / Netlify)
+ externalRegistrationEksebisiUrl?: string; // Link form pendaftaran eksternal khusus eksebisi
+ bankInfoEksebisi?: {
+  bank: string;
+  accountName: string;
+  accountNumber: string;
+ };
  apresiasiJuara?: string; // Informasi hadiah
  allowMultipleCategories?: boolean; // Mengizinkan 1 orang daftar banyak kategori
  requireKta?: boolean; // Khusus event yang membutuhkan No. KTA
